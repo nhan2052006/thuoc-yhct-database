@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-11T17:42:59.791Z",
+  "updatedAt": "2026-12-11T18:18:28.127Z",
   "stats": {
     "dl_006_phong_phong": {
-      "attempts": 1,
+      "attempts": 2,
       "correct": 0,
-      "lastScore": 0,
+      "lastScore": 0.13,
       "weak": true
     },
     "dl_014_cuc_hoa": {
