@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dược Liệu YHCT — Luyện Thi & Quản Lý Thông Minh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🌿</div>
+        <div>
+          <h1 class="brand-title">Bản Thảo Phòng</h1>
+          <p class="brand-sub">Luyện thi Dược liệu YHCT &bull; Đồng bộ GitHub 2 chiều</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Chức năng chính">
+        <button class="nav-tab active" data-tab="study" role="tab" aria-selected="true">
+          <span>🎯</span> Luyện tập
+        </button>
+        <button class="nav-tab" data-tab="database" role="tab" aria-selected="false">
+          <span>📚</span> Kho dược liệu <span id="badge-count" class="badge">0</span>
+        </button>
+        <button class="nav-tab" data-tab="settings" role="tab" aria-selected="false">
+          <span>⚙️</span> Định danh &amp; Đồng bộ
+        </button>
+      </nav>
+
+      <div class="sync-pill" id="sync-status" title="Trạng thái kết nối GitHub">
+        <span class="dot offline" id="sync-dot"></span>
+        <span id="sync-label">Chế độ cục bộ</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Toast notification -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- ==================== TAB 1: LUYỆN TẬP ==================== -->
+    <section id="tab-study" class="tab-panel active">
+      <!-- Setup Panel -->
+      <div id="study-setup" class="card setup-card">
+        <div class="card-header">
+          <div>
+            <h2>Thiết lập phiên ôn tập</h2>
+            <p class="muted">Chọn chế độ học, phạm vi nhóm thuốc và các đặc tính muốn kiểm tra.</p>
+          </div>
+          <div class="stats-mini">
+            <div class="stat-box">
+              <span class="stat-val" id="stat-mastered">0</span>
+              <span class="stat-lbl">Đã thuộc</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val warn" id="stat-weak">0</span>
+              <span class="stat-lbl">Cần ôn lại</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-val" id="stat-attempts">0</span>
+              <span class="stat-lbl">Lượt làm</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="setup-grid">
+          <!-- Mode Selection -->
+          <div class="form-group">
+            <label class="section-label">1. Chế độ luyện tập</label>
+            <div class="mode-cards">
+              <label class="mode-option">
+                <input type="radio" name="study-mode" value="theory" checked />
+                <div class="mode-box">
+                  <strong>📝 Lý thuyết điền đặc tính</strong>
+                  <span>Hiện gợi ý (Tên thuốc hoặc Công năng), điền các đặc tính đã chọn.</span>
+                </div>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="study-mode" value="image" />
+                <div class="mode-box">
+                  <strong>🖼️ Thực hành nhận diện ảnh</strong>
+                  <span>Hiện ảnh vị thuốc (ẩn tên), nhập tên và các đặc tính đã chọn.</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter Selection -->
+          <div class="form-group">
+            <label class="section-label">2. Phạm vi &amp; Số lượng câu</label>
+            <div class="row-2">
+              <div>
+                <label class="field-label" for="filter-group">Nhóm tác dụng</label>
+                <select id="filter-group" class="input">
+                  <option value="ALL">Tất cả nhóm tác dụng (227 vị)</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="filter-focus">Ưu tiên ôn tập</label>
+                <select id="filter-focus" class="input">
+                  <option value="all">Ngẫu nhiên toàn bộ</option>
+                  <option value="weak">Ưu tiên vị thuốc hay sai / chưa thuộc</option>
+                  <option value="has_image">Chỉ vị thuốc đã có ảnh</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2 mt-12">
+              <div>
+                <label class="field-label" for="session-limit">Số câu mỗi phiên</label>
+                <select id="session-limit" class="input">
+                  <option value="10">10 câu</option>
+                  <option value="20" selected>20 câu</option>
+                  <option value="30">30 câu</option>
+                  <option value="50">50 câu</option>
+                  <option value="999">Toàn bộ danh sách lọc</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="prompt-clue">Gợi ý hiển thị (Chế độ Lý thuyết)</label>
+                <select id="prompt-clue" class="input">
+                  <option value="ten_vi_thuoc">Hiện Tên vị thuốc &rarr; Hỏi đặc tính</option>
+                  <option value="cong_nang">Hiện Công năng &rarr; Hỏi Tên &amp; đặc tính</option>
+                  <option value="chu_tri">Hiện Chủ trị &rarr; Hỏi Tên &amp; đặc tính</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Multi-select Attributes -->
+        <div class="form-group mt-16">
+          <div class="flex-between">
+            <label class="section-label">3. Chọn đặc tính cần trả lời (Chọn 1 hoặc nhiều)</label>
+            <div class="quick-links">
+              <button type="button" class="btn-link" id="btn-preset-basic">Cơ bản (Tên, Khí, Vị, Quy kinh)</button>
+              <span>&bull;</span>
+              <button type="button" class="btn-link" id="btn-preset-all">Chọn tất cả</button>
+              <span>&bull;</span>
+              <button type="button" class="btn-link" id="btn-preset-clear">Bỏ chọn</button>
+            </div>
+          </div>
+          <div id="attr-checkboxes" class="chip-grid"></div>
+        </div>
+
+        <div class="setup-footer">
+          <button id="btn-start-session" class="btn btn-primary btn-lg">
+            Bắt đầu phiên ôn tập &rarr;
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Quiz Arena -->
+      <div id="study-arena" class="card quiz-card hidden">
+        <div class="quiz-top">
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="quiz-progress-text">Câu 1 / 20</span>
+              <span id="quiz-group-tag" class="tag">Giải biểu</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="quiz-progress-fill" style="width: 5%"></div>
+            </div>
+          </div>
+          <div class="quiz-actions-top">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-quick-edit-current" title="Sửa nhanh dữ liệu vị thuốc này">
+              ✏️ Sửa dữ liệu gốc
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-exit-session">
+              ✕ Kết thúc
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Prompt -->
+        <div class="question-box">
+          <div id="quiz-image-wrap" class="quiz-image-wrap hidden">
+            <img id="quiz-image" src="" alt="Hình ảnh dược liệu cần nhận diện" />
+          </div>
+          <div id="quiz-clue-box" class="clue-box"></div>
+        </div>
+
+        <!-- Dynamic Inputs for Selected Attributes -->
+        <form id="quiz-form" class="quiz-inputs"></form>
+
+        <div class="quiz-footer">
+          <button type="submit" form="quiz-form" id="btn-submit-answer" class="btn btn-primary">
+            ✨ Chấm điểm bằng AI
+          </button>
+          <button type="button" id="btn-skip-question" class="btn btn-secondary">
+            Bỏ qua / Xem đáp án
+          </button>
+          <button type="button" id="btn-next-question" class="btn btn-primary hidden">
+            Câu tiếp theo &rarr;
+          </button>
+        </div>
+
+        <!-- AI Grading Result -->
+        <div id="grading-result" class="grading-panel hidden"></div>
+      </div>
+
+      <!-- Session Summary -->
+      <div id="study-summary" class="card summary-card hidden">
+        <h2>🎉 Hoàn thành phiên ôn tập!</h2>
+        <p class="muted" id="summary-subtitle"></p>
+        <div class="summary-grid" id="summary-stats"></div>
+        <div class="summary-actions">
+          <button id="btn-retry-wrong" class="btn btn-secondary">🔁 Ôn lại các câu chưa đạt</button>
+          <button id="btn-back-setup" class="btn btn-primary">Quay về thiết lập</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: KHO DƯỢC LIỆU ==================== -->
+    <section id="tab-database" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Kho dữ liệu Dược liệu YHCT</h2>
+            <p class="muted">Tra cứu tức thì, lọc vị thuốc thiếu thông tin/ảnh và sửa ghi đè trực tiếp lên GitHub.</p>
+          </div>
+          <div class="db-header-actions">
+            <button id="btn-add-herb" class="btn btn-primary">+ Thêm vị thuốc mới</button>
+            <button id="btn-export-json" class="btn btn-secondary" title="Tải bản sao lưu duoc_lieu.json về máy">⬇ Tải JSON</button>
+          </div>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="filter-bar">
+          <input type="search" id="db-search" class="input search-input" placeholder="Tìm theo tên vị thuốc, tên Latin, tính vị, quy kinh, công năng..." />
+          <select id="db-filter-group" class="input">
+            <option value="ALL">Tất cả nhóm tác dụng</option>
+          </select>
+          <select id="db-filter-status" class="input">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="has_image">Đã có ảnh</option>
+            <option value="no_image">Chưa có ảnh</option>
+            <option value="incomplete">Thiếu trường thông tin cốt lõi</option>
+            <option value="weak">Hay làm sai</option>
+          </select>
+        </div>
+
+        <div class="table-meta">
+          <span id="db-result-count">Đang hiển thị 0 vị thuốc</span>
+        </div>
+
+        <!-- Data Table -->
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 54px;">STT</th>
+                <th style="width: 68px;">Ảnh</th>
+                <th>Vị thuốc &amp; Tên khoa học</th>
+                <th>Nhóm tác dụng</th>
+                <th>Khí &bull; Vị &bull; Quy kinh</th>
+                <th>Công năng</th>
+                <th style="width: 110px; text-align: right;">Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="db-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ĐỊNH DANH & ĐỒNG BỘ ==================== -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="settings-grid">
+        <!-- GitHub Sync Config -->
+        <div class="card">
+          <h2>🔐 Mã định danh &amp; Đồng bộ GitHub</h2>
+          <p class="muted">Kết nối trực tiếp tới repository GitHub cá nhân để lưu tiến độ học tập và ghi đè chỉnh sửa dữ liệu 2 chiều.</p>
+
+          <form id="settings-form" class="mt-16">
+            <div class="form-group">
+              <label class="field-label" for="cfg-user-id">Mã định danh cá nhân (Tên file tiến độ)</label>
+              <input type="text" id="cfg-user-id" class="input" placeholder="Ví dụ: nhan (tạo file progress_nhan.json)" required />
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label class="field-label" for="cfg-owner">GitHub Username / Owner</label>
+                <input type="text" id="cfg-owner" class="input" placeholder="ví dụ: vothanhnhan" />
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="cfg-repo">Tên Repository</label>
+                <input type="text" id="cfg-repo" class="input" placeholder="ví dụ: duoc-lieu-yhct" />
+              </div>
+            </div>
+
+            <div class="row-2">
+              <div class="form-group">
+                <label class="field-label" for="cfg-branch">Nhánh (Branch)</label>
+                <input type="text" id="cfg-branch" class="input" value="main" />
+              </div>
+              <div class="form-group">
+                <label class="field-label" for="cfg-data-path">Đường dẫn file dữ liệu nguồn</label>
+                <input type="text" id="cfg-data-path" class="input" value="duoc_lieu.json" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="cfg-gh-token">GitHub Fine-grained Personal Access Token (PAT)</label>
+              <input type="password" id="cfg-gh-token" class="input" placeholder="github_pat_..." />
+              <small class="hint">Chỉ cần cấp quyền <strong>Contents: Read and write</strong> cho duy nhất repository này. Token chỉ lưu cục bộ trên trình duyệt của bạn.</small>
+            </div>
+
+            <hr class="divider" />
+
+            <h3>🤖 Cấu hình AI Chấm Điểm (Gemini API)</h3>
+            <div class="form-group mt-12">
+              <label class="field-label" for="cfg-gemini-key">Gemini API Key</label>
+              <input type="password" id="cfg-gemini-key" class="input" placeholder="AIzaSy..." />
+              <small class="hint">Dùng để chấm tương đồng ngữ nghĩa câu trả lời. Nếu bỏ trống, hệ thống tự động dùng thuật toán so khớp thông minh nội bộ.</small>
+            </div>
+
+            <div class="form-group">
+              <label class="field-label" for="cfg-gemini-model">Model Gemini</label>
+              <select id="cfg-gemini-model" class="input">
+                <option value="gemini-2.5-flash" selected>gemini-2.5-flash (Nhanh &amp; Chính xác)</option>
+                <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Siêu nhẹ)</option>
+              </select>
+            </div>
+
+            <div class="settings-actions">
+              <button type="submit" class="btn btn-primary">💾 Lưu cấu hình &amp; Kết nối</button>
+              <button type="button" id="btn-force-pull" class="btn btn-secondary">🔄 Kéo dữ liệu mới nhất từ GitHub</button>
+              <button type="button" id="btn-force-push" class="btn btn-secondary">☁️ Đẩy dữ liệu hiện tại lên GitHub</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Import / Backup Card -->
+        <div class="card">
+          <h2>📦 Nạp &amp; Sao lưu dữ liệu cục bộ</h2>
+          <p class="muted">Nếu chưa cấu hình GitHub Token, bạn vẫn có thể nạp file <code>duoc_lieu.json</code> trực tiếp từ máy tính/iPad để học ngay.</p>
+
+          <div class="upload-box mt-16">
+            <label class="field-label" for="import-json-file">Nạp file <code>duoc_lieu.json</code> từ thiết bị</label>
+            <input type="file" id="import-json-file" accept=".json" class="input" />
+            <small class="hint">Hỗ trợ gộp (merge) hoặc thay thế toàn bộ danh sách vị thuốc hiện tại.</small>
+          </div>
+
+          <div class="info-box mt-16">
+            <h4>Hướng dẫn nhanh thiết lập GitHub</h4>
+            <ol>
+              <li>Tạo một repository mới trên GitHub và tải lên 4 file: <code>index.html</code>, <code>style.css</code>, <code>app.js</code>, <code>duoc_lieu.json</code>.</li>
+              <li>Bật <strong>GitHub Pages</strong> (Settings &rarr; Pages &rarr; Branch <code>main</code>).</li>
+              <li>Tạo <strong>Fine-grained Token</strong> tại <em>Settings &rarr; Developer settings &rarr; Personal access tokens</em> với quyền <code>Contents: Read and write</code> cho repo đó và dán vào khung bên trái.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODAL CHỈNH SỬA VỊ THUỐC & ẢNH ==================== -->
+  <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Chỉnh sửa vị thuốc</h3>
+        <button type="button" class="btn-close" id="btn-close-modal" aria-label="Đóng">&times;</button>
+      </div>
+
+      <form id="edit-herb-form" class="modal-body">
+        <input type="hidden" id="edit-id" />
+
+        <!-- Image Management Section -->
+        <div class="image-manager">
+          <div class="image-preview-box" id="edit-img-preview-box">
+            <img id="edit-img-preview" src="" alt="Xem trước ảnh vị thuốc" class="hidden" />
+            <div id="edit-img-placeholder" class="img-placeholder">Chưa có ảnh dược liệu</div>
+          </div>
+          <div class="image-controls">
+            <label class="field-label">Quản lý hình ảnh vị thuốc (Tự động nén WebP &amp; lưu lên GitHub <code>images/</code>)</label>
+            <div class="btn-row">
+              <label class="btn btn-secondary btn-sm file-btn">
+                📷 Chọn / Chụp ảnh mới
+                <input type="file" id="edit-img-file" accept="image/*" hidden />
+              </label>
+              <button type="button" id="btn-remove-img" class="btn btn-danger btn-sm hidden">
+                🗑️ Xóa ảnh này
+              </button>
+            </div>
+            <input type="text" id="edit-image-url" class="input mt-8" placeholder="Hoặc nhập đường dẫn ảnh (ví dụ: images/dl_001_qua_lau_nhan.webp)" />
+            <small class="hint" id="edit-img-status">Ảnh chọn từ máy sẽ được thu nhỏ tối đa 800px và đẩy thẳng lên thư mục <code>images/</code> khi lưu.</small>
+          </div>
+        </div>
+
+        <div class="form-grid-2 mt-16">
+          <div class="form-group">
+            <label class="field-label" for="edit-ten_vi_thuoc">Tên vị thuốc *</label>
+            <input type="text" id="edit-ten_vi_thuoc" class="input" required />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="edit-ten_khoa_hoc">Tên khoa học</label>
+            <input type="text" id="edit-ten_khoa_hoc" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="edit-nhom_tac_dung">Nhóm tác dụng</label>
+            <input type="text" id="edit-nhom_tac_dung" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="edit-phan_nhom_nho">Phân nhóm nhỏ</label>
+            <input type="text" id="edit-phan_nhom_nho" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="edit-tu_khi">Tứ khí</label>
+            <input type="text" id="edit-tu_khi" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="edit-ngu_vi">Ngũ vị</label>
+            <input type="text" id="edit-ngu_vi" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="edit-quy_kinh">Quy kinh</label>
+            <input type="text" id="edit-quy_kinh" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="edit-bo_phan_dung">Bộ phận dùng</label>
+            <input type="text" id="edit-bo_phan_dung" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="edit-ten_khac">Tên khác</label>
+            <input type="text" id="edit-ten_khac" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="edit-ten_han_pinyin">Tên Hán / Pinyin</label>
+            <input type="text" id="edit-ten_han_pinyin" class="input" />
+          </div>
+        </div>
+
+        <div class="form-group mt-12">
+          <label class="field-label" for="edit-cong_nang">Công năng</label>
+          <textarea id="edit-cong_nang" class="input textarea" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="edit-chu_tri">Chủ trị</label>
+          <textarea id="edit-chu_tri" class="input textarea" rows="3"></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btn-delete-herb" class="btn btn-danger mr-auto">Xóa vị thuốc</button>
+          <button type="button" id="btn-cancel-modal" class="btn btn-secondary">Hủy</button>
+          <button type="submit" id="btn-save-herb" class="btn btn-primary">💾 Lưu &amp; Ghi đè nguồn</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
