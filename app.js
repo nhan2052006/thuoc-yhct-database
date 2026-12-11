@@ -37,7 +37,9 @@ const state = {
   herbs: [],
   progress: {
     updatedAt: null,
-    stats: {} // { [herbId]: { attempts: 0, correct: 0, lastScore: 0, weak: false } }
+    stats: {},       // { [herbId]: { attempts: 0, correct: 0, lastScore: 0, weak: false } }
+    selectedIds: [], // Danh sách ID vị thuốc được tick chọn để ôn tập
+    history: []      // Nhật ký các phiên làm bài
   },
   session: {
     active: false,
@@ -46,7 +48,8 @@ const state = {
     selectedAttrs: [],
     queue: [],
     currentIndex: 0,
-    results: []
+    results: [],
+    startedAt: null
   },
   pendingImageBlob: null,
   pendingImageExt: "webp",
@@ -118,6 +121,22 @@ function resolveImageUrl(path) {
     return path;
   }
   return path;
+}
+
+function formatDateTime(isoStr) {
+  if (!isoStr) return "—";
+  try {
+    const d = new Date(isoStr);
+    return d.toLocaleString("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric"
+    });
+  } catch (_) {
+    return isoStr;
+  }
 }
 
 /* -------------------- GITHUB REST API (TWO-WAY SYNC) -------------------- */
@@ -249,7 +268,13 @@ async function pullAllFromGitHub(notify = true) {
 
     const progFile = await githubGetFile(getProgressPath());
     if (progFile && progFile.content) {
-      state.progress = JSON.parse(base64ToUtf8(progFile.content));
+      const loaded = JSON.parse(base64ToUtf8(progFile.content));
+      state.progress = {
+        updatedAt: loaded.updatedAt || null,
+        stats: loaded.stats || {},
+        selectedIds: Array.isArray(loaded.selectedIds) ? loaded.selectedIds : [],
+        history: Array.isArray(loaded.history) ? loaded.history : []
+      };
       localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state.progress));
     }
 
@@ -431,17 +456,53 @@ function populateGroupSelects() {
   );
   const selStudy = document.getElementById("filter-group");
   const selDb = document.getElementById("db-filter-group");
+  const selPickGroup = document.getElementById("sel-filter-group");
 
   selStudy.innerHTML = `<option value="ALL">Tất cả nhóm tác dụng (${state.herbs.length} vị)</option>`;
   selDb.innerHTML = `<option value="ALL">Tất cả nhóm tác dụng</option>`;
+  selPickGroup.innerHTML = `<option value="ALL">Tất cả phân nhóm lớn (${state.herbs.length} vị)</option>`;
 
   groups.forEach((g) => {
     const count = state.herbs.filter((h) => h.nhom_tac_dung === g).length;
     selStudy.insertAdjacentHTML("beforeend", `<option value="${g}">${g} (${count})</option>`);
     selDb.insertAdjacentHTML("beforeend", `<option value="${g}">${g} (${count})</option>`);
+    selPickGroup.insertAdjacentHTML("beforeend", `<option value="${g}">${g} (${count})</option>`);
   });
 
+  populateSubgroupSelect();
   document.getElementById("badge-count").textContent = state.herbs.length;
+  updateSelectedBadges();
+}
+
+function populateSubgroupSelect() {
+  const selectedGroup = document.getElementById("sel-filter-group").value;
+  const selSub = document.getElementById("sel-filter-subgroup");
+  const baseList =
+    selectedGroup === "ALL"
+      ? state.herbs
+      : state.herbs.filter((h) => h.nhom_tac_dung === selectedGroup);
+
+  const subgroups = [...new Set(baseList.map((h) => h.phan_nhom_nho).filter(Boolean))].sort((a, b) =>
+    a.localeCompare(b, "vi")
+  );
+
+  const prevVal = selSub.value;
+  selSub.innerHTML = `<option value="ALL">Tất cả phân nhóm nhỏ</option>`;
+  subgroups.forEach((sg) => {
+    const count = baseList.filter((h) => h.phan_nhom_nho === sg).length;
+    selSub.insertAdjacentHTML("beforeend", `<option value="${sg}">${sg} (${count})</option>`);
+  });
+  if (subgroups.includes(prevVal)) {
+    selSub.value = prevVal;
+  }
+}
+
+function updateSelectedBadges() {
+  const validIds = new Set(state.herbs.map((h) => h.id));
+  state.progress.selectedIds = (state.progress.selectedIds || []).filter((id) => validIds.has(id));
+  const count = state.progress.selectedIds.length;
+  document.getElementById("badge-selected").textContent = count;
+  document.getElementById("sel-btn-count").textContent = count;
 }
 
 function updateStatsUI() {
@@ -474,6 +535,241 @@ function getSelectedAttributes() {
   return [...document.querySelectorAll("#attr-checkboxes input:checked")].map((el) => el.value);
 }
 
+function switchTab(tabName) {
+  document.querySelectorAll(".nav-tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === tabName));
+  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+  if (tabName === "database") renderDatabaseTable();
+  if (tabName === "select") renderSelectionTable();
+  if (tabName === "history") renderHistoryTab();
+}
+
+/* -------------------- TAB: CHỌN THUỐC ÔN TẬP -------------------- */
+function getFilteredSortedSelectionHerbs() {
+  const query = document.getElementById("sel-search").value.trim().toLowerCase();
+  const group = document.getElementById("sel-filter-group").value;
+  const subgroup = document.getElementById("sel-filter-subgroup").value;
+  const sortBy = document.getElementById("sel-sort").value;
+  const selectedSet = new Set(state.progress.selectedIds || []);
+
+  let list = state.herbs.filter((h) => {
+    if (group !== "ALL" && h.nhom_tac_dung !== group) return false;
+    if (subgroup !== "ALL" && h.phan_nhom_nho !== subgroup) return false;
+    if (query) {
+      const hay = [
+        h.ten_vi_thuoc,
+        h.ten_khoa_hoc,
+        h.nhom_tac_dung,
+        h.phan_nhom_nho,
+        h.cong_nang,
+        h.ten_khac
+      ]
+        .join(" ")
+        .toLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortBy === "selected_first") {
+      const sa = selectedSet.has(a.id) ? 0 : 1;
+      const sb = selectedSet.has(b.id) ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      return (a.ten_vi_thuoc || "").localeCompare(b.ten_vi_thuoc || "", "vi");
+    }
+    if (sortBy === "group_asc") {
+      const gCmp = (a.nhom_tac_dung || "").localeCompare(b.nhom_tac_dung || "", "vi");
+      if (gCmp !== 0) return gCmp;
+      const sgCmp = (a.phan_nhom_nho || "").localeCompare(b.phan_nhom_nho || "", "vi");
+      if (sgCmp !== 0) return sgCmp;
+      return (a.ten_vi_thuoc || "").localeCompare(b.ten_vi_thuoc || "", "vi");
+    }
+    if (sortBy === "subgroup_asc") {
+      const sgCmp = (a.phan_nhom_nho || "").localeCompare(b.phan_nhom_nho || "", "vi");
+      if (sgCmp !== 0) return sgCmp;
+      return (a.ten_vi_thuoc || "").localeCompare(b.ten_vi_thuoc || "", "vi");
+    }
+    if (sortBy === "name_asc") {
+      return (a.ten_vi_thuoc || "").localeCompare(b.ten_vi_thuoc || "", "vi");
+    }
+    return (a.stt || 0) - (b.stt || 0);
+  });
+
+  return list;
+}
+
+function renderSelectionTable() {
+  const list = getFilteredSortedSelectionHerbs();
+  const selectedSet = new Set(state.progress.selectedIds || []);
+
+  document.getElementById("sel-filter-meta").textContent =
+    `Đang hiển thị ${list.length} vị thuốc • Đã chọn tổng cộng ${selectedSet.size} vị`;
+
+  const masterCb = document.getElementById("sel-master-checkbox");
+  masterCb.checked = list.length > 0 && list.every((h) => selectedSet.has(h.id));
+
+  const tbody = document.getElementById("sel-tbody");
+  tbody.innerHTML = "";
+
+  list.forEach((h) => {
+    const isChecked = selectedSet.has(h.id);
+    const st = state.progress.stats[h.id];
+    let statusBadge = `<span class="tag neutral">Chưa ôn</span>`;
+    if (st) {
+      statusBadge = st.weak
+        ? `<span class="tag">Cần ôn lại</span>`
+        : `<span class="tag ok">Đã đạt (${st.correct}/${st.attempts})</span>`;
+    }
+
+    const tr = document.createElement("tr");
+    if (isChecked) tr.className = "row-selected";
+    tr.innerHTML = `
+      <td style="text-align: center;">
+        <input type="checkbox" class="sel-row-cb" data-id="${h.id}" ${isChecked ? "checked" : ""} />
+      </td>
+      <td>${h.stt || "—"}</td>
+      <td>
+        <strong>${h.ten_vi_thuoc}</strong>
+        <div class="latin-name">${h.ten_khoa_hoc || ""}</div>
+      </td>
+      <td>${h.nhom_tac_dung || "—"}</td>
+      <td>${h.phan_nhom_nho || "—"}</td>
+      <td>
+        <div><strong>Khí:</strong> ${h.tu_khi || "—"} &bull; <strong>Vị:</strong> ${h.ngu_vi || "—"}</div>
+        <div><strong>Quy kinh:</strong> ${h.quy_kinh || "—"}</div>
+      </td>
+      <td>${statusBadge}</td>
+    `;
+
+    const cb = tr.querySelector(".sel-row-cb");
+    cb.addEventListener("change", () => {
+      toggleHerbSelection(h.id, cb.checked);
+      tr.classList.toggle("row-selected", cb.checked);
+    });
+    tbody.appendChild(tr);
+  });
+}
+
+let selectionSyncTimer = null;
+function scheduleSelectionSync() {
+  updateSelectedBadges();
+  localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state.progress));
+  clearTimeout(selectionSyncTimer);
+  selectionSyncTimer = setTimeout(() => {
+    syncProgressToGitHub();
+  }, 1200);
+}
+
+function toggleHerbSelection(herbId, checked) {
+  const set = new Set(state.progress.selectedIds || []);
+  if (checked) set.add(herbId);
+  else set.delete(herbId);
+  state.progress.selectedIds = [...set];
+  scheduleSelectionSync();
+}
+
+/* -------------------- TAB: LỊCH SỬ LÀM BÀI -------------------- */
+function renderHistoryTab() {
+  document.getElementById("hist-user-label").textContent = state.config.userId || "nhan";
+  const history = state.progress.history || [];
+  const statsEntries = Object.entries(state.progress.stats || {});
+
+  const totalSessions = history.length;
+  const totalQuestions = history.reduce((sum, s) => sum + (s.total || 0), 0);
+  const totalPassed = history.reduce((sum, s) => sum + (s.passed || 0), 0);
+  const avgRate = totalQuestions > 0 ? Math.round((totalPassed / totalQuestions) * 100) : 0;
+
+  document.getElementById("hist-overview-grid").innerHTML = `
+    <div class="stat-box"><span class="stat-val">${totalSessions}</span><span class="stat-lbl">Phiên đã làm</span></div>
+    <div class="stat-box"><span class="stat-val">${totalQuestions}</span><span class="stat-lbl">Tổng lượt câu hỏi</span></div>
+    <div class="stat-box"><span class="stat-val">${avgRate}%</span><span class="stat-lbl">Tỷ lệ đạt chung</span></div>
+    <div class="stat-box"><span class="stat-val">${statsEntries.length}</span><span class="stat-lbl">Số vị đã từng ôn</span></div>
+  `;
+
+  // Weak herbs list
+  const weakHerbs = state.herbs.filter((h) => state.progress.stats[h.id]?.weak);
+  document.getElementById("hist-weak-count").textContent = weakHerbs.length;
+  const weakChips = document.getElementById("hist-weak-chips");
+  weakChips.innerHTML = "";
+  if (weakHerbs.length === 0) {
+    weakChips.innerHTML = `<span class="muted">Hiện không có vị thuốc nào bị đánh dấu sai.</span>`;
+    document.getElementById("btn-study-all-weak").disabled = true;
+  } else {
+    document.getElementById("btn-study-all-weak").disabled = false;
+    weakHerbs.forEach((h) => {
+      const st = state.progress.stats[h.id];
+      weakChips.insertAdjacentHTML(
+        "beforeend",
+        `<span class="attr-chip selected" style="cursor:default;">${h.ten_vi_thuoc} (${Math.round((st?.lastScore || 0) * 100)}%)</span>`
+      );
+    });
+  }
+
+  // Session history cards
+  const listEl = document.getElementById("hist-session-list");
+  listEl.innerHTML = "";
+
+  if (history.length === 0) {
+    listEl.innerHTML = `<div class="info-box muted">Chưa có phiên làm bài nào được ghi lại. Hoàn thành một phiên ở tab <strong>Luyện tập</strong> để lưu vào lịch sử!</div>`;
+    return;
+  }
+
+  [...history].reverse().forEach((item) => {
+    const pct = item.total > 0 ? Math.round((item.passed / item.total) * 100) : 0;
+    const pillClass = pct >= 80 ? "good" : pct >= 50 ? "partial" : "bad";
+    const modeLabel = item.mode === "image" ? "🖼️ Thực hành ảnh" : "📝 Lý thuyết";
+    const attrLabels = (item.attributes || [])
+      .map((k) => ATTRIBUTES.find((a) => a.key === k)?.label || k)
+      .join(", ");
+
+    const wrongNames = (item.wrongIds || [])
+      .map((id) => state.herbs.find((h) => h.id === id)?.ten_vi_thuoc)
+      .filter(Boolean);
+
+    const card = document.createElement("div");
+    card.className = "history-card";
+    card.innerHTML = `
+      <div style="flex: 1; min-width: 240px;">
+        <div>
+          <strong>${modeLabel}</strong> &bull;
+          <span>Đạt <strong>${item.passed}/${item.total}</strong> câu</span>
+          <span class="score-pill ${pillClass}" style="margin-left: 8px; padding: 2px 9px; font-size: 0.8rem;">${pct}%</span>
+        </div>
+        <div class="history-meta">🕒 ${formatDateTime(item.finishedAt)} &bull; Đặc tính: ${attrLabels || "—"}</div>
+        ${
+          wrongNames.length > 0
+            ? `<div class="history-wrong-list">Chưa đạt: ${wrongNames.join(", ")}</div>`
+            : `<div class="history-meta" style="color: var(--success);">✅ Đạt toàn bộ câu trong phiên này</div>`
+        }
+      </div>
+      <div class="btn-row">
+        ${
+          wrongNames.length > 0
+            ? `<button type="button" class="btn btn-secondary btn-sm btn-retry-hist">🔁 Ôn lại câu sai</button>`
+            : ""
+        }
+      </div>
+    `;
+
+    const retryBtn = card.querySelector(".btn-retry-hist");
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => {
+        const herbsToRetry = (item.wrongIds || [])
+          .map((id) => state.herbs.find((h) => h.id === id))
+          .filter(Boolean);
+        if (herbsToRetry.length === 0) {
+          showToast("Không tìm thấy dữ liệu các vị thuốc này.", "error");
+          return;
+        }
+        switchTab("study");
+        startSession(herbsToRetry);
+      });
+    }
+
+    listEl.appendChild(card);
+  });
+}
+
 /* -------------------- STUDY SESSION FLOW -------------------- */
 function startSession(customQueue = null) {
   const mode = document.querySelector('input[name="study-mode"]:checked').value;
@@ -491,6 +787,14 @@ function startSession(customQueue = null) {
   let pool = customQueue ? [...customQueue] : [...state.herbs];
 
   if (!customQueue) {
+    if (focus === "selected") {
+      const pickedSet = new Set(state.progress.selectedIds || []);
+      pool = pool.filter((h) => pickedSet.has(h.id));
+      if (pool.length === 0) {
+        showToast("Bạn chưa tick chọn vị thuốc nào ở tab 'Chọn thuốc ôn'!", "error");
+        return;
+      }
+    }
     if (group !== "ALL") {
       pool = pool.filter((h) => h.nhom_tac_dung === group);
     }
@@ -527,7 +831,8 @@ function startSession(customQueue = null) {
     selectedAttrs,
     queue: pool,
     currentIndex: 0,
-    results: []
+    results: [],
+    startedAt: new Date().toISOString()
   };
 
   document.getElementById("study-setup").classList.add("hidden");
@@ -674,6 +979,24 @@ function finishSession() {
   const total = results.length;
   const passed = results.filter((r) => r.passed).length;
   const wrongHerbs = results.filter((r) => !r.passed).map((r) => r.herb);
+
+  if (total > 0) {
+    if (!Array.isArray(state.progress.history)) state.progress.history = [];
+    state.progress.history.push({
+      id: `sess_${Date.now()}`,
+      finishedAt: new Date().toISOString(),
+      mode: state.session.mode,
+      attributes: [...state.session.selectedAttrs],
+      total,
+      passed,
+      wrongIds: wrongHerbs.map((h) => h.id)
+    });
+    // Giữ tối đa 100 phiên gần nhất để file tiến độ luôn gọn nhẹ
+    if (state.progress.history.length > 100) {
+      state.progress.history = state.progress.history.slice(-100);
+    }
+    syncProgressToGitHub();
+  }
 
   document.getElementById("summary-subtitle").textContent = `Bạn đã hoàn thành ${total} câu hỏi trong phiên ôn tập này.`;
   document.getElementById("summary-stats").innerHTML = `
@@ -903,6 +1226,7 @@ async function handleSaveHerb(e) {
     await syncHerbsToGitHub(`${isNew ? "Thêm" : "Cập nhật"} vị thuốc: ${tenViThuoc}`);
     populateGroupSelects();
     renderDatabaseTable();
+    renderSelectionTable();
     if (state.session.active) renderCurrentQuestion();
 
     document.getElementById("edit-modal").classList.add("hidden");
@@ -929,6 +1253,7 @@ async function handleDeleteHerb() {
   await syncHerbsToGitHub(`Xóa vị thuốc: ${herb.ten_vi_thuoc}`);
   populateGroupSelects();
   renderDatabaseTable();
+  renderSelectionTable();
   document.getElementById("edit-modal").classList.add("hidden");
   showToast(`Đã xóa "${herb.ten_vi_thuoc}"`, "info");
 }
@@ -943,7 +1268,14 @@ function loadLocalState() {
     if (Array.isArray(savedHerbs)) state.herbs = savedHerbs;
 
     const savedProg = JSON.parse(localStorage.getItem(STORAGE_KEYS.PROGRESS) || "null");
-    if (savedProg && savedProg.stats) state.progress = savedProg;
+    if (savedProg && typeof savedProg === "object") {
+      state.progress = {
+        updatedAt: savedProg.updatedAt || null,
+        stats: savedProg.stats || {},
+        selectedIds: Array.isArray(savedProg.selectedIds) ? savedProg.selectedIds : [],
+        history: Array.isArray(savedProg.history) ? savedProg.history : []
+      };
+    }
   } catch (e) {
     console.warn("Lỗi đọc localStorage:", e);
   }
@@ -962,15 +1294,10 @@ function fillSettingsForm() {
 
 function bindEvents() {
   document.querySelectorAll(".nav-tab").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".nav-tab").forEach((t) => t.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
-      if (btn.dataset.tab === "database") renderDatabaseTable();
-    });
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
   });
 
+  // Attribute presets
   document.getElementById("btn-preset-basic").addEventListener("click", () => {
     const basics = ["ten_vi_thuoc", "tu_khi", "ngu_vi", "quy_kinh"];
     document.querySelectorAll("#attr-checkboxes input").forEach((cb) => {
@@ -993,6 +1320,7 @@ function bindEvents() {
     });
   });
 
+  // Quiz controls
   document.getElementById("btn-start-session").addEventListener("click", () => startSession());
   document.getElementById("quiz-form").addEventListener("submit", handleAnswerSubmit);
   document.getElementById("btn-skip-question").addEventListener("click", () => {
@@ -1000,9 +1328,13 @@ function bindEvents() {
   });
   document.getElementById("btn-next-question").addEventListener("click", nextQuestion);
   document.getElementById("btn-exit-session").addEventListener("click", () => {
-    state.session.active = false;
-    document.getElementById("study-arena").classList.add("hidden");
-    document.getElementById("study-setup").classList.remove("hidden");
+    if (state.session.results.length > 0) {
+      finishSession();
+    } else {
+      state.session.active = false;
+      document.getElementById("study-arena").classList.add("hidden");
+      document.getElementById("study-setup").classList.remove("hidden");
+    }
   });
   document.getElementById("btn-back-setup").addEventListener("click", () => {
     state.session.active = false;
@@ -1014,6 +1346,93 @@ function bindEvents() {
     if (herb) openEditModal(herb.id);
   });
 
+  // Selection tab controls
+  document.getElementById("sel-search").addEventListener("input", renderSelectionTable);
+  document.getElementById("sel-filter-group").addEventListener("change", () => {
+    populateSubgroupSelect();
+    renderSelectionTable();
+  });
+  document.getElementById("sel-filter-subgroup").addEventListener("change", renderSelectionTable);
+  document.getElementById("sel-sort").addEventListener("change", renderSelectionTable);
+
+  document.getElementById("sel-master-checkbox").addEventListener("change", (e) => {
+    const visible = getFilteredSortedSelectionHerbs();
+    const set = new Set(state.progress.selectedIds || []);
+    visible.forEach((h) => {
+      if (e.target.checked) set.add(h.id);
+      else set.delete(h.id);
+    });
+    state.progress.selectedIds = [...set];
+    scheduleSelectionSync();
+    renderSelectionTable();
+  });
+
+  document.getElementById("btn-sel-visible").addEventListener("click", () => {
+    const visible = getFilteredSortedSelectionHerbs();
+    const set = new Set(state.progress.selectedIds || []);
+    visible.forEach((h) => set.add(h.id));
+    state.progress.selectedIds = [...set];
+    scheduleSelectionSync();
+    renderSelectionTable();
+    showToast(`Đã chọn thêm ${visible.length} vị thuốc đang hiển thị.`, "success");
+  });
+
+  document.getElementById("btn-unsel-visible").addEventListener("click", () => {
+    const visible = getFilteredSortedSelectionHerbs();
+    const set = new Set(state.progress.selectedIds || []);
+    visible.forEach((h) => set.delete(h.id));
+    state.progress.selectedIds = [...set];
+    scheduleSelectionSync();
+    renderSelectionTable();
+  });
+
+  document.getElementById("btn-sel-clear-all").addEventListener("click", () => {
+    if ((state.progress.selectedIds || []).length === 0) return;
+    state.progress.selectedIds = [];
+    scheduleSelectionSync();
+    renderSelectionTable();
+    showToast("Đã bỏ chọn toàn bộ danh sách.", "info");
+  });
+
+  document.getElementById("btn-start-selected-study").addEventListener("click", () => {
+    const pickedSet = new Set(state.progress.selectedIds || []);
+    const pickedHerbs = state.herbs.filter((h) => pickedSet.has(h.id));
+    if (pickedHerbs.length === 0) {
+      showToast("Vui lòng tick chọn ít nhất 1 vị thuốc để bắt đầu ôn!", "error");
+      return;
+    }
+    for (let i = pickedHerbs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pickedHerbs[i], pickedHerbs[j]] = [pickedHerbs[j], pickedHerbs[i]];
+    }
+    switchTab("study");
+    startSession(pickedHerbs);
+  });
+
+  // History tab controls
+  document.getElementById("btn-sync-history-now").addEventListener("click", async () => {
+    await pullAllFromGitHub(true);
+    updateStatsUI();
+    updateSelectedBadges();
+    renderHistoryTab();
+  });
+
+  document.getElementById("btn-study-all-weak").addEventListener("click", () => {
+    const weakHerbs = state.herbs.filter((h) => state.progress.stats[h.id]?.weak);
+    if (weakHerbs.length === 0) return;
+    switchTab("study");
+    startSession(weakHerbs);
+  });
+
+  document.getElementById("btn-clear-history").addEventListener("click", async () => {
+    if (!confirm("Xóa toàn bộ nhật ký các phiên đã làm? (Thống kê từng vị thuốc vẫn được giữ nguyên)")) return;
+    state.progress.history = [];
+    renderHistoryTab();
+    await syncProgressToGitHub();
+    showToast("Đã xóa nhật ký phiên làm bài.", "info");
+  });
+
+  // Database filters
   document.getElementById("db-search").addEventListener("input", renderDatabaseTable);
   document.getElementById("db-filter-group").addEventListener("change", renderDatabaseTable);
   document.getElementById("db-filter-status").addEventListener("change", renderDatabaseTable);
@@ -1026,6 +1445,7 @@ function bindEvents() {
     a.click();
   });
 
+  // Modal events
   document.getElementById("btn-close-modal").addEventListener("click", () =>
     document.getElementById("edit-modal").classList.add("hidden")
   );
@@ -1042,6 +1462,7 @@ function bindEvents() {
   document.getElementById("edit-herb-form").addEventListener("submit", handleSaveHerb);
   document.getElementById("btn-delete-herb").addEventListener("click", handleDeleteHerb);
 
+  // Settings events
   document.getElementById("settings-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     state.config = {
@@ -1060,6 +1481,8 @@ function bindEvents() {
     populateGroupSelects();
     updateStatsUI();
     renderDatabaseTable();
+    renderSelectionTable();
+    renderHistoryTab();
   });
 
   document.getElementById("btn-force-pull").addEventListener("click", async () => {
@@ -1067,6 +1490,8 @@ function bindEvents() {
     populateGroupSelects();
     updateStatsUI();
     renderDatabaseTable();
+    renderSelectionTable();
+    renderHistoryTab();
   });
 
   document.getElementById("btn-force-push").addEventListener("click", async () => {
@@ -1087,6 +1512,7 @@ function bindEvents() {
         localStorage.setItem(STORAGE_KEYS.HERBS, JSON.stringify(state.herbs));
         populateGroupSelects();
         renderDatabaseTable();
+        renderSelectionTable();
         showToast(`Đã nạp thành công ${imported.length} vị thuốc!`, "success");
         if (hasGitHubConfig()) {
           await syncHerbsToGitHub("Nạp dữ liệu duoc_lieu.json mới");
@@ -1110,4 +1536,6 @@ function bindEvents() {
   populateGroupSelects();
   updateStatsUI();
   renderDatabaseTable();
+  renderSelectionTable();
+  renderHistoryTab();
 })();
