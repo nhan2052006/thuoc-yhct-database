@@ -25,6 +25,12 @@
         <button class="nav-tab active" data-tab="study" role="tab" aria-selected="true">
           <span>🎯</span> Luyện tập
         </button>
+        <button class="nav-tab" data-tab="select" role="tab" aria-selected="false">
+          <span>✅</span> Chọn thuốc ôn <span id="badge-selected" class="badge">0</span>
+        </button>
+        <button class="nav-tab" data-tab="history" role="tab" aria-selected="false">
+          <span>📈</span> Lịch sử làm bài
+        </button>
         <button class="nav-tab" data-tab="database" role="tab" aria-selected="false">
           <span>📚</span> Kho dược liệu <span id="badge-count" class="badge">0</span>
         </button>
@@ -105,6 +111,7 @@
                 <label class="field-label" for="filter-focus">Ưu tiên ôn tập</label>
                 <select id="filter-focus" class="input">
                   <option value="all">Ngẫu nhiên toàn bộ</option>
+                  <option value="selected">Danh sách vị thuốc đã tick chọn (Tab Chọn thuốc ôn)</option>
                   <option value="weak">Ưu tiên vị thuốc hay sai / chưa thuộc</option>
                   <option value="has_image">Chỉ vị thuốc đã có ảnh</option>
                 </select>
@@ -216,6 +223,103 @@
       </div>
     </section>
 
+    <!-- ==================== TAB MỚI: CHỌN THUỐC ÔN TẬP ==================== -->
+    <section id="tab-select" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Chọn danh sách thuốc cần ôn tập</h2>
+            <p class="muted">Lọc, sắp xếp theo phân nhóm lớn / phân nhóm nhỏ và tick chọn các vị thuốc muốn tập trung ôn. Danh sách tự động lưu vào tài khoản của bạn.</p>
+          </div>
+          <div class="db-header-actions">
+            <button type="button" id="btn-start-selected-study" class="btn btn-primary">
+              🎯 Ôn tập các vị đã chọn (<span id="sel-btn-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter & Sort Controls -->
+        <div class="select-toolbar">
+          <input type="search" id="sel-search" class="input" placeholder="Tìm nhanh tên vị thuốc, tên Latin, công năng..." />
+          <select id="sel-filter-group" class="input">
+            <option value="ALL">Tất cả phân nhóm lớn (Nhóm tác dụng)</option>
+          </select>
+          <select id="sel-filter-subgroup" class="input">
+            <option value="ALL">Tất cả phân nhóm nhỏ</option>
+          </select>
+          <select id="sel-sort" class="input">
+            <option value="group_asc">Sắp xếp: Phân nhóm lớn &rarr; Nhỏ &rarr; Tên</option>
+            <option value="subgroup_asc">Sắp xếp: Phân nhóm nhỏ &rarr; Tên</option>
+            <option value="name_asc">Sắp xếp: Tên vị thuốc (A &rarr; Z)</option>
+            <option value="stt_asc">Sắp xếp: Số thứ tự gốc</option>
+            <option value="selected_first">Sắp xếp: Đã chọn lên đầu</option>
+          </select>
+        </div>
+
+        <!-- Quick Selection Bar -->
+        <div class="select-bulk-bar">
+          <span id="sel-filter-meta" class="muted">Đang hiển thị 0 vị thuốc</span>
+          <div class="btn-row">
+            <button type="button" id="btn-sel-visible" class="btn btn-secondary btn-sm">☑️ Chọn tất cả đang lọc</button>
+            <button type="button" id="btn-unsel-visible" class="btn btn-secondary btn-sm">⬜ Bỏ chọn đang lọc</button>
+            <button type="button" id="btn-sel-clear-all" class="btn btn-danger btn-sm">🗑️ Xóa toàn bộ danh sách chọn</button>
+          </div>
+        </div>
+
+        <!-- Grouped / List Selection Table -->
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 46px; text-align: center;">
+                  <input type="checkbox" id="sel-master-checkbox" title="Chọn/Bỏ chọn trang hiện tại" />
+                </th>
+                <th style="width: 54px;">STT</th>
+                <th>Vị thuốc</th>
+                <th>Phân nhóm lớn (Nhóm tác dụng)</th>
+                <th>Phân nhóm nhỏ</th>
+                <th>Khí &bull; Vị &bull; Quy kinh</th>
+                <th>Trạng thái ôn</th>
+              </tr>
+            </thead>
+            <tbody id="sel-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB MỚI: LỊCH SỬ LÀM BÀI ==================== -->
+    <section id="tab-history" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2>Nhật ký &amp; Lịch sử làm bài (<span id="hist-user-label">nhan</span>)</h2>
+            <p class="muted">Theo dõi tiến độ từng phiên luyện tập, tỷ lệ đạt và ôn lại nhanh các vị thuốc từng làm sai.</p>
+          </div>
+          <div class="db-header-actions">
+            <button type="button" id="btn-sync-history-now" class="btn btn-secondary">🔄 Đồng bộ từ GitHub</button>
+            <button type="button" id="btn-clear-history" class="btn btn-danger">🗑️ Xóa nhật ký phiên</button>
+          </div>
+        </div>
+
+        <!-- Overview Cards -->
+        <div class="summary-grid" id="hist-overview-grid"></div>
+
+        <!-- Weak Herbs Quick Review -->
+        <div class="info-box mt-16" id="hist-weak-box">
+          <div class="flex-between">
+            <h4>⚠️ Các vị thuốc đang cần ôn lại (<span id="hist-weak-count">0</span> vị)</h4>
+            <button type="button" id="btn-study-all-weak" class="btn btn-primary btn-sm">🔁 Luyện ngay nhóm hay sai</button>
+          </div>
+          <div id="hist-weak-chips" class="chip-grid mt-8"></div>
+        </div>
+
+        <!-- Session History List -->
+        <h3 class="mt-16" style="margin-bottom: 10px;">Lịch sử các phiên đã làm</h3>
+        <div id="hist-session-list" class="history-list"></div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 2: KHO DƯỢC LIỆU ==================== -->
     <section id="tab-database" class="tab-panel">
       <div class="card">
@@ -286,7 +390,7 @@
             <div class="row-2">
               <div class="form-group">
                 <label class="field-label" for="cfg-owner">GitHub Username / Owner</label>
-                <input type="text" id="cfg-owner" class="input" placeholder="ví dụ: vothanhnhan" />
+                <input type="text" id="cfg-owner" class="input" placeholder="ví dụ: nhan2052006" />
               </div>
               <div class="form-group">
                 <label class="field-label" for="cfg-repo">Tên Repository</label>
@@ -344,7 +448,7 @@
           <div class="upload-box mt-16">
             <label class="field-label" for="import-json-file">Nạp file <code>duoc_lieu.json</code> từ thiết bị</label>
             <input type="file" id="import-json-file" accept=".json" class="input" />
-            <small class="hint">Hỗ trợ gộp (merge) hoặc thay thế toàn bộ danh sách vị thuốc hiện tại.</small>
+            <small class="hint">Hỗ trợ thay thế toàn bộ danh sách vị thuốc hiện tại.</small>
           </div>
 
           <div class="info-box mt-16">
