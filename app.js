@@ -32,7 +32,7 @@ const state = {
     dataPath: "duoc_lieu.json",
     ghToken: "",
     geminiKey: "",
-    geminiModel: "gemini-2.5-flash"
+    geminiModel: "gemini-flash-latest"
   },
   herbs: [],
   progress: {
@@ -405,24 +405,54 @@ Danh sách cần chấm:
 ${JSON.stringify(items, null, 2)}`;
 
   try {
-    const model = state.config.geminiModel || "gemini-2.5-flash";
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.config.geminiKey)}`;
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          temperature: 0.1,
-          responseMimeType: "application/json"
-        }
-      })
-    });
+    const preferred = (state.config.geminiModel || "gemini-flash-latest").trim();
+    const candidates = [
+      ...new Set([
+        preferred,
+        "gemini-flash-latest",
+        "gemini-2.5-flash",
+        "gemini-2.5-flash-lite",
+        "gemini-3-flash-preview",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash",
+        "gemini-3.5-flash-lite",
+        "gemini-3.8-flash",
+        "gemini-4-argon"
+      ])
+    ];
 
-    if (!res.ok) throw new Error(`Gemini API HTTP ${res.status}`);
-    const data = await res.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-    const parsed = JSON.parse(rawText);
+    let parsed = null;
+    let lastErr = null;
+
+    for (const model of candidates) {
+      try {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.config.geminiKey)}`;
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              temperature: 0.1,
+              responseMimeType: "application/json"
+            }
+          })
+        });
+
+        if (!res.ok) {
+          lastErr = new Error(`Model ${model} HTTP ${res.status}`);
+          continue;
+        }
+        const data = await res.json();
+        const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        parsed = JSON.parse(rawText);
+        break;
+      } catch (e) {
+        lastErr = e;
+      }
+    }
+
+    if (!parsed) throw lastErr || new Error("Không gọi được Gemini API");
 
     const merged = items.map((item) => {
       const found = (parsed.results || []).find((r) => r.key === item.key);
@@ -1289,7 +1319,7 @@ function fillSettingsForm() {
   document.getElementById("cfg-data-path").value = state.config.dataPath || "duoc_lieu.json";
   document.getElementById("cfg-gh-token").value = state.config.ghToken || "";
   document.getElementById("cfg-gemini-key").value = state.config.geminiKey || "";
-  document.getElementById("cfg-gemini-model").value = state.config.geminiModel || "gemini-2.5-flash";
+  document.getElementById("cfg-gemini-model").value = state.config.geminiModel || "gemini-flash-latest";
 }
 
 function bindEvents() {
