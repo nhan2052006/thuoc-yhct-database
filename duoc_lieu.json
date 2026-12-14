@@ -410,6 +410,7 @@
   {
     "id": "dl_025_phu_tu",
     "stt": 25,
+    "image": "images/dl_025_phu_tu_1797217432819.webp",
     "ten_vi_thuoc": "Phụ tử",
     "ten_khoa_hoc": "Aconitum carmichaeli/fortunei",
     "nhom_tac_dung": "Khử hàn",
@@ -417,12 +418,11 @@
     "tu_khi": "Đại nhiệt",
     "ngu_vi": "Cay (Tân), Ngọt (Cam)",
     "quy_kinh": "Thận, Tâm, Tỳ",
-    "bo_phan_dung": "Rễ",
+    "bo_phan_dung": "Rễ củ nhánh",
     "cong_nang": "Hồi dương cứu nghịch, bổ hỏa trợ dương, tán hàn, chỉ thống, ấm Thận, hành thủy, cầm tiêu chảy",
     "chu_tri": "• Hồi dương cứu nghịch, bổ hỏa trợ dương\n• Tán hàn, chỉ thống\n• Ấm Thận, hành thủy\n• Cầm tiêu chảy",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_026_can_khuong",
