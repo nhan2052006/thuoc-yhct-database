@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:59:59.046Z",
+  "updatedAt": "2026-12-14T03:00:17.299Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -255,6 +255,22 @@
       "passed": 0,
       "wrongIds": [
         "dl_009_tan_di"
+      ]
+    },
+    {
+      "id": "sess_1797217217299",
+      "finishedAt": "2026-12-14T03:00:17.299Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "bo_phan_dung"
+      ],
+      "total": 7,
+      "passed": 4,
+      "wrongIds": [
+        "dl_011_tia_to",
+        "dl_005_ma_hoang",
+        "dl_002_bach_chi"
       ]
     }
   ]
