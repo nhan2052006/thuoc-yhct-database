@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T06:15:00.854Z",
+  "updatedAt": "2026-12-14T06:15:05.636Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -342,6 +342,18 @@
         "dl_005_ma_hoang",
         "dl_002_bach_chi"
       ]
+    },
+    {
+      "id": "sess_1797228905636",
+      "finishedAt": "2026-12-14T06:15:05.636Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "bo_phan_dung"
+      ],
+      "total": 1,
+      "passed": 1,
+      "wrongIds": []
     }
   ]
 }
