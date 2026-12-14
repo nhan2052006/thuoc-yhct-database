@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T03:10:24.531Z",
+  "updatedAt": "2026-12-14T03:10:26.444Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -147,7 +147,8 @@
     }
   },
   "selectedIds": [
-    "dl_013_cat_can"
+    "dl_013_cat_can",
+    "dl_016_dam_truc_diep"
   ],
   "history": [
     {
