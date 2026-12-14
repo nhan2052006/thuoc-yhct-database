@@ -70,6 +70,7 @@
   {
     "id": "dl_005_ma_hoang",
     "stt": 5,
+    "image": "images/dl_005_ma_hoang_1797216866651.webp",
     "ten_vi_thuoc": "Ma hoàng",
     "ten_khoa_hoc": "Ephedrae",
     "nhom_tac_dung": "Giải biểu",
@@ -81,8 +82,7 @@
     "cong_nang": "Phát tán phong hàn, thông khí, bình suyễn, lợi tiểu tiêu phù",
     "chu_tri": "• Phát tán phong hàn\n• Thông khí, bình suyễn:\n• Lợi tiểu tiêu phù: phù thũng mới mắc do viêm thận cấp",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_006_phong_phong",
