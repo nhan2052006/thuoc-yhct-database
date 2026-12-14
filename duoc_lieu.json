@@ -257,6 +257,7 @@
   {
     "id": "dl_016_dam_truc_diep",
     "stt": 16,
+    "image": "images/dl_016_dam_truc_diep_1797217709683.webp",
     "ten_vi_thuoc": "Đạm trúc diệp",
     "ten_khoa_hoc": "Lophatherum gracile",
     "nhom_tac_dung": "Giải biểu",
@@ -264,12 +265,11 @@
     "tu_khi": "Hàn (lạnh)",
     "ngu_vi": "Cay (Tân), Đắng (Khổ)",
     "quy_kinh": "Phế, Tiểu trường, Tâm",
-    "bo_phan_dung": "Toàn bộ cây",
+    "bo_phan_dung": "Toàn bộ cây bỏ rễ",
     "cong_nang": "Tuyên tán phong nhiệt, trừ phiền, lợi tiểu",
     "chu_tri": "• Tuyên tán phong nhiệt\n• Trừ phiền: trẻ con sốt cao, co giật, bứt rứt, miệng lưỡi lở loét, sưng đau lợi răng\n• Lợi tiểu",
     "ten_khac": "Cỏ lá tre",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_017_man_kinh_tu",
