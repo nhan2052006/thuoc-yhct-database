@@ -461,6 +461,7 @@
   {
     "id": "dl_028_dinh_huong",
     "stt": 28,
+    "image": "images/dl_028_dinh_huong_1797218279249.webp",
     "ten_vi_thuoc": "Đinh hương",
     "ten_khoa_hoc": "Syzygium aromaticum",
     "nhom_tac_dung": "Khử hàn",
@@ -472,8 +473,7 @@
     "cong_nang": "Ôn trung giáng nghịch, bổ Thận trợ dương, chỉ thống",
     "chu_tri": "• Ôn trung giáng nghịch\n• Bổ Thận trợ dương\n• Chỉ thống",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_029_ngo_thu_du",
