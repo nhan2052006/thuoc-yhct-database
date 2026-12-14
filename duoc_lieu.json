@@ -172,6 +172,7 @@
   {
     "id": "dl_011_tia_to",
     "stt": 11,
+    "image": "images/dl_011_tia_to_1797216622883.webp",
     "ten_vi_thuoc": "Tía tô",
     "ten_khoa_hoc": "Perilla frutescens",
     "nhom_tac_dung": "Giải biểu",
@@ -183,8 +184,7 @@
     "cong_nang": "Giải biểu tán hàn, hành khí hoà Vị (Tô diệp); lý khí, an thai (Tô ngạnh)",
     "chu_tri": "• Phát tán phong hàn, phát hãn, hạ nhiệt\n• Hành khí hoà Vị: ứ trệ, khó tiêu, đầy bụng; trị ngộ độc thức ăn; trị say tàu xe\n• Lý khí, an thai: can khí uất kết gây động thai\n• Giải độc, sát trùng",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_012_bac_ha_nam",
