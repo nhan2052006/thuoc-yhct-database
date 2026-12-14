@@ -342,6 +342,7 @@
   {
     "id": "dl_021_tang_diep",
     "stt": 21,
+    "image": "images/dl_021_tang_diep_1797217578529.webp",
     "ten_vi_thuoc": "Tang diệp",
     "ten_khoa_hoc": "Morus alba",
     "nhom_tac_dung": "Giải biểu",
@@ -353,8 +354,7 @@
     "cong_nang": "Tuyên tán phong nhiệt, cố biểu liễm hãn, thanh Can minh mục, thanh Phế chỉ khái",
     "chu_tri": "• Tuyên tán phong nhiệt\n• Cố biểu liễm hãn: điều tiết mồ hôi trong trường hợp ra mồ hôi nhiều, mồ hôi trộm\n• Thanh Can minh mục: kinh Can bị phong nhiệt\n• Thanh Phế chỉ khái",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_022_thang_ma",
