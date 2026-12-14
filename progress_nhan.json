@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T17:31:16.173Z",
+  "updatedAt": "2026-12-14T17:32:27.108Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -74,9 +74,9 @@
       "weak": true
     },
     "dl_004_kinh_gioi": {
-      "attempts": 5,
+      "attempts": 6,
       "correct": 1,
-      "lastScore": 0.73,
+      "lastScore": 0.54,
       "weak": true
     },
     "dl_005_ma_hoang": {
