@@ -53,6 +53,7 @@
   {
     "id": "dl_004_kinh_gioi",
     "stt": 4,
+    "image": "images/dl_004_kinh_gioi_1797216806816.webp",
     "ten_vi_thuoc": "Kinh giới",
     "ten_khoa_hoc": "Elsholtzi ciliata/cristata",
     "nhom_tac_dung": "Giải biểu",
@@ -64,8 +65,7 @@
     "cong_nang": "Phát tán phong hàn, giải độc, khử ứ, chỉ huyết, chỉ kinh, khử phong, lợi đại tiểu tiện",
     "chu_tri": "• Phát tán phong hàn:\n• Giải độc: làm cho sởi đậu mọc\n• Khử ứ, chỉ huyết, chỉ kinh\n• Khử phong: trị chứng trúng phong, giải khẩu\n• Lợi đại tiểu tiện",
     "ten_khac": "Bán biên tô, Tiểu kinh giới, Bài hương thảo",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_005_ma_hoang",
