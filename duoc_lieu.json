@@ -104,6 +104,7 @@
   {
     "id": "dl_007_que_chi",
     "stt": 7,
+    "image": "images/dl_007_que_chi_1797216742363.webp",
     "ten_vi_thuoc": "Quế chi",
     "ten_khoa_hoc": "Cinnamomum cassia/zeylanicum/loureirii",
     "nhom_tac_dung": "Giải biểu",
@@ -115,8 +116,7 @@
     "cong_nang": "Phát tán phong hàn, thông dương khí, ôn kinh thông mạch, hành huyết, chỉ thống",
     "chu_tri": "• Phát tán phong hàn\n• Thông dương khí: dùng khi Thận dương suy yếu, dương khí ứ trệ, có thể sinh ứ đọng nước trong cơ thể → phù\n• Ôn kinh thông mạch: hành huyết, chỉ thống, trị phong hàn thấp trệ",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_008_sinh_khuong",
