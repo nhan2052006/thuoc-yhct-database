@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:56:34.570Z",
+  "updatedAt": "2026-12-14T02:56:37.235Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -147,7 +147,9 @@
     }
   },
   "selectedIds": [
-    "dl_002_bach_chi"
+    "dl_002_bach_chi",
+    "dl_004_kinh_gioi",
+    "dl_005_ma_hoang"
   ],
   "history": [
     {
