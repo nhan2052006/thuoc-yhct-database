@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T16:24:10.333Z",
+  "updatedAt": "2026-12-14T16:24:23.119Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -559,6 +559,45 @@
         "dl_027_dai_hoi",
         "dl_032_tieu_hoi",
         "dl_002_bach_chi"
+      ]
+    },
+    {
+      "id": "sess_1797265463119",
+      "finishedAt": "2026-12-14T16:24:23.119Z",
+      "mode": "theory",
+      "attributes": [
+        "ten_vi_thuoc",
+        "tu_khi",
+        "ngu_vi",
+        "quy_kinh",
+        "bo_phan_dung",
+        "cong_nang"
+      ],
+      "total": 25,
+      "passed": 3,
+      "wrongIds": [
+        "dl_038_lien_kieu",
+        "dl_053_dia_cot_bi",
+        "dl_049_long_dom_thao",
+        "dl_044_doan_thach_cao",
+        "dl_045_tri_mau",
+        "dl_048_hoang_lien",
+        "dl_046_hoang_ba",
+        "dl_034_bach_hoa_xa_thiet_thao",
+        "dl_041_chi_tu",
+        "dl_055_mau_don_bi",
+        "dl_054_huyen_sam",
+        "dl_036_diep_ha_chau",
+        "dl_037_kim_ngan_hoa",
+        "dl_039_sai_dat",
+        "dl_043_sinh_thach_cao",
+        "dl_058_thuc_dia",
+        "dl_052_co_muc",
+        "dl_050_nhan_tran",
+        "dl_042_ha_kho_thao",
+        "dl_051_bach_mao_can",
+        "dl_040_tho_phuc_linh",
+        "dl_035_bo_cong_anh"
       ]
     }
   ]
