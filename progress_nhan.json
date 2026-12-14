@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T03:26:15.956Z",
+  "updatedAt": "2026-12-14T03:26:17.385Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -324,6 +324,26 @@
         "dl_016_dam_truc_diep",
         "dl_018_nguu_bang_tu",
         "dl_023_thuyen_thoai"
+      ]
+    },
+    {
+      "id": "sess_1797218777385",
+      "finishedAt": "2026-12-14T03:26:17.385Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "bo_phan_dung"
+      ],
+      "total": 20,
+      "passed": 13,
+      "wrongIds": [
+        "dl_018_nguu_bang_tu",
+        "dl_013_cat_can",
+        "dl_011_tia_to",
+        "dl_004_kinh_gioi",
+        "dl_017_man_kinh_tu",
+        "dl_005_ma_hoang",
+        "dl_002_bach_chi"
       ]
     }
   ]
