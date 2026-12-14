@@ -376,6 +376,7 @@
   {
     "id": "dl_023_thuyen_thoai",
     "stt": 23,
+    "image": "images/dl_023_thuyen_thoai_1797217736485.webp",
     "ten_vi_thuoc": "Thuyền thoái",
     "ten_khoa_hoc": "Cryptotympana pustulata",
     "nhom_tac_dung": "Giải biểu",
@@ -387,8 +388,7 @@
     "cong_nang": "Tuyên tán phong nhiệt, giải kinh, thấu chẩn, tiêu màng",
     "chu_tri": "• Tuyên tán phong nhiệt\n• Giải kinh: trị kinh phong, uốn ván → Bài Ngũ hổ truy phong thang\n• Thấu chẩn\n• Tiêu màng",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_024_nhuc_que",
