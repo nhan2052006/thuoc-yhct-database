@@ -512,6 +512,7 @@
   {
     "id": "dl_031_thao_qua",
     "stt": 31,
+    "image": "images/dl_031_thao_qua_1797218228549.webp",
     "ten_vi_thuoc": "Thảo quả",
     "ten_khoa_hoc": "Amomum aromaticum",
     "nhom_tac_dung": "Khử hàn",
@@ -523,8 +524,7 @@
     "cong_nang": "Ôn trung táo thấp, tiêu thực, trừ đờm, triệt ngược",
     "chu_tri": "• Ôn trung táo thấp\n• Tiêu thực\n• Triệt ngược\n• Trừ đờm\n• Điều trị hôi miệng, viêm lợi",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_032_tieu_hoi",
