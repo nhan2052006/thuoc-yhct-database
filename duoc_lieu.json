@@ -274,6 +274,7 @@
   {
     "id": "dl_017_man_kinh_tu",
     "stt": 17,
+    "image": "images/dl_017_man_kinh_tu_1797217633160.webp",
     "ten_vi_thuoc": "Mạn kinh tử",
     "ten_khoa_hoc": "Vitex trifolia",
     "nhom_tac_dung": "Giải biểu",
@@ -285,8 +286,7 @@
     "cong_nang": "Tuyên tán phong nhiệt, thanh Can minh mục, khu phong chỉ thống, lợi niệu",
     "chu_tri": "• Tuyên tán phong nhiệt\n• Thanh Can minh mục\n• Khu phong chỉ thống\n• Lợi niệu",
     "ten_khac": "Quan âm biển",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_018_nguu_bang_tu",
