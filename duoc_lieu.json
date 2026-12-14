@@ -529,6 +529,7 @@
   {
     "id": "dl_032_tieu_hoi",
     "stt": 32,
+    "image": "images/dl_032_tieu_hoi_1797218303396.webp",
     "ten_vi_thuoc": "Tiểu hồi",
     "ten_khoa_hoc": "Foeniculum vulgare",
     "nhom_tac_dung": "Khử hàn",
@@ -540,8 +541,7 @@
     "cong_nang": "Tán hàn, hành khí, chỉ thống, hòa Vị, ôn Thận",
     "chu_tri": "• Tán hàn\n• Hành khí, chỉ thống\n• Hòa vị\n• Ôn Thận",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_033_xuyen_tieu",
