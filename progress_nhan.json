@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T02:58:32.944Z",
+  "updatedAt": "2026-12-14T02:59:07.607Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -122,9 +122,9 @@
       "weak": true
     },
     "dl_011_tia_to": {
-      "attempts": 1,
+      "attempts": 2,
       "correct": 0,
-      "lastScore": 0.21,
+      "lastScore": 0.5,
       "weak": true
     },
     "dl_186_tram_bau": {
