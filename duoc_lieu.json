@@ -495,6 +495,7 @@
   {
     "id": "dl_030_sa_nhan",
     "stt": 30,
+    "image": "images/dl_030_sa_nhan_1797218179407.webp",
     "ten_vi_thuoc": "Sa nhân",
     "ten_khoa_hoc": "Amomum villosum",
     "nhom_tac_dung": "Khử hàn",
@@ -506,8 +507,7 @@
     "cong_nang": "Ôn trung tán hàn, khai vị tiêu thực, hành khí hóa thấp, an thai",
     "chu_tri": "• Ôn trung tán hàn, khai vị tiêu thực\n• Hành khí hóa thấp\n• An thai",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_031_thao_qua",
