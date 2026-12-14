@@ -206,6 +206,7 @@
   {
     "id": "dl_013_cat_can",
     "stt": 13,
+    "image": "images/dl_013_cat_can_1797217671755.webp",
     "ten_vi_thuoc": "Cát căn",
     "ten_khoa_hoc": "Pueraria thomsonii",
     "nhom_tac_dung": "Giải biểu",
@@ -213,12 +214,11 @@
     "tu_khi": "Bình",
     "ngu_vi": "Cay (Tân), Ngọt (Cam)",
     "quy_kinh": "Tỳ, Vị",
-    "bo_phan_dung": "Rễ",
+    "bo_phan_dung": "Rễ củ",
     "cong_nang": "Tuyên tán phong nhiệt, giải độc, sinh tân dịch, chỉ khát, thanh Tâm nhiệt",
     "chu_tri": "• Tuyên tán phong nhiệt: trị ngoại cảm phong nhiệt\n• Giải độc: làm cho sởi mọc hoàn toàn\n• Sinh tân dịch, chỉ khát\n• Thanh Tâm nhiệt: niêm mạc miêng, môi, lưỡi lở loét sinh mụn nhọt",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_014_cuc_hoa",
