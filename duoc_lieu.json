@@ -155,6 +155,7 @@
   {
     "id": "dl_010_te_tan",
     "stt": 10,
+    "image": "images/dl_010_te_tan_1797216682612.webp",
     "ten_vi_thuoc": "Tế tân",
     "ten_khoa_hoc": "Asarum",
     "nhom_tac_dung": "Giải biểu",
@@ -162,12 +163,11 @@
     "tu_khi": "Ôn (ấm)",
     "ngu_vi": "Cay (Tân)",
     "quy_kinh": "Phế, Thận, Tâm",
-    "bo_phan_dung": "Hoa, Rễ, Thân rễ",
+    "bo_phan_dung": "Rễ, Thân rễ",
     "cong_nang": "Phát tán phong hàn, khử phong giảm đau, khử ứ, chỉ khái",
     "chu_tri": "• Phát tán phong hàn\n• Khử ứ chỉ khái\n• Khử phong, giảm đau",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_011_tia_to",
