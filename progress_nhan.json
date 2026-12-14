@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T03:09:48.190Z",
+  "updatedAt": "2026-12-14T03:09:53.350Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -154,7 +154,10 @@
     "dl_009_tan_di",
     "dl_010_te_tan",
     "dl_011_tia_to",
-    "dl_013_cat_can"
+    "dl_013_cat_can",
+    "dl_016_dam_truc_diep",
+    "dl_017_man_kinh_tu",
+    "dl_018_nguu_bang_tu"
   ],
   "history": [
     {
