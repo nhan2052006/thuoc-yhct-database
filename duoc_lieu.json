@@ -444,6 +444,7 @@
   {
     "id": "dl_027_dai_hoi",
     "stt": 27,
+    "image": "images/dl_027_dai_hoi_1797218256809.webp",
     "ten_vi_thuoc": "Đại hồi",
     "ten_khoa_hoc": "Illicium verum",
     "nhom_tac_dung": "Khử hàn",
@@ -455,8 +456,7 @@
     "cong_nang": "Ôn dương, tán hàn, kiện Tỳ, tiêu thực, lý khí, hoạt huyết, chỉ thống, giải độc",
     "chu_tri": "• Ôn dương, tán hàn\n• Kiện Tỳ, tiêu thực\n• Lý khí, chỉ thống\n• Hoạt huyết, chỉ thống\n• Giải độc",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_028_dinh_huong",
