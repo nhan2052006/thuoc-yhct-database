@@ -337,43 +337,106 @@ function compressImageToBase64(file, maxWidth = 800, quality = 0.82) {
 
 /* -------------------- AI GRADING (GEMINI API + FALLBACK) -------------------- */
 function localSemanticFallback(expected, actual) {
-  const norm = (s) =>
+  const aliasMap = new Map([
+    ["am", "on"],
+    ["on am", "on"],
+    ["lanh", "han"],
+    ["han lanh", "han"],
+    ["mat", "luong"],
+    ["mat luong", "luong"],
+    ["nong", "nhiet"],
+    ["nong nhiet", "nhiet"],
+    ["cay tan", "cay"],
+    ["tan", "cay"],
+    ["ngot cam", "ngot"],
+    ["cam", "ngot"],
+    ["chua toan", "chua"],
+    ["toan", "chua"],
+    ["dang kho", "dang"],
+    ["kho", "dang"],
+    ["man ham", "man"],
+    ["ham", "man"],
+    ["nhat dam", "nhat"],
+    ["dam", "nhat"],
+    ["sap", "chat"]
+  ]);
+
+  const stripDiacritics = (s) =>
     (s || "")
-      .toLowerCase()
-      .replace(/^(tên thuốc|vị thuốc|quy kinh|tứ khí|ngũ vị|công năng|chủ trị)\s*:\s*/i, "")
-      .replace(/[•\-()]/g, " ")
+      .replace(/Đ/g, "D")
+      .replace(/đ/g, "d")
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase();
+
+  const normToken = (s) => {
+    let clean = stripDiacritics(s)
+      .replace(/\([^)]*\)/g, " ")
+      .replace(/^(ten thuoc|vi thuoc|quy kinh|tu khi|ngu vi|cong nang|chu tri)\s*:\s*/i, "")
+      .replace(/[•\-–—/]+/g, " ")
+      .replace(/[^a-z0-9,\s]+/g, " ")
       .replace(/\s+/g, " ")
       .trim();
+    return aliasMap.get(clean) || clean;
+  };
 
-  const expNorm = norm(expected);
-  const actNorm = norm(actual);
+  const splitMeanings = (raw) => {
+    const baseParts = (raw || "")
+      .split(/[,;\n]+/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+
+    const expanded = [];
+    for (const part of baseParts) {
+      const cleaned = normToken(part);
+      if (!cleaned) continue;
+      expanded.push(cleaned);
+
+      // Nếu người dùng gõ liền nhiều khí/vị như "cay ngot" hoặc "on mat"
+      const words = cleaned.split(" ").filter(Boolean);
+      if (words.length > 1) {
+        const mappedWords = words.map((w) => aliasMap.get(w) || w);
+        if (mappedWords.length > 1 && mappedWords.every((w) => w.length >= 2)) {
+          expanded.push(...mappedWords);
+        }
+      }
+    }
+    return [...new Set(expanded)];
+  };
+
+  const expNorm = normToken(expected);
+  const actNorm = normToken(actual);
+
   if (!expNorm && !actNorm) return { score: 1, status: "correct", feedback: "Không có dữ liệu yêu cầu." };
   if (!actNorm) return { score: 0, status: "wrong", feedback: "Chưa nhập câu trả lời." };
   if (expNorm === actNorm) return { score: 1, status: "correct", feedback: "Chính xác hoàn toàn." };
 
-  const expTokens = expNorm.split(/[,;\n]+/).map((t) => t.trim()).filter(Boolean);
-  const actTokens = actNorm.split(/[,;\n]+/).map((t) => t.trim()).filter(Boolean);
+  const expParts = (expected || "")
+    .split(/[,;\n]+/)
+    .map((p) => normToken(p))
+    .filter(Boolean);
+  const actTokens = splitMeanings(actual);
 
-  if (expTokens.length > 1) {
+  if (expParts.length > 1) {
     let matched = 0;
-    expTokens.forEach((et) => {
-      if (actTokens.some((at) => at === et || et.includes(at) || at.includes(et))) {
+    for (const ep of expParts) {
+      if (actTokens.some((at) => at === ep || ep.includes(at) || at.includes(ep))) {
         matched++;
       }
-    });
-    const ratio = matched / expTokens.length;
-    if (ratio >= 0.99) return { score: 1, status: "correct", feedback: "Đủ các ý chính (chấp nhận đảo thứ tự)." };
-    if (ratio >= 0.4) {
+    }
+    const ratio = matched / expParts.length;
+    if (ratio >= 0.99) return { score: 1, status: "correct", feedback: "Đủ các ý chính (chấp nhận đảo thứ tự hoặc gõ liền)." };
+    if (ratio > 0) {
       return {
         score: Number(ratio.toFixed(2)),
         status: "partial",
-        feedback: `Đúng ${matched}/${expTokens.length} ý chính. Kiểm tra lại phần còn thiếu.`
+        feedback: `Đúng ${matched}/${expParts.length} ý chính. Kiểm tra lại phần còn thiếu.`
       };
     }
   }
 
-  if (expNorm.includes(actNorm) && actNorm.length >= 3) {
-    return { score: 0.85, status: "correct", feedback: "Khớp nội dung cốt lõi (bỏ qua từ phụ)." };
+  if (expNorm.includes(actNorm) && actNorm.length >= 2) {
+    return { score: 0.9, status: "correct", feedback: "Khớp nội dung cốt lõi (bỏ qua chú thích/từ phụ)." };
   }
 
   return { score: 0, status: "wrong", feedback: "Chưa khớp với đáp án chuẩn." };
