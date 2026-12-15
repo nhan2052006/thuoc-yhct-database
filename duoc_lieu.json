@@ -835,6 +835,7 @@
   {
     "id": "dl_050_nhan_tran",
     "stt": 50,
+    "image": "images/dl_050_nhan_tran_1797299081416.webp",
     "ten_vi_thuoc": "Nhân trần",
     "ten_khoa_hoc": "Adenosma caeruleum",
     "nhom_tac_dung": "Thanh nhiệt",
@@ -846,8 +847,7 @@
     "cong_nang": "Thanh nhiệt lợi thấp, thoái hoàng",
     "chu_tri": "Thanh nhiệt lợi thấp, thoái hoàng",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_051_bach_mao_can",
