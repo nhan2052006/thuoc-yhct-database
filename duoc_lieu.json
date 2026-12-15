@@ -852,6 +852,7 @@
   {
     "id": "dl_051_bach_mao_can",
     "stt": 51,
+    "image": "images/dl_051_bach_mao_can_1797299822861.webp",
     "ten_vi_thuoc": "Bạch mao căn",
     "ten_khoa_hoc": "Imperata cylindrica",
     "nhom_tac_dung": "Thanh nhiệt",
@@ -863,8 +864,7 @@
     "cong_nang": "Thanh nhiệt, lương huyết, chỉ huyết, lợi niệu",
     "chu_tri": "• Thanh nhiệt: trừ phục nhiệt\n• Lương huyết, chỉ huyết: trị tiểu ra máu, thổ huyết, mục huyết, khái huyết,…\n• Lợi niệu",
     "ten_khac": "Cỏ tranh, Rễ tranh",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_052_co_muc",
