@@ -123,6 +123,23 @@ function resolveImageUrl(path) {
   return path;
 }
 
+const preloadedImageCache = new Set();
+
+function preloadUpcomingImages(count = 3) {
+  if (state.session.mode !== "image") return;
+  const { queue, currentIndex } = state.session;
+  for (let offset = 1; offset <= count; offset++) {
+    const nextHerb = queue[currentIndex + offset];
+    if (!nextHerb || !nextHerb.image) continue;
+    const url = resolveImageUrl(nextHerb.image);
+    if (!url || preloadedImageCache.has(url)) continue;
+    preloadedImageCache.add(url);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+  }
+}
+
 function formatDateTime(isoStr) {
   if (!isoStr) return "—";
   try {
@@ -888,8 +905,10 @@ function renderCurrentQuestion() {
 
   if (mode === "image") {
     imgWrap.classList.remove("hidden");
+    imgEl.decoding = "async";
     imgEl.src = resolveImageUrl(herb.image);
     clueBox.innerHTML = `<div class="clue-title">Nhận diện dược liệu qua hình ảnh</div><div class="clue-main">Quan sát hình ảnh và điền các đặc tính bên dưới</div>`;
+    preloadUpcomingImages(3);
   } else {
     imgWrap.classList.add("hidden");
     const clueMeta = ATTRIBUTES.find((a) => a.key === clueField);
