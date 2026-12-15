@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14T17:32:55.382Z",
+  "updatedAt": "2026-12-15T02:45:59.939Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -20,27 +20,27 @@
       "weak": true
     },
     "dl_023_thuyen_thoai": {
-      "attempts": 6,
-      "correct": 3,
-      "lastScore": 0.78,
-      "weak": true
+      "attempts": 4,
+      "correct": 2,
+      "lastScore": 0.81,
+      "weak": false
     },
     "dl_021_tang_diep": {
-      "attempts": 6,
-      "correct": 5,
+      "attempts": 5,
+      "correct": 4,
       "lastScore": 0.81,
       "weak": false
     },
     "dl_009_tan_di": {
-      "attempts": 6,
-      "correct": 3,
-      "lastScore": 0.64,
-      "weak": true
+      "attempts": 4,
+      "correct": 2,
+      "lastScore": 1,
+      "weak": false
     },
     "dl_017_man_kinh_tu": {
-      "attempts": 5,
+      "attempts": 3,
       "correct": 1,
-      "lastScore": 0.77,
+      "lastScore": 0.5,
       "weak": true
     },
     "dl_015_dam_dau_xi": {
@@ -56,10 +56,10 @@
       "weak": true
     },
     "dl_018_nguu_bang_tu": {
-      "attempts": 5,
-      "correct": 2,
-      "lastScore": 0.86,
-      "weak": false
+      "attempts": 3,
+      "correct": 0,
+      "lastScore": 0.5,
+      "weak": true
     },
     "dl_012_bac_ha_nam": {
       "attempts": 1,
@@ -68,34 +68,34 @@
       "weak": false
     },
     "dl_010_te_tan": {
-      "attempts": 5,
+      "attempts": 4,
       "correct": 2,
       "lastScore": 0.77,
       "weak": true
     },
     "dl_004_kinh_gioi": {
-      "attempts": 6,
+      "attempts": 4,
       "correct": 1,
-      "lastScore": 0.54,
+      "lastScore": 0.68,
       "weak": true
     },
     "dl_005_ma_hoang": {
-      "attempts": 5,
+      "attempts": 3,
       "correct": 0,
-      "lastScore": 0.54,
+      "lastScore": 0.5,
       "weak": true
     },
     "dl_013_cat_can": {
-      "attempts": 4,
+      "attempts": 3,
       "correct": 1,
-      "lastScore": 0.63,
+      "lastScore": 0,
       "weak": true
     },
     "dl_016_dam_truc_diep": {
-      "attempts": 5,
+      "attempts": 3,
       "correct": 1,
-      "lastScore": 0.73,
-      "weak": true
+      "lastScore": 0.93,
+      "weak": false
     },
     "dl_008_sinh_khuong": {
       "attempts": 1,
@@ -104,16 +104,16 @@
       "weak": false
     },
     "dl_002_bach_chi": {
-      "attempts": 9,
+      "attempts": 4,
       "correct": 0,
-      "lastScore": 0.64,
+      "lastScore": 0.76,
       "weak": true
     },
     "dl_007_que_chi": {
-      "attempts": 4,
+      "attempts": 3,
       "correct": 2,
-      "lastScore": 0.51,
-      "weak": true
+      "lastScore": 1,
+      "weak": false
     },
     "dl_003_cao_ban": {
       "attempts": 1,
@@ -122,9 +122,9 @@
       "weak": true
     },
     "dl_011_tia_to": {
-      "attempts": 5,
+      "attempts": 4,
       "correct": 0,
-      "lastScore": 0.33,
+      "lastScore": 0.57,
       "weak": true
     },
     "dl_186_tram_bau": {
@@ -146,196 +146,46 @@
       "weak": true
     },
     "dl_022_thang_ma": {
-      "attempts": 3,
+      "attempts": 2,
       "correct": 2,
-      "lastScore": 0.67,
-      "weak": true
+      "lastScore": 1,
+      "weak": false
     },
     "dl_025_phu_tu": {
-      "attempts": 2,
+      "attempts": 1,
       "correct": 1,
-      "lastScore": 0.76,
-      "weak": true
+      "lastScore": 1,
+      "weak": false
     },
     "dl_028_dinh_huong": {
-      "attempts": 2,
+      "attempts": 1,
       "correct": 1,
-      "lastScore": 0.6,
-      "weak": true
+      "lastScore": 0.93,
+      "weak": false
     },
     "dl_030_sa_nhan": {
-      "attempts": 2,
+      "attempts": 1,
       "correct": 1,
-      "lastScore": 0.42,
-      "weak": true
+      "lastScore": 1,
+      "weak": false
     },
     "dl_024_nhuc_que": {
-      "attempts": 3,
+      "attempts": 1,
       "correct": 1,
-      "lastScore": 0.74,
-      "weak": true
+      "lastScore": 1,
+      "weak": false
     },
     "dl_032_tieu_hoi": {
-      "attempts": 2,
+      "attempts": 1,
       "correct": 1,
-      "lastScore": 0.71,
-      "weak": true
+      "lastScore": 1,
+      "weak": false
     },
     "dl_027_dai_hoi": {
-      "attempts": 2,
-      "correct": 1,
-      "lastScore": 0.54,
-      "weak": true
-    },
-    "dl_056_sinh_dia": {
       "attempts": 1,
       "correct": 1,
-      "lastScore": 0.87,
+      "lastScore": 1,
       "weak": false
-    },
-    "dl_047_hoang_cam": {
-      "attempts": 1,
-      "correct": 1,
-      "lastScore": 0.86,
-      "weak": false
-    },
-    "dl_038_lien_kieu": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.69,
-      "weak": true
-    },
-    "dl_053_dia_cot_bi": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.6,
-      "weak": true
-    },
-    "dl_049_long_dom_thao": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.47,
-      "weak": true
-    },
-    "dl_044_doan_thach_cao": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.34,
-      "weak": true
-    },
-    "dl_045_tri_mau": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.45,
-      "weak": true
-    },
-    "dl_048_hoang_lien": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.61,
-      "weak": true
-    },
-    "dl_046_hoang_ba": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.67,
-      "weak": true
-    },
-    "dl_034_bach_hoa_xa_thiet_thao": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.45,
-      "weak": true
-    },
-    "dl_041_chi_tu": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.54,
-      "weak": true
-    },
-    "dl_055_mau_don_bi": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.72,
-      "weak": true
-    },
-    "dl_054_huyen_sam": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.67,
-      "weak": true
-    },
-    "dl_036_diep_ha_chau": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.59,
-      "weak": true
-    },
-    "dl_037_kim_ngan_hoa": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.3,
-      "weak": true
-    },
-    "dl_057_tien_dia_hoang": {
-      "attempts": 1,
-      "correct": 1,
-      "lastScore": 0.8,
-      "weak": false
-    },
-    "dl_039_sai_dat": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.37,
-      "weak": true
-    },
-    "dl_043_sinh_thach_cao": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.37,
-      "weak": true
-    },
-    "dl_058_thuc_dia": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.57,
-      "weak": true
-    },
-    "dl_052_co_muc": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.7,
-      "weak": true
-    },
-    "dl_050_nhan_tran": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.57,
-      "weak": true
-    },
-    "dl_042_ha_kho_thao": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.37,
-      "weak": true
-    },
-    "dl_051_bach_mao_can": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.32,
-      "weak": true
-    },
-    "dl_040_tho_phuc_linh": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.08,
-      "weak": true
-    },
-    "dl_035_bo_cong_anh": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.67,
-      "weak": true
     }
   },
   "selectedIds": [],
@@ -520,113 +370,6 @@
       "passed": 0,
       "wrongIds": [
         "dl_011_tia_to"
-      ]
-    },
-    {
-      "id": "sess_1797243515266",
-      "finishedAt": "2026-12-14T10:18:35.268Z",
-      "mode": "image",
-      "attributes": [
-        "ten_vi_thuoc",
-        "tu_khi",
-        "ngu_vi",
-        "quy_kinh",
-        "bo_phan_dung",
-        "cong_nang"
-      ],
-      "total": 1,
-      "passed": 0,
-      "wrongIds": [
-        "dl_002_bach_chi"
-      ]
-    },
-    {
-      "id": "sess_1797253318605",
-      "finishedAt": "2026-12-14T13:01:58.605Z",
-      "mode": "image",
-      "attributes": [
-        "ten_vi_thuoc",
-        "tu_khi",
-        "ngu_vi",
-        "quy_kinh",
-        "bo_phan_dung",
-        "cong_nang"
-      ],
-      "total": 6,
-      "passed": 2,
-      "wrongIds": [
-        "dl_024_nhuc_que",
-        "dl_027_dai_hoi",
-        "dl_032_tieu_hoi",
-        "dl_002_bach_chi"
-      ]
-    },
-    {
-      "id": "sess_1797265463119",
-      "finishedAt": "2026-12-14T16:24:23.119Z",
-      "mode": "theory",
-      "attributes": [
-        "ten_vi_thuoc",
-        "tu_khi",
-        "ngu_vi",
-        "quy_kinh",
-        "bo_phan_dung",
-        "cong_nang"
-      ],
-      "total": 25,
-      "passed": 3,
-      "wrongIds": [
-        "dl_038_lien_kieu",
-        "dl_053_dia_cot_bi",
-        "dl_049_long_dom_thao",
-        "dl_044_doan_thach_cao",
-        "dl_045_tri_mau",
-        "dl_048_hoang_lien",
-        "dl_046_hoang_ba",
-        "dl_034_bach_hoa_xa_thiet_thao",
-        "dl_041_chi_tu",
-        "dl_055_mau_don_bi",
-        "dl_054_huyen_sam",
-        "dl_036_diep_ha_chau",
-        "dl_037_kim_ngan_hoa",
-        "dl_039_sai_dat",
-        "dl_043_sinh_thach_cao",
-        "dl_058_thuc_dia",
-        "dl_052_co_muc",
-        "dl_050_nhan_tran",
-        "dl_042_ha_kho_thao",
-        "dl_051_bach_mao_can",
-        "dl_040_tho_phuc_linh",
-        "dl_035_bo_cong_anh"
-      ]
-    },
-    {
-      "id": "sess_1797269575382",
-      "finishedAt": "2026-12-14T17:32:55.382Z",
-      "mode": "image",
-      "attributes": [
-        "ten_vi_thuoc",
-        "tu_khi",
-        "ngu_vi",
-        "quy_kinh",
-        "bo_phan_dung",
-        "cong_nang"
-      ],
-      "total": 14,
-      "passed": 2,
-      "wrongIds": [
-        "dl_002_bach_chi",
-        "dl_009_tan_di",
-        "dl_010_te_tan",
-        "dl_007_que_chi",
-        "dl_013_cat_can",
-        "dl_011_tia_to",
-        "dl_022_thang_ma",
-        "dl_017_man_kinh_tu",
-        "dl_016_dam_truc_diep",
-        "dl_005_ma_hoang",
-        "dl_023_thuyen_thoai",
-        "dl_004_kinh_gioi"
       ]
     }
   ]
