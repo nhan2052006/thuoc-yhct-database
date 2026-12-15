@@ -750,6 +750,7 @@
   {
     "id": "dl_045_tri_mau",
     "stt": 45,
+    "image": "images/dl_045_tri_mau_1797300537083.webp",
     "ten_vi_thuoc": "Tri mẫu",
     "ten_khoa_hoc": "Anemarrhena asphodeloides",
     "nhom_tac_dung": "Thanh nhiệt",
@@ -761,8 +762,7 @@
     "cong_nang": "Thanh nhiệt, tả hỏa, trừ phiền chỉ khát, nhuận Táo",
     "chu_tri": "• Thanh nhiệt, tả hỏa\n• Trừ phiền chỉ khát, nhuận táo",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_046_hoang_ba",
