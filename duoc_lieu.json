@@ -614,6 +614,7 @@
   {
     "id": "dl_037_kim_ngan_hoa",
     "stt": 37,
+    "image": "images/dl_037_kim_ngan_hoa_1797302683572.webp",
     "ten_vi_thuoc": "Kim ngân hoa",
     "ten_khoa_hoc": "Lonicera japonica",
     "nhom_tac_dung": "Thanh nhiệt",
@@ -625,8 +626,7 @@
     "cong_nang": "Thanh nhiệt giải độc, lương huyết, tán phong nhiệt",
     "chu_tri": "• Thanh nhiệt giải độc\n• Thanh thấp nhiệt ở Vị tràng\n• Lương huyết, chỉ huyết\n• Tán phong nhiệt",
     "ten_khac": "Nhẫn đông, Dây mối",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_038_lien_kieu",
