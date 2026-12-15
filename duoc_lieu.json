@@ -801,6 +801,7 @@
   {
     "id": "dl_048_hoang_lien",
     "stt": 48,
+    "image": "images/dl_048_hoang_lien_1797299173010.webp",
     "ten_vi_thuoc": "Hoàng liên",
     "ten_khoa_hoc": "Coptis chinensis",
     "nhom_tac_dung": "Thanh nhiệt",
@@ -812,8 +813,7 @@
     "cong_nang": "Thanh nhiệt táo thấp, thanh Tâm hỏa, trừ phiền, thanh Can minh mục, giải độc, chỉ huyết",
     "chu_tri": "• Thanh nhiệt táo thấp\n• Thanh Tâm hỏa, trừ phiền\n• Thanh Can minh mục\n• Giải độc",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_049_long_dom_thao",
