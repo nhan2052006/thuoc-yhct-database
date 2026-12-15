@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T17:10:03.441Z",
+  "updatedAt": "2026-12-15T17:10:07.993Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -588,6 +588,24 @@
       "total": 2,
       "passed": 2,
       "wrongIds": []
+    },
+    {
+      "id": "sess_1797354607993",
+      "finishedAt": "2026-12-15T17:10:07.993Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "tu_khi",
+        "ngu_vi",
+        "quy_kinh",
+        "bo_phan_dung",
+        "cong_nang"
+      ],
+      "total": 1,
+      "passed": 0,
+      "wrongIds": [
+        "dl_017_man_kinh_tu"
+      ]
     }
   ]
 }
