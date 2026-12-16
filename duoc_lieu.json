@@ -1090,6 +1090,7 @@
   {
     "id": "dl_065_boi_mau",
     "stt": 65,
+    "image": "images/dl_065_boi_mau_1797386356509.webp",
     "ten_vi_thuoc": "Bối mẫu",
     "ten_khoa_hoc": "Fritillaria cirrhosa",
     "nhom_tac_dung": "Hoá đờm chỉ khái bình suyễn",
@@ -1101,8 +1102,7 @@
     "cong_nang": "Thanh nhiệt, nhuận Phế, hoá đờm, tán kết",
     "chu_tri": "• Thanh nhiệt, nhuận Phế, hoá đờm\n• Tán kết\n• Trị mụn nhọt, sưng tấy",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_066_tang_bach_bi",
