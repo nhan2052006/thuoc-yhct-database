@@ -1328,6 +1328,7 @@
   {
     "id": "dl_079_lac_tien",
     "stt": 79,
+    "image": "images/dl_079_lac_tien_1797386433085.webp",
     "ten_vi_thuoc": "Lạc tiên",
     "ten_khoa_hoc": "Passiflora foetida",
     "nhom_tac_dung": "Bình Can tức phong an thần khai khiếu",
@@ -1339,8 +1340,7 @@
     "cong_nang": "An thần, thanh Can nhiệt",
     "chu_tri": "• An thần: suy nhược thần kinh, Tâm phiền, tim hồi hộp, mất ngủ\n• Thanh Can nhiệt",
     "ten_khac": "Hồng tiên, Nhãn lồng, Chùm bao",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_080_lien_tam",
