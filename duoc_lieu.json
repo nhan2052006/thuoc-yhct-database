@@ -2212,6 +2212,7 @@
   {
     "id": "dl_131_dang_tam_thao",
     "stt": 131,
+    "image": "",
     "ten_vi_thuoc": "Đăng tâm thảo",
     "ten_khoa_hoc": "Juncus effusus",
     "nhom_tac_dung": "Lợi thủy trục thủy",
@@ -2219,12 +2220,11 @@
     "tu_khi": "Hàn (lạnh)",
     "ngu_vi": "Ngọt (Cam), Nhạt (Đạm)",
     "quy_kinh": "Phế, Tiểu trường, Tâm",
-    "bo_phan_dung": "Lõi thân",
+    "bo_phan_dung": "Ruột thân",
     "cong_nang": "Lợi tiểu, thanh Tâm hỏa",
     "chu_tri": "• Lợi tiểu\n• Thanh Tâm hỏa",
     "ten_khac": "Cỏ bấc đèn",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_132_kim_tien_thao",
