@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T16:29:35.204Z",
+  "updatedAt": "2026-12-16T16:29:38.240Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -393,7 +393,9 @@
     "dl_134_rau_bap",
     "dl_138_ty_giai",
     "dl_135_thong_thao",
-    "dl_137_tru_linh"
+    "dl_137_tru_linh",
+    "dl_139_xa_tien_tu",
+    "dl_141_y_di"
   ],
   "history": [
     {
