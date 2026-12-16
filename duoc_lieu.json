@@ -1056,6 +1056,7 @@
   {
     "id": "dl_063_ban_ha",
     "stt": 63,
+    "image": "images/dl_063_ban_ha_1797386193209.webp",
     "ten_vi_thuoc": "Bán hạ",
     "ten_khoa_hoc": "Pinellia ternata",
     "nhom_tac_dung": "Hoá đờm chỉ khái bình suyễn",
@@ -1067,8 +1068,7 @@
     "cong_nang": "Tiêu đờm hoá thấp, giáng nghịch chỉ ấu, tán kết tiêu bĩ",
     "chu_tri": "• Tiêu đờm hoá thấp\n• Giáng nghịch, chỉ ấu\n• Tán kết tiêu bĩ",
     "ten_khac": "Bán hạ bắc",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_064_cat_canh",
