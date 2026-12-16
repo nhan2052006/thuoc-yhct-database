@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T16:29:11.115Z",
+  "updatedAt": "2026-12-16T16:29:13.518Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -389,7 +389,8 @@
   "selectedIds": [
     "dl_130_bach_linh",
     "dl_131_dang_tam_thao",
-    "dl_132_kim_tien_thao"
+    "dl_132_kim_tien_thao",
+    "dl_134_rau_bap"
   ],
   "history": [
     {
