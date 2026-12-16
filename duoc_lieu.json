@@ -1379,6 +1379,7 @@
   {
     "id": "dl_082_thao_quyet_minh",
     "stt": 82,
+    "image": "images/dl_082_thao_quyet_minh_1797386400883.webp",
     "ten_vi_thuoc": "Thảo quyết minh",
     "ten_khoa_hoc": "Senna tora",
     "nhom_tac_dung": "Bình Can tức phong an thần khai khiếu",
@@ -1390,8 +1391,7 @@
     "cong_nang": "An thần, thanh Can minh mục, nhuận tràng thông tiện",
     "chu_tri": "• An thần\n• Thanh Can minh mục\n• Nhuận tràng thông tiện",
     "ten_khac": "Muồng ngủ, Đậu ma, Giả lục đậu",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_083_toan_tao_nhan",
