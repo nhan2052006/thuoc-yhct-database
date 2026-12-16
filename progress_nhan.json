@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T16:45:02.912Z",
+  "updatedAt": "2026-12-16T16:45:26.015Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -1022,6 +1022,26 @@
       "total": 1,
       "passed": 1,
       "wrongIds": []
+    },
+    {
+      "id": "sess_1797439526015",
+      "finishedAt": "2026-12-16T16:45:26.015Z",
+      "mode": "theory",
+      "attributes": [
+        "ten_vi_thuoc",
+        "phan_nhom_nho",
+        "tu_khi",
+        "ngu_vi",
+        "quy_kinh",
+        "bo_phan_dung",
+        "cong_nang"
+      ],
+      "total": 10,
+      "passed": 8,
+      "wrongIds": [
+        "dl_131_dang_tam_thao",
+        "dl_134_rau_bap"
+      ]
     }
   ]
 }
