@@ -1294,6 +1294,7 @@
   {
     "id": "dl_077_thien_ma",
     "stt": 77,
+    "image": "images/dl_077_thien_ma_1797386517619.webp",
     "ten_vi_thuoc": "Thiên ma",
     "ten_khoa_hoc": "Gastrodia elata",
     "nhom_tac_dung": "Bình Can tức phong an thần khai khiếu",
@@ -1305,8 +1306,7 @@
     "cong_nang": "Bình Can tức phong, trừ phong hóa đờm, trấn kinh",
     "chu_tri": "• Bình Can tức phong: Can dương thượng cang\n• Trừ phong hóa đờm\n• Trấn kinh",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_078_ba_tu_nhan",
