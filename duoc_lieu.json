@@ -1430,6 +1430,7 @@
   {
     "id": "dl_085_vong_nem",
     "stt": 85,
+    "image": "images/dl_085_vong_nem_1797386469282.webp",
     "ten_vi_thuoc": "Vông nem",
     "ten_khoa_hoc": "Erythrina variegata",
     "nhom_tac_dung": "Bình Can tức phong an thần khai khiếu",
@@ -1441,8 +1442,7 @@
     "cong_nang": "An thần, tiêu độc",
     "chu_tri": "• An thần\n• Tiêu độc",
     "ten_khac": "Hải đồng bì, Thích đồng bì",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_086_chu_sa",
