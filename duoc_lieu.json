@@ -1277,6 +1277,7 @@
   {
     "id": "dl_076_cau_dang",
     "stt": 76,
+    "image": "images/dl_076_cau_dang_1797386609488.webp",
     "ten_vi_thuoc": "Câu đằng",
     "ten_khoa_hoc": "Uncaria sp.",
     "nhom_tac_dung": "Bình Can tức phong an thần khai khiếu",
@@ -1288,8 +1289,7 @@
     "cong_nang": "Bình Can, tức phong, trấn kinh",
     "chu_tri": "• Bình Can tiềm dương: Can dương cường thịnh\n• Tức phong trấn kinh: Can phong nội động",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_077_thien_ma",
