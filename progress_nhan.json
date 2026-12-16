@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16T16:35:15.604Z",
+  "updatedAt": "2026-12-16T16:36:17.160Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -392,10 +392,10 @@
       "weak": false
     },
     "dl_131_dang_tam_thao": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.5,
-      "weak": true
+      "attempts": 2,
+      "correct": 1,
+      "lastScore": 1,
+      "weak": false
     }
   },
   "selectedIds": [
