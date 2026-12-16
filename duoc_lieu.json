@@ -1260,6 +1260,7 @@
   {
     "id": "dl_075_bach_tat_le",
     "stt": 75,
+    "image": "images/dl_075_bach_tat_le_1797386558721.webp",
     "ten_vi_thuoc": "Bạch tật lê",
     "ten_khoa_hoc": "Tribulus terrestris",
     "nhom_tac_dung": "Bình Can tức phong an thần khai khiếu",
@@ -1271,8 +1272,7 @@
     "cong_nang": "Bình Can giải uất minh mục, hoạt huyết, khu phong, chỉ dương (ngừng ngứa)",
     "chu_tri": "• Bình Can giải uất, hoạt huyết: Can khí uất kết\n• Minh mục: Can dương vượng\n• Khu phong, chỉ dương",
     "ten_khac": "Thích tật lê, Gai chống, Gai sầu",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_076_cau_dang",
