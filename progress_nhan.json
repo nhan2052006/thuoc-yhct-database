@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T00:36:32.594Z",
+  "updatedAt": "2026-12-17T00:37:01.753Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -170,10 +170,10 @@
       "weak": true
     },
     "dl_024_nhuc_que": {
-      "attempts": 3,
+      "attempts": 4,
       "correct": 3,
-      "lastScore": 0.98,
-      "weak": false
+      "lastScore": 0,
+      "weak": true
     },
     "dl_032_tieu_hoi": {
       "attempts": 2,
