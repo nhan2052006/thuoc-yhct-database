@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:52:18.990Z",
+  "updatedAt": "2026-12-17T12:52:20.624Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -212,7 +212,7 @@
       "weak": true
     },
     "dl_038_lien_kieu": {
-      "attempts": 4,
+      "attempts": 5,
       "correct": 1,
       "lastScore": 0,
       "weak": true
@@ -416,10 +416,10 @@
       "weak": false
     },
     "dl_130_bach_linh": {
-      "attempts": 6,
+      "attempts": 7,
       "correct": 5,
-      "lastScore": 0.93,
-      "weak": false
+      "lastScore": 0,
+      "weak": true
     },
     "dl_137_tru_linh": {
       "attempts": 6,
