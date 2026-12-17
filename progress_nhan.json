@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T02:11:18.923Z",
+  "updatedAt": "2026-12-17T02:11:36.389Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -1169,6 +1169,22 @@
         "dl_132_kim_tien_thao",
         "dl_130_bach_linh"
       ]
+    },
+    {
+      "id": "sess_1797473496389",
+      "finishedAt": "2026-12-17T02:11:36.389Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "tu_khi",
+        "ngu_vi",
+        "quy_kinh",
+        "bo_phan_dung",
+        "cong_nang"
+      ],
+      "total": 2,
+      "passed": 2,
+      "wrongIds": []
     }
   ]
 }
