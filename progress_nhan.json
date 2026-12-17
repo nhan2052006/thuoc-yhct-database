@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T12:53:17.251Z",
+  "updatedAt": "2026-12-17T12:53:19.153Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -68,7 +68,7 @@
       "weak": false
     },
     "dl_010_te_tan": {
-      "attempts": 7,
+      "attempts": 8,
       "correct": 4,
       "lastScore": 0,
       "weak": true
@@ -80,7 +80,7 @@
       "weak": true
     },
     "dl_005_ma_hoang": {
-      "attempts": 7,
+      "attempts": 8,
       "correct": 0,
       "lastScore": 0,
       "weak": true
@@ -104,7 +104,7 @@
       "weak": false
     },
     "dl_002_bach_chi": {
-      "attempts": 7,
+      "attempts": 8,
       "correct": 0,
       "lastScore": 0,
       "weak": true
