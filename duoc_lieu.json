@@ -1549,6 +1549,7 @@
   {
     "id": "dl_092_hau_phac",
     "stt": 92,
+    "image": "images/dl_092_hau_phac_1797470382322.webp",
     "ten_vi_thuoc": "Hậu phác",
     "ten_khoa_hoc": "Magnolia officinalis",
     "nhom_tac_dung": "Lý khí",
@@ -1560,8 +1561,7 @@
     "cong_nang": "Ôn trung hạ khí, táo thấp tiêu đờm, thanh trường chỉ lị",
     "chu_tri": "• Ôn trung hạ khí\n• Táo thấp tiêu đờm\n• Thanh trường chỉ lị",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_093_huong_phu",
