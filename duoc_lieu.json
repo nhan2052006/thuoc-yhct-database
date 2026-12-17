@@ -2348,6 +2348,7 @@
   {
     "id": "dl_139_xa_tien_tu",
     "stt": 139,
+    "image": "images/dl_139_xa_tien_tu_1797471955000.webp",
     "ten_vi_thuoc": "Xa tiền tử",
     "ten_khoa_hoc": "Plantago major",
     "nhom_tac_dung": "Lợi thủy trục thủy",
@@ -2359,8 +2360,7 @@
     "cong_nang": "Lợi thủy thông lâm, thanh Can minh mục",
     "chu_tri": "• Lợi thủy thông lâm\n• Thanh thấp nhiệt Tỳ Vị\n• Kháng viêm\n• Thanh Phế, hóa đờm\n• Điều trị hiếm muộn",
     "ten_khac": "Mã đề",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_140_xa_tien_thao",
