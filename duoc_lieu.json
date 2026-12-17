@@ -1566,6 +1566,7 @@
   {
     "id": "dl_093_huong_phu",
     "stt": 93,
+    "image": "images/dl_093_huong_phu_1797470512705.webp",
     "ten_vi_thuoc": "Hương phụ",
     "ten_khoa_hoc": "Cyperus rotundus",
     "nhom_tac_dung": "Lý khí",
@@ -1577,8 +1578,7 @@
     "cong_nang": "Hành khí chỉ thống, khai uất điều kinh, kiện Vị tiêu thực, thanh Can hoả",
     "chu_tri": "• Hành khí chỉ thống\n• Khai uất điều kinh\n• Kiện Vị tiêu thực\n• Thanh Can hoả",
     "ten_khac": "Củ gấu,, Củ gấu biển, Củ gấu vườn, Cỏ cú, Cỏ gấu",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_094_le_chi_hach",
