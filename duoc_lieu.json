@@ -2280,6 +2280,7 @@
   {
     "id": "dl_135_thong_thao",
     "stt": 135,
+    "image": "images/dl_135_thong_thao_1797471877092.webp",
     "ten_vi_thuoc": "Thông thảo",
     "ten_khoa_hoc": "Tetrapanax papyrifer",
     "nhom_tac_dung": "Lợi thủy trục thủy",
@@ -2291,8 +2292,7 @@
     "cong_nang": "Lợi tiểu, thanh nhiệt, thông khí, tăng tiết sữa",
     "chu_tri": "• Lợi tiểu thanh nhiệt: phù thấp nhiệt\n• Thông khí, tăng tiết sữa",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_136_trach_ta",
