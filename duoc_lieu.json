@@ -1685,6 +1685,7 @@
   {
     "id": "dl_100_chi_thuc",
     "stt": 100,
+    "image": "images/dl_100_chi_thuc_1797470849395.webp",
     "ten_vi_thuoc": "Chỉ thực",
     "ten_khoa_hoc": "Citrus aurantium",
     "nhom_tac_dung": "Lý khí",
@@ -1696,8 +1697,7 @@
     "cong_nang": "Phá khí tiêu tích, hoá đàm tiêu bĩ",
     "chu_tri": "• Phá khí tiêu tích\n• Hoá đàm tiêu bĩ",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_101_chi_xac",
