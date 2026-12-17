@@ -2314,6 +2314,7 @@
   {
     "id": "dl_137_tru_linh",
     "stt": 137,
+    "image": "images/dl_137_tru_linh_1797472005231.webp",
     "ten_vi_thuoc": "Trư linh",
     "ten_khoa_hoc": "Polyporus umbellatus",
     "nhom_tac_dung": "Lợi thủy trục thủy",
@@ -2325,8 +2326,7 @@
     "cong_nang": "Lợi tiểu, táo thấp",
     "chu_tri": "• Lợi tiểu\n• Táo thấp",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_138_ty_giai",
