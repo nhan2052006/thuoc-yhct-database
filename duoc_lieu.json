@@ -2229,6 +2229,7 @@
   {
     "id": "dl_132_kim_tien_thao",
     "stt": 132,
+    "image": "images/dl_132_kim_tien_thao_1797471810616.webp",
     "ten_vi_thuoc": "Kim tiền thảo",
     "ten_khoa_hoc": "Desmodium styracifolium",
     "nhom_tac_dung": "Lợi thủy trục thủy",
@@ -2236,12 +2237,11 @@
     "tu_khi": "Lương (mát)",
     "ngu_vi": "Mặn (Hàm), Ngọt (Cam)",
     "quy_kinh": "Bàng quang, Can, Thận, Đởm",
-    "bo_phan_dung": "Toàn bộ cây",
+    "bo_phan_dung": "Toàn bộ phần trên mặt đất",
     "cong_nang": "Lợi niệu thẩm thấp, thanh thấp nhiệt, lợi mật",
     "chu_tri": "• Lợi niệu thẩm thấp\n• Thanh thấp nhiệt\n• Lợi mật",
     "ten_khac": "Vẩy rồng, Mắt trâu, Đồng tiền lông",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_133_moc_thong",
