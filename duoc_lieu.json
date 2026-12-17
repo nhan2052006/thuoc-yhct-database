@@ -2195,6 +2195,7 @@
   {
     "id": "dl_130_bach_linh",
     "stt": 130,
+    "image": "images/dl_130_bach_linh_1797471715817.webp",
     "ten_vi_thuoc": "Bạch linh",
     "ten_khoa_hoc": "Poria cocos",
     "nhom_tac_dung": "Lợi thủy trục thủy",
@@ -2206,8 +2207,7 @@
     "cong_nang": "Lợi thủy thẩm thấp, kiện Tỳ hòa trung, ninh Tâm an thần",
     "chu_tri": "• Lợi thủy thẩm thấp\n• Kiện Tỳ hòa trung\n• Ninh Tâm, an thần",
     "ten_khac": "Phục linh",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_131_dang_tam_thao",
