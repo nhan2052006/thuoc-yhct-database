@@ -1702,6 +1702,7 @@
   {
     "id": "dl_101_chi_xac",
     "stt": 101,
+    "image": "images/dl_101_chi_xac_1797470892753.webp",
     "ten_vi_thuoc": "Chỉ xác",
     "ten_khoa_hoc": "Citrus aurantium/sinensis",
     "nhom_tac_dung": "Lý khí",
@@ -1713,8 +1714,7 @@
     "cong_nang": "Phá khí hoá đờm, tiêu tích (hoà hoãn hơn Chỉ thực), giải độc trừ phong, sáp niệu",
     "chu_tri": "• Phá khí, hoá đàm: đàm ẩm ngưng trệ\n• Tiêu tích\n• Giải độc trừ phong\n• Sáp niệu",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_102_thanh_bi",
