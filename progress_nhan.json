@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T02:24:18.744Z",
+  "updatedAt": "2026-12-17T09:42:40.881Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -446,23 +446,7 @@
       "weak": false
     }
   },
-  "selectedIds": [
-    "dl_100_chi_thuc",
-    "dl_101_chi_xac",
-    "dl_092_hau_phac",
-    "dl_093_huong_phu",
-    "dl_096_o_duoc",
-    "dl_130_bach_linh",
-    "dl_131_dang_tam_thao",
-    "dl_132_kim_tien_thao",
-    "dl_134_rau_bap",
-    "dl_135_thong_thao",
-    "dl_137_tru_linh",
-    "dl_138_ty_giai",
-    "dl_139_xa_tien_tu",
-    "dl_141_y_di",
-    "dl_103_thi_de"
-  ],
+  "selectedIds": [],
   "history": [
     {
       "id": "sess_1797010961789",
