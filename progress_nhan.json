@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T09:43:02.760Z",
+  "updatedAt": "2026-12-17T09:45:28.041Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -444,6 +444,12 @@
       "correct": 1,
       "lastScore": 1,
       "weak": false
+    },
+    "dl_149_hy_thiem": {
+      "attempts": 1,
+      "correct": 0,
+      "lastScore": 0.2,
+      "weak": true
     }
   },
   "selectedIds": [
@@ -458,7 +464,8 @@
     "dl_156_ngu_gia_bi",
     "dl_157_tang_chi",
     "dl_158_tang_ky_sinh",
-    "dl_159_tan_giao"
+    "dl_159_tan_giao",
+    "dl_160_thien_nien_kien"
   ],
   "history": [
     {
