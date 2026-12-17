@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T02:12:03.808Z",
+  "updatedAt": "2026-12-17T02:13:34.890Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -398,8 +398,8 @@
       "weak": false
     },
     "dl_139_xa_tien_tu": {
-      "attempts": 4,
-      "correct": 2,
+      "attempts": 5,
+      "correct": 3,
       "lastScore": 0.93,
       "weak": false
     },
