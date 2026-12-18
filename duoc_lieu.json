@@ -2535,6 +2535,7 @@
   {
     "id": "dl_150_ke_dau_ngua",
     "stt": 150,
+    "image": "images/dl_150_ke_dau_ngua_1797563059739.webp",
     "ten_vi_thuoc": "Ké đầu ngựa",
     "ten_khoa_hoc": "Xanthium strumarium",
     "nhom_tac_dung": "Trừ thấp",
@@ -2546,8 +2547,7 @@
     "cong_nang": "Trừ phong thấp, tiêu độc, tán phong, thông Tỵ khiếu",
     "chu_tri": "• Trừ phong thấp\n• Tiêu độc: trì rò chảy máu\n• Tán phong: phong ngứa, dị ứng\n• Thông Tỵ khiếu",
     "ten_khac": "Thương nhĩ tử",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_151_khuong_hoat",
