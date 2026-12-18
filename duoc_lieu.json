@@ -2603,6 +2603,7 @@
   {
     "id": "dl_154_mac_co",
     "stt": 154,
+    "image": "images/dl_154_mac_co_1797563309309.webp",
     "ten_vi_thuoc": "Mắc cỡ",
     "ten_khoa_hoc": "Mimosa pudica",
     "nhom_tac_dung": "Trừ thấp",
@@ -2614,8 +2615,7 @@
     "cong_nang": "Trừ phong thấp, chỉ thống, an thần",
     "chu_tri": "• Trừ phong thấp, chỉ thống\n• An thần",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_155_nhau",
