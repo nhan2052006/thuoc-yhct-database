@@ -2688,6 +2688,7 @@
   {
     "id": "dl_159_tan_giao",
     "stt": 159,
+    "image": "images/dl_159_tan_giao_1797563582398.webp",
     "ten_vi_thuoc": "Tần giao",
     "ten_khoa_hoc": "Gentiana macrophylla",
     "nhom_tac_dung": "Trừ thấp",
@@ -2699,8 +2700,7 @@
     "cong_nang": "Khử phong thấp, chỉ thống, thanh thấp nhiệt",
     "chu_tri": "• Khử phong thấp, chỉ thống\n• Thanh thấp nhiệt",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_160_thien_nien_kien",
