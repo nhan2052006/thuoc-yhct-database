@@ -2722,6 +2722,7 @@
   {
     "id": "dl_161_uy_linh_tien",
     "stt": 161,
+    "image": "images/dl_161_uy_linh_tien_1797563667626.webp",
     "ten_vi_thuoc": "Uy linh tiên",
     "ten_khoa_hoc": "Clematis chinensis/hexapetala/manshurica",
     "nhom_tac_dung": "Trừ thấp",
@@ -2733,8 +2734,7 @@
     "cong_nang": "Khu phong trừ thấp, thông kinh lạc, chỉ thống",
     "chu_tri": "Khu phong trừ thấp, thông kinh lạc, chỉ thống",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_162_hoac_huong",
