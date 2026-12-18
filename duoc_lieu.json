@@ -2586,6 +2586,7 @@
   {
     "id": "dl_153_ma_tien",
     "stt": 153,
+    "image": "images/dl_153_ma_tien_1797563249090.webp",
     "ten_vi_thuoc": "Mã tiền",
     "ten_khoa_hoc": "Strychnos nux-vomica",
     "nhom_tac_dung": "Trừ thấp",
@@ -2597,8 +2598,7 @@
     "cong_nang": "Trừ phong thấp, mạnh gân cốt, chỉ thống, tán kết, tiêu sưng",
     "chu_tri": "• Trừ phong thấp, mạnh gân cốt, chỉ thống\n• Tán kết, tiêu sưng",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_154_mac_co",
