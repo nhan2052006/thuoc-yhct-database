@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T00:36:33.315Z",
+  "updatedAt": "2026-12-18T00:39:04.196Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -506,10 +506,10 @@
       "weak": false
     },
     "dl_152_la_lot": {
-      "attempts": 2,
+      "attempts": 3,
       "correct": 1,
-      "lastScore": 0.92,
-      "weak": false
+      "lastScore": 0.71,
+      "weak": true
     },
     "dl_151_khuong_hoat": {
       "attempts": 1,
