@@ -2705,6 +2705,7 @@
   {
     "id": "dl_160_thien_nien_kien",
     "stt": 160,
+    "image": "images/dl_160_thien_nien_kien_1797563628564.webp",
     "ten_vi_thuoc": "Thiên niên kiện",
     "ten_khoa_hoc": "Homalomena occulta",
     "nhom_tac_dung": "Trừ thấp",
@@ -2716,8 +2717,7 @@
     "cong_nang": "Trừ phong thấp, chỉ thống, kiện Vị",
     "chu_tri": "• Trừ phong thấp, chỉ thống\n• Kiện Vị",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_161_uy_linh_tien",
