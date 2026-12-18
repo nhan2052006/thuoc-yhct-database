@@ -2263,6 +2263,7 @@
   {
     "id": "dl_134_rau_bap",
     "stt": 134,
+    "image": "images/dl_134_rau_bap_1797555228622.webp",
     "ten_vi_thuoc": "Râu bắp",
     "ten_khoa_hoc": "Zea mays",
     "nhom_tac_dung": "Lợi thủy trục thủy",
@@ -2274,8 +2275,7 @@
     "cong_nang": "Lợi thủy, tiêu thũng, lợi mật",
     "chu_tri": "• Lợi thủy, tiêu thủng\n• Lợi mật",
     "ten_khac": "Ngọc mễ tu, Râu ngô",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_135_thong_thao",
