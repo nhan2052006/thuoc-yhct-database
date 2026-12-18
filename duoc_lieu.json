@@ -2739,6 +2739,7 @@
   {
     "id": "dl_162_hoac_huong",
     "stt": 162,
+    "image": "images/dl_162_hoac_huong_1797563713864.webp",
     "ten_vi_thuoc": "Hoắc hương",
     "ten_khoa_hoc": "Pogostemon cablin",
     "nhom_tac_dung": "Trừ thấp",
@@ -2750,8 +2751,7 @@
     "cong_nang": "Phương hương hóa thấp, giải thử, chỉ ấu",
     "chu_tri": "• Phương hướng hóa thấp\n• Giải thử\n• Chỉ ẩu",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_163_thuong_truat",
