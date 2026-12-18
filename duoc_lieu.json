@@ -2654,6 +2654,7 @@
   {
     "id": "dl_157_tang_chi",
     "stt": 157,
+    "image": "images/dl_157_tang_chi_1797563487504.webp",
     "ten_vi_thuoc": "Tang chi",
     "ten_khoa_hoc": "Morus alba",
     "nhom_tac_dung": "Trừ thấp",
@@ -2665,8 +2666,7 @@
     "cong_nang": "Khử phong thấp, thông lợi khớp, lợi thủy",
     "chu_tri": "• Khử phong thấp, thông lợi khớp\n• Lợi thủy",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_158_tang_ky_sinh",
