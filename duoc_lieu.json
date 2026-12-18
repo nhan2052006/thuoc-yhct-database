@@ -2552,6 +2552,7 @@
   {
     "id": "dl_151_khuong_hoat",
     "stt": 151,
+    "image": "images/dl_151_khuong_hoat_1797563118237.webp",
     "ten_vi_thuoc": "Khương hoạt",
     "ten_khoa_hoc": "Notopterygium incisum",
     "nhom_tac_dung": "Trừ thấp",
@@ -2563,8 +2564,7 @@
     "cong_nang": "Trừ phong thấp, chỉ thống, tán phong hàn",
     "chu_tri": "• Trừ phong thấp, chỉ thống\n• Tán phong hàn",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_152_la_lot",
