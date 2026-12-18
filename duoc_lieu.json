@@ -2756,6 +2756,7 @@
   {
     "id": "dl_163_thuong_truat",
     "stt": 163,
+    "image": "images/dl_163_thuong_truat_1797563765732.webp",
     "ten_vi_thuoc": "Thương truật",
     "ten_khoa_hoc": "Atractylodes lancea",
     "nhom_tac_dung": "Trừ thấp",
@@ -2767,8 +2768,7 @@
     "cong_nang": "Hóa thấp, kiện Tỳ, khu phong trừ thấp, phát hãn giải biểu, minh mục",
     "chu_tri": "• Hóa thấp kiện Tỳ\n• Khu phong trừ thấp\n• Phát hãn giải biểu: ngoại cảm phong hàn và thấp\n• Minh mục",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_164_ke_noi_kim",
