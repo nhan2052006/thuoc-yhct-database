@@ -2569,6 +2569,7 @@
   {
     "id": "dl_152_la_lot",
     "stt": 152,
+    "image": "images/dl_152_la_lot_1797563177899.webp",
     "ten_vi_thuoc": "Lá lốt",
     "ten_khoa_hoc": "Piper lolot",
     "nhom_tac_dung": "Trừ thấp",
@@ -2580,8 +2581,7 @@
     "cong_nang": "Khu phong trừ thấp, ôn trung tán hàn, hạ khí, chỉ thống",
     "chu_tri": "• Khu phong trừ thấp: phong hàn thấp\n• Ôn trung tán hàn, hạ khí\n• Chỉ thống: đau răng, đau đầu, chảy nước mũi hôi",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_153_ma_tien",
