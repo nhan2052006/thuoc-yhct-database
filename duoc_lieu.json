@@ -2518,6 +2518,7 @@
   {
     "id": "dl_149_hy_thiem",
     "stt": 149,
+    "image": "images/dl_149_hy_thiem_1797562982040.webp",
     "ten_vi_thuoc": "Hy thiêm",
     "ten_khoa_hoc": "Siegesbeckia orientalis",
     "nhom_tac_dung": "Trừ thấp",
@@ -2525,12 +2526,11 @@
     "tu_khi": "Hàn (lạnh)",
     "ngu_vi": "Đắng (Khổ)",
     "quy_kinh": "Can, Thận",
-    "bo_phan_dung": "Toàn bộ cây",
+    "bo_phan_dung": "Toàn bộ cây trên mặt đất",
     "cong_nang": "Khu phong trừ thấp, bình Can, tiềm dương, an thần, thanh nhiệt giải độc",
     "chu_tri": "• Khu phong trừ tháp\n• Bình Can, tiềm dương\n• An Thần\n• Thanh nhiệt, giải độc",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_150_ke_dau_ngua",
