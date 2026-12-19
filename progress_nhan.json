@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-19T12:31:14.813Z",
+  "updatedAt": "2026-12-19T12:34:15.594Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -176,10 +176,10 @@
       "weak": false
     },
     "dl_032_tieu_hoi": {
-      "attempts": 5,
-      "correct": 1,
-      "lastScore": 0,
-      "weak": true
+      "attempts": 6,
+      "correct": 2,
+      "lastScore": 1,
+      "weak": false
     },
     "dl_027_dai_hoi": {
       "attempts": 3,
@@ -302,10 +302,10 @@
       "weak": false
     },
     "dl_065_boi_mau": {
-      "attempts": 7,
-      "correct": 2,
-      "lastScore": 0,
-      "weak": true
+      "attempts": 8,
+      "correct": 3,
+      "lastScore": 1,
+      "weak": false
     },
     "dl_061_truc_nhu": {
       "attempts": 8,
@@ -422,9 +422,9 @@
       "weak": true
     },
     "dl_137_tru_linh": {
-      "attempts": 6,
-      "correct": 6,
-      "lastScore": 0.91,
+      "attempts": 7,
+      "correct": 7,
+      "lastScore": 0.99,
       "weak": false
     },
     "dl_138_ty_giai": {
