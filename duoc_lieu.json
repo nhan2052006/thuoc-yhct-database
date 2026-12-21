@@ -2076,6 +2076,7 @@
   {
     "id": "dl_123_ngai_diep",
     "stt": 123,
+    "image": "images/dl_123_ngai_diep_1797817063069.webp",
     "ten_vi_thuoc": "Ngải diệp",
     "ten_khoa_hoc": "Artemisia vulgaris",
     "nhom_tac_dung": "Lý huyết",
@@ -2083,12 +2084,11 @@
     "tu_khi": "Ôn (ấm)",
     "ngu_vi": "Cay (Tân), Đắng (Khổ)",
     "quy_kinh": "Can, Thận, Tỳ",
-    "bo_phan_dung": "Toàn bộ cây",
+    "bo_phan_dung": "Thân lá",
     "cong_nang": "Chỉ huyết, điều kinh, trừ hàn thấp, an thai",
     "chu_tri": "• Chỉ huyết, điều kinh\n• Trừ hàn thấp\n• An thai\n• Sát trùng, giúp lên da non\n• Kích thích tiêu hóa\n• Lá Ngải cứu phơi khô tán bột làm ngải nhung, làm thuốc cứu\n• An thần",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_124_tam_that",
