@@ -1957,6 +1957,7 @@
   {
     "id": "dl_116_xuyen_khung",
     "stt": 116,
+    "image": "images/dl_116_xuyen_khung_1797816672965.webp",
     "ten_vi_thuoc": "Xuyên khung",
     "ten_khoa_hoc": "Ligusticum wallichii",
     "nhom_tac_dung": "Lý huyết",
@@ -1968,8 +1969,7 @@
     "cong_nang": "Hoạt huyết, hành khí, chỉ thống, trừ phong hàn",
     "chu_tri": "• Hoạt huyết thông kinh\n• Hành khí giải uất chỉ thống\n• Trừ phong hàn\n• Bổ huyết",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_117_khuong_hoang",
