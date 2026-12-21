@@ -1821,6 +1821,7 @@
   {
     "id": "dl_108_hong_hoa",
     "stt": 108,
+    "image": "images/dl_108_hong_hoa_1797816312944.webp",
     "ten_vi_thuoc": "Hồng hoa",
     "ten_khoa_hoc": "Carthamus tinctorius",
     "nhom_tac_dung": "Lý huyết",
@@ -1832,8 +1833,7 @@
     "cong_nang": "Hoạt huyết thông kinh, tán huyết ứ, chỉ thống, giải độc, nhuận trường",
     "chu_tri": "• Hoạt huyết thông kinh, tán huyết ứ, chỉ thống\n• Giải độc: đẩy thai lưu ra ngoài\n• Nhuận tràng, thông tiện",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_109_huyen_ho",
