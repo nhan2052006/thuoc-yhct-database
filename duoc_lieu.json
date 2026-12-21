@@ -2127,6 +2127,7 @@
   {
     "id": "dl_126_hoa_hoe",
     "stt": 126,
+    "image": "images/dl_126_hoa_hoe_1797817158521.webp",
     "ten_vi_thuoc": "Hoa hòe",
     "ten_khoa_hoc": "Styphnolobium japonicum",
     "nhom_tac_dung": "Lý huyết",
@@ -2135,11 +2136,10 @@
     "ngu_vi": "Đắng (Khổ)",
     "quy_kinh": "Can, Đại trường",
     "bo_phan_dung": "Nụ hoa",
-    "cong_nang": "Lương huyết, chỉ huyết, thanh Can tả hỏa, hạ áp",
+    "cong_nang": "Lương huyết, chỉ huyết, thanh nhiệt, hạ áp, thanh phế",
     "chu_tri": "• Lương huyết, chỉ huyết\n• Thanh Can tả hỏa\n• Hạ huyết áp, trị đau thắt mạch vành\n• Thanh Phế chống viêm",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_127_tieu_ke",
