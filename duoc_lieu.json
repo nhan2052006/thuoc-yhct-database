@@ -2025,6 +2025,7 @@
   {
     "id": "dl_120_to_moc",
     "stt": 120,
+    "image": "images/dl_120_to_moc_1797816943937.webp",
     "ten_vi_thuoc": "Tô mộc",
     "ten_khoa_hoc": "Caesalpinia sappan",
     "nhom_tac_dung": "Lý huyết",
@@ -2033,11 +2034,10 @@
     "ngu_vi": "Mặn (Hàm), Ngọt (Cam)",
     "quy_kinh": "Can, Tâm, Tỳ",
     "bo_phan_dung": "Lõi gỗ",
-    "cong_nang": "Phá huyết, khử ứ, tiêu viêm, chỉ thống",
+    "cong_nang": "Phá huyết, khử ứ, tiêu viêm, chỉ thống, thanh tràng chỉ lỵ",
     "chu_tri": "• Phá huyết, khử ứ\n• Tiêu viêm, chỉ thống\n• Thanh tràng, chỉ lỵ",
     "ten_khac": "Gỗ vang",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_121_bach_cap",
