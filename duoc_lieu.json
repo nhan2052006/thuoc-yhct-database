@@ -1855,6 +1855,7 @@
   {
     "id": "dl_110_huyet_giac",
     "stt": 110,
+    "image": "images/dl_110_huyet_giac_1797816492100.webp",
     "ten_vi_thuoc": "Huyết giác",
     "ten_khoa_hoc": "Dracaena cambodiana/cochinchinensis",
     "nhom_tac_dung": "Lý huyết",
@@ -1862,12 +1863,11 @@
     "tu_khi": "Bình",
     "ngu_vi": "Chát (Sáp), Đắng (Khổ)",
     "quy_kinh": "Can, Tâm",
-    "bo_phan_dung": "Lõi gỗ",
+    "bo_phan_dung": "Lõi thân",
     "cong_nang": "Hoạt huyết chỉ thống, tán ứ sinh tân, chỉ huyết, sinh cơ",
     "chu_tri": "• Hoạt huyết chỉ thống\n• Tán ứ sinh tân\n• Chỉ huyết sinh cơ",
     "ten_khac": "Xó nhà",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_111_ich_mau",
