@@ -2161,6 +2161,7 @@
   {
     "id": "dl_128_trac_ba_diep",
     "stt": 128,
+    "image": "images/dl_128_trac_ba_diep_1797817202438.webp",
     "ten_vi_thuoc": "Trắc bá diệp",
     "ten_khoa_hoc": "Platycladus orientalis",
     "nhom_tac_dung": "Lý huyết",
@@ -2172,8 +2173,7 @@
     "cong_nang": "Lương huyết, chỉ huyết",
     "chu_tri": "Lương huyết, chỉ huyết",
     "ten_khac": "Trắc bách diệp",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_129_xich_thuoc",
