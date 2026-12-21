@@ -1770,6 +1770,7 @@
   {
     "id": "dl_105_dan_sam",
     "stt": 105,
+    "image": "images/dl_105_dan_sam_1797816211874.webp",
     "ten_vi_thuoc": "Đan sâm",
     "ten_khoa_hoc": "Salvia miltiorrhiza",
     "nhom_tac_dung": "Lý huyết",
@@ -1777,12 +1778,11 @@
     "tu_khi": "Vi hàn",
     "ngu_vi": "Đắng (Khổ)",
     "quy_kinh": "Can, Tâm",
-    "bo_phan_dung": "Rễ, Thân rễ",
+    "bo_phan_dung": "Rễ",
     "cong_nang": "Hoạt huyết, thông kinh, trấn thống, thanh Tâm lương huyết",
     "chu_tri": "• Hoạt huyết thông kinh\n• Trấn thống\n• Thanh Tâm lương huyết",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_106_dao_nhan",
