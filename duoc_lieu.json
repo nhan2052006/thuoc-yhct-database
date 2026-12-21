@@ -1872,6 +1872,7 @@
   {
     "id": "dl_111_ich_mau",
     "stt": 111,
+    "image": "images/dl_111_ich_mau_1797816602236.webp",
     "ten_vi_thuoc": "Ích mẫu",
     "ten_khoa_hoc": "Leonurus japonicus",
     "nhom_tac_dung": "Lý huyết",
@@ -1883,8 +1884,7 @@
     "cong_nang": "Hoạt huyết khử ứ, lợi thuỷ tiêu thũng, thanh Can nhiệt, giải độc",
     "chu_tri": "• Hành huyết, khử ứ\n• Lợi thuỷ, tiêu thũng\n• Thanh Can nhiệt\n• Giải độc\n• Hạt Ích mẫu có vị cay, hơi mẫu, có tác dụng sáng mắt, ích tinh, trừ thuỷ khí",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_112_ke_huyet_dang",
