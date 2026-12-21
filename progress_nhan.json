@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T02:26:27.500Z",
+  "updatedAt": "2026-12-21T02:28:41.441Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -596,9 +596,9 @@
       "weak": false
     },
     "dl_120_to_moc": {
-      "attempts": 1,
-      "correct": 1,
-      "lastScore": 0.8,
+      "attempts": 2,
+      "correct": 2,
+      "lastScore": 0.94,
       "weak": false
     },
     "dl_110_huyet_giac": {
