@@ -2042,6 +2042,7 @@
   {
     "id": "dl_121_bach_cap",
     "stt": 121,
+    "image": "images/dl_121_bach_cap_1797816992609.webp",
     "ten_vi_thuoc": "Bạch cập",
     "ten_khoa_hoc": "Bletilla striata",
     "nhom_tac_dung": "Lý huyết",
@@ -2053,8 +2054,7 @@
     "cong_nang": "Bổ Phế, liễm huyết, sinh cơ, tiêu viêm",
     "chu_tri": "• Bổ Phế, liễm huyết\n• Sinh cơ\n• Tiêu viêm",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_122_bo_hoang",
