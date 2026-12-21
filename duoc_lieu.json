@@ -1991,6 +1991,7 @@
   {
     "id": "dl_118_nga_truat",
     "stt": 118,
+    "image": "images/dl_118_nga_truat_1797816873097.webp",
     "ten_vi_thuoc": "Nga truật",
     "ten_khoa_hoc": "Curcuma zedoaria",
     "nhom_tac_dung": "Lý huyết",
@@ -1999,11 +2000,10 @@
     "ngu_vi": "Cay (Tân), Đắng (Khổ)",
     "quy_kinh": "Can, Tỳ",
     "bo_phan_dung": "Thân rễ",
-    "cong_nang": "Phá huyết, hành khí, chỉ thống, tiêu tích",
+    "cong_nang": "Phá huyết, hành khí, chỉ thống, tiêu thực hoá tích trệ, thanh phế chỉ khái",
     "chu_tri": "",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_119_tam_lang",
