@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T15:28:12.456Z",
+  "updatedAt": "2026-12-22T15:29:07.420Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -714,6 +714,12 @@
       "correct": 2,
       "lastScore": 1,
       "weak": false
+    },
+    "dl_206_dam_duong_hoac": {
+      "attempts": 1,
+      "correct": 1,
+      "lastScore": 0.83,
+      "weak": false
     }
   },
   "selectedIds": [
@@ -725,8 +731,7 @@
     "dl_207_do_trong",
     "dl_208_ich_tri_nhan",
     "dl_211_pha_co_chi",
-    "dl_212_tho_ty_tu",
-    "dl_213_tuc_doan"
+    "dl_212_tho_ty_tu"
   ],
   "history": [
     {
