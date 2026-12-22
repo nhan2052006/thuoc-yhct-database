@@ -3011,6 +3011,7 @@
   {
     "id": "dl_178_son_thu",
     "stt": 178,
+    "image": "images/dl_178_son_thu_1797901650465.webp",
     "ten_vi_thuoc": "Sơn thù",
     "ten_khoa_hoc": "Cornus officinalis",
     "nhom_tac_dung": "Cố sáp",
@@ -3022,8 +3023,7 @@
     "cong_nang": "Cố tinh, sáp niệu, bổ Can Thận",
     "chu_tri": "• Cố tinh, sáp niệu\n• Bổ Can Thận",
     "ten_khac": "Sơn thù du",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_179_tang_phieu_tieu",
