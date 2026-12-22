@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T15:48:00.586Z",
+  "updatedAt": "2026-12-22T15:48:47.377Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -764,10 +764,10 @@
       "weak": false
     },
     "dl_202_ba_kich": {
-      "attempts": 1,
-      "correct": 0,
-      "lastScore": 0.57,
-      "weak": true
+      "attempts": 2,
+      "correct": 1,
+      "lastScore": 0.9,
+      "weak": false
     }
   },
   "selectedIds": [
