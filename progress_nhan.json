@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T09:09:10.556Z",
+  "updatedAt": "2026-12-22T09:12:12.590Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -470,9 +470,9 @@
       "weak": false
     },
     "dl_150_ke_dau_ngua": {
-      "attempts": 8,
-      "correct": 4,
-      "lastScore": 1,
+      "attempts": 9,
+      "correct": 5,
+      "lastScore": 0.86,
       "weak": false
     },
     "dl_159_tan_giao": {
