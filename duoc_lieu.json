@@ -3487,6 +3487,7 @@
   {
     "id": "dl_206_dam_duong_hoac",
     "stt": 206,
+    "image": "",
     "ten_vi_thuoc": "Dâm dương hoắc",
     "ten_khoa_hoc": "Epiimedium sagittatum",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3494,12 +3495,11 @@
     "tu_khi": "Ôn (ấm)",
     "ngu_vi": "Cay (Tân)",
     "quy_kinh": "Can, Thận",
-    "bo_phan_dung": "Toàn bộ cây",
+    "bo_phan_dung": "Lá",
     "cong_nang": "Bổ Thận dương, mạnh gân cốt, trừ phong thấp",
     "chu_tri": "• Bổ Thận dương\n• Mạnh gân cốt, trừ phong thấp",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_207_do_trong",
