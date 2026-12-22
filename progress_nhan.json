@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T01:38:51.660Z",
+  "updatedAt": "2026-12-22T01:39:41.617Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -626,9 +626,9 @@
       "weak": false
     },
     "dl_193_xa_sang_tu": {
-      "attempts": 1,
-      "correct": 1,
-      "lastScore": 0.93,
+      "attempts": 2,
+      "correct": 2,
+      "lastScore": 1,
       "weak": false
     },
     "dl_188_bach_dong_nu": {
