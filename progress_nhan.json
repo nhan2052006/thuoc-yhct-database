@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T11:37:16.152Z",
+  "updatedAt": "2026-12-22T11:38:56.787Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -416,10 +416,10 @@
       "weak": false
     },
     "dl_130_bach_linh": {
-      "attempts": 10,
-      "correct": 5,
-      "lastScore": 0.79,
-      "weak": true
+      "attempts": 11,
+      "correct": 6,
+      "lastScore": 0.93,
+      "weak": false
     },
     "dl_137_tru_linh": {
       "attempts": 8,
@@ -1868,6 +1868,38 @@
       "total": 3,
       "passed": 3,
       "wrongIds": []
+    },
+    {
+      "id": "sess_1797939440550",
+      "finishedAt": "2026-12-22T11:37:20.550Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "phan_nhom_nho",
+        "tu_khi",
+        "ngu_vi",
+        "quy_kinh",
+        "bo_phan_dung",
+        "cong_nang"
+      ],
+      "total": 101,
+      "passed": 87,
+      "wrongIds": [
+        "dl_130_bach_linh",
+        "dl_149_hy_thiem",
+        "dl_215_bach_thuoc",
+        "dl_152_la_lot",
+        "dl_082_thao_quyet_minh",
+        "dl_032_tieu_hoi",
+        "dl_110_huyet_giac",
+        "dl_096_o_duoc",
+        "dl_037_kim_ngan_hoa",
+        "dl_107_duong_quy",
+        "dl_138_ty_giai",
+        "dl_036_diep_ha_chau",
+        "dl_194_bach_bien_dau",
+        "dl_158_tang_ky_sinh"
+      ]
     }
   ]
 }
