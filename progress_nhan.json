@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T13:13:54.249Z",
+  "updatedAt": "2026-12-22T13:13:59.958Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -693,7 +693,8 @@
     }
   },
   "selectedIds": [
-    "dl_221_bach_hop"
+    "dl_221_bach_hop",
+    "dl_223_ngoc_truc"
   ],
   "history": [
     {
