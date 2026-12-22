@@ -2943,6 +2943,7 @@
   {
     "id": "dl_174_kim_anh",
     "stt": 174,
+    "image": "images/dl_174_kim_anh_1797901607522.webp",
     "ten_vi_thuoc": "Kim anh",
     "ten_khoa_hoc": "Rosa laevigata",
     "nhom_tac_dung": "Cố sáp",
@@ -2950,12 +2951,11 @@
     "tu_khi": "Bình",
     "ngu_vi": "Chua (Toan), Chát (Sáp), Ngọt (Cam)",
     "quy_kinh": "Bàng quang, Phế, Thận",
-    "bo_phan_dung": "Quả",
+    "bo_phan_dung": "Quả giả",
     "cong_nang": "Cố tinh, sáp niệu, sáp trường, chỉ tả",
     "chu_tri": "• Cố tinh, sáp niệu\n• Sáp trường, chỉ tả",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_175_khiem_thuc",
