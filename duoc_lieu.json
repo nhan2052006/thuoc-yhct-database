@@ -3283,6 +3283,7 @@
   {
     "id": "dl_194_bach_bien_dau",
     "stt": 194,
+    "image": "images/dl_194_bach_bien_dau_1797909869033.webp",
     "ten_vi_thuoc": "Bạch biển đậu",
     "ten_khoa_hoc": "Lablab purpureus",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3294,8 +3295,7 @@
     "cong_nang": "Kiện Tỳ, hòa trung, hạ khí, hóa thấp, giải độc, sinh tân",
     "chu_tri": "Kiện Tỳ, hòa trung, hạ khí, hóa thấp, giải độc, sinh tân; xích bạch đới; giải độc rượu",
     "ten_khac": "Đậu ván trắng",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_195_bach_truat",
