@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:49:05.774Z",
+  "updatedAt": "2026-12-22T08:51:30.842Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -656,10 +656,10 @@
       "weak": false
     },
     "dl_194_bach_bien_dau": {
-      "attempts": 2,
-      "correct": 0,
-      "lastScore": 0.58,
-      "weak": true
+      "attempts": 3,
+      "correct": 1,
+      "lastScore": 0.82,
+      "weak": false
     },
     "dl_200_hoang_ky": {
       "attempts": 3,
