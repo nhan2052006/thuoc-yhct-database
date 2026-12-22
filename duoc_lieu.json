@@ -2892,6 +2892,7 @@
   {
     "id": "dl_171_dai_hoang",
     "stt": 171,
+    "image": "images/dl_171_dai_hoang_1797901449167.webp",
     "ten_vi_thuoc": "Đại hoàng",
     "ten_khoa_hoc": "Rheum officinale",
     "nhom_tac_dung": "Tả hạ",
@@ -2903,8 +2904,7 @@
     "cong_nang": "Tả nhiệt thông trường, tả hỏa, giải độc, lương huyết, trục ứ thông kinh",
     "chu_tri": "• Tả nhiệt thông trường\n• Tả hỏa, giải độc, lương huyết\n• Trục ứ thông kinh\n• Dùng ngoài tri bỏng nước, bỏng lửa",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_172_ngu_boi_tu",
