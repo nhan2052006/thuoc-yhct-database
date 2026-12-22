@@ -3742,6 +3742,7 @@
   {
     "id": "dl_221_bach_hop",
     "stt": 221,
+    "image": "",
     "ten_vi_thuoc": "Bách hợp",
     "ten_khoa_hoc": "Lilium brownii",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3749,12 +3750,11 @@
     "tu_khi": "Hàn (lạnh)",
     "ngu_vi": "Ngọt (Cam)",
     "quy_kinh": "Phế, Tâm",
-    "bo_phan_dung": "Vảy",
+    "bo_phan_dung": "Thân hành",
     "cong_nang": "Dưỡng âm, nhuận Phế, thanh Tâm an thần, giải độc",
     "chu_tri": "• Dưỡng âm\n• Nhuận Phế, chỉ khái\n• Thanh Tâm, an thần\n• Giải độc",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_222_mach_mon",
