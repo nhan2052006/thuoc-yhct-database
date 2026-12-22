@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T02:38:14.121Z",
+  "updatedAt": "2026-12-22T04:43:35.085Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -644,14 +644,7 @@
       "weak": false
     }
   },
-  "selectedIds": [
-    "dl_171_dai_hoang",
-    "dl_173_ngu_vi_tu",
-    "dl_174_kim_anh",
-    "dl_178_son_thu",
-    "dl_188_bach_dong_nu",
-    "dl_193_xa_sang_tu"
-  ],
+  "selectedIds": [],
   "history": [
     {
       "id": "sess_1797010961789",
