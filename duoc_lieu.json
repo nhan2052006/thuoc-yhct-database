@@ -3368,6 +3368,7 @@
   {
     "id": "dl_199_hoai_son",
     "stt": 199,
+    "image": "images/dl_199_hoai_son_1797910038978.webp",
     "ten_vi_thuoc": "Hoài sơn",
     "ten_khoa_hoc": "Dioscorea persimilis",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3379,8 +3380,7 @@
     "cong_nang": "Bổ Tỳ, dưỡng Vị, chỉ tả, sinh tân, ích Phế, bổ Thận, sáp tinh",
     "chu_tri": "• Bổ Tỳ, dưỡng Vị, chỉ tả\n• Sinh tân\n• Ích Phế\n• Bổ Thận, sáp tinh\n• Giải độc",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_200_hoang_ky",
