@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T08:35:59.016Z",
+  "updatedAt": "2026-12-22T08:39:28.063Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -674,9 +674,9 @@
       "weak": false
     },
     "dl_199_hoai_son": {
-      "attempts": 1,
+      "attempts": 2,
       "correct": 0,
-      "lastScore": 0.71,
+      "lastScore": 0.77,
       "weak": true
     },
     "dl_198_dang_sam": {
