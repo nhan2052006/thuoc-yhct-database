@@ -3725,6 +3725,7 @@
   {
     "id": "dl_220_thuc_dia",
     "stt": 220,
+    "image": "images/dl_220_thuc_dia_1797910401756.webp",
     "ten_vi_thuoc": "Thục địa",
     "ten_khoa_hoc": "Rehmannia glutinosa",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3736,8 +3737,7 @@
     "cong_nang": "Tư âm, bổ huyết, ích tinh, tủy",
     "chu_tri": "• Tư âm, bổ huyết\n• Ích tinh, tủy",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_221_bach_hop",
