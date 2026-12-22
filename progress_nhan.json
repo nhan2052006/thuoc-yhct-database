@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T01:10:52.753Z",
+  "updatedAt": "2026-12-22T01:11:03.665Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -609,7 +609,8 @@
     }
   },
   "selectedIds": [
-    "dl_171_dai_hoang"
+    "dl_171_dai_hoang",
+    "dl_173_ngu_vi_tu"
   ],
   "history": [
     {
