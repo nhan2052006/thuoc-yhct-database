@@ -3385,6 +3385,7 @@
   {
     "id": "dl_200_hoang_ky",
     "stt": 200,
+    "image": "images/dl_200_hoang_ky_1797910211429.webp",
     "ten_vi_thuoc": "Hoàng kỳ",
     "ten_khoa_hoc": "Astragalus membranaceus",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3396,8 +3397,7 @@
     "cong_nang": "Bổ khí cố biểu, lợi niệu, bài nùng, sinh cơ",
     "chu_tri": "• Bổ khí cố biểu\n• Lợi niệu, tiêu phù thũng\n• Bài nùng, sinh cơ",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_201_nhan_sam",
