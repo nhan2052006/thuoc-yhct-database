@@ -3453,6 +3453,7 @@
   {
     "id": "dl_204_cau_tich",
     "stt": 204,
+    "image": "images/dl_204_cau_tich_1797990158362.webp",
     "ten_vi_thuoc": "Cẩu tích",
     "ten_khoa_hoc": "Cibotium barometz",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3464,8 +3465,7 @@
     "cong_nang": "Bổ Can Thận, mạnh gân cốt, trừ phong thấp",
     "chu_tri": "• Bổ Can Thận, mạnh gân cốt, trừ phong thấp\n• Cố Thận",
     "ten_khac": "Culi",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_205_cot_toai_bo",
