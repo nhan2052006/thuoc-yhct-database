@@ -3521,6 +3521,7 @@
   {
     "id": "dl_208_ich_tri_nhan",
     "stt": 208,
+    "image": "images/dl_208_ich_tri_nhan_1797990314130.webp",
     "ten_vi_thuoc": "Ích trí nhân",
     "ten_khoa_hoc": "Alpinia oxyphylla",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3532,8 +3533,7 @@
     "cong_nang": "Ôn Thận cố tinh, ôn Tỳ chỉ tả",
     "chu_tri": "• Ôn Tỳ, Thận\n• Cố tinh, sáp niệu, chỉ tả",
     "ten_khac": "Ích trí, Riềng lá nhọn",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_209_loc_giac_giao",
