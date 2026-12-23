@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T17:02:46.610Z",
+  "updatedAt": "2026-12-23T17:02:52.115Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -806,14 +806,7 @@
       "weak": false
     }
   },
-  "selectedIds": [
-    "dl_228_buoi",
-    "dl_230_don_mat_troi",
-    "dl_231_la_sen",
-    "dl_232_la_tre",
-    "dl_233_luc",
-    "dl_234_ngu_trao"
-  ],
+  "selectedIds": [],
   "history": [
     {
       "id": "sess_1797010961789",
