@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T00:31:01.278Z",
+  "updatedAt": "2026-12-23T00:31:05.750Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -770,7 +770,9 @@
       "weak": false
     }
   },
-  "selectedIds": [],
+  "selectedIds": [
+    "dl_194_bach_bien_dau"
+  ],
   "history": [
     {
       "id": "sess_1797010961789",
