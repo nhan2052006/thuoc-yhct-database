@@ -3419,6 +3419,7 @@
   {
     "id": "dl_202_ba_kich",
     "stt": 202,
+    "image": "images/dl_202_ba_kich_1797990034519.webp",
     "ten_vi_thuoc": "Ba kích",
     "ten_khoa_hoc": "Morinda officinalis",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3430,8 +3431,7 @@
     "cong_nang": "Bổ Thận dương, mạnh gân xương",
     "chu_tri": "• Bổ Thận tráng dương\n• Mạnh gân xương\n• Trị hen phế quản mạn tính do Thận hư không nạp được Phế khí",
     "ten_khac": "Dây ruột gà",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_203_cau_ky_tu",
