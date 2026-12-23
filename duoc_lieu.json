@@ -3810,6 +3810,7 @@
   {
     "id": "dl_225_thien_hoa_phan",
     "stt": 225,
+    "image": "images/dl_225_thien_hoa_phan_1797989964712.webp",
     "ten_vi_thuoc": "Thiên hoa phấn",
     "ten_khoa_hoc": "Trichosanthes kirilowii/rosthornii",
     "nhom_tac_dung": "Bổ dưỡng",
@@ -3821,8 +3822,7 @@
     "cong_nang": "Dưỡng âm tiêu độc",
     "chu_tri": "• Dưỡng âm\n• Tiêu độc",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_226_thien_mon",
