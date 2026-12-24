@@ -4065,6 +4065,7 @@
   {
     "id": "dl_240_bo_ket",
     "stt": 240,
+    "image": "images/dl_240_bo_ket_1798078041484.webp",
     "ten_vi_thuoc": "Bồ kết",
     "ten_khoa_hoc": "Gleditsia australis",
     "nhom_tac_dung": "Tiêu độc và Chữa các vết thương nhiễm trùng",
@@ -4076,8 +4077,7 @@
     "cong_nang": "Tiêu thũng, trừ độc, trừ mủ, sát trùng",
     "chu_tri": "Tiêu thũng, trừ độc, trừ mủ, sát trùng",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_241_cam_thao_dat",
