@@ -4592,6 +4592,7 @@
   {
     "id": "dl_271_dai",
     "stt": 271,
+    "image": "images/dl_271_dai_1798078363514.webp",
     "ten_vi_thuoc": "Đại",
     "ten_khoa_hoc": "Plumeria rubra",
     "nhom_tac_dung": "Tăng huyết áp",
@@ -4603,8 +4604,7 @@
     "cong_nang": "Thanh nhiệt, hoà Vị, nhuận tràng, tiêu đờm, bổ Phế",
     "chu_tri": "Thanh nhiệt, hoà Vị, nhuận tràng, tiêu đờm, bổ Phế",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_272_nhau",
