@@ -4150,6 +4150,7 @@
   {
     "id": "dl_245_chanh",
     "stt": 245,
+    "image": "images/dl_245_chanh_1798078097429.webp",
     "ten_vi_thuoc": "Chanh",
     "ten_khoa_hoc": "Citrus aurantfolia",
     "nhom_tac_dung": "Trị ho hen suyễn",
@@ -4161,8 +4162,7 @@
     "cong_nang": "Hóa đàm, chỉ khái, sát khuẩn và tiêu đờm",
     "chu_tri": "Hóa đàm, chỉ khái, sát khuẩn và tiêu đờm",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_246_la_hung_cay",
