@@ -4405,6 +4405,7 @@
   {
     "id": "dl_260_sa",
     "stt": 260,
+    "image": "images/dl_260_sa_1798078270930.webp",
     "ten_vi_thuoc": "Sả",
     "ten_khoa_hoc": "Cymbopogon sp.",
     "nhom_tac_dung": "Chữa Tích trệ và Viêm loét dạ dày - tá tràng",
@@ -4416,8 +4417,7 @@
     "cong_nang": "Kich thích tiêu hoá, giải cảm",
     "chu_tri": "",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_261_rieng",
