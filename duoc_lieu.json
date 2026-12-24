@@ -4660,6 +4660,7 @@
   {
     "id": "dl_275_bim_bip",
     "stt": 275,
+    "image": "images/dl_275_bim_bip_1798078490282.webp",
     "ten_vi_thuoc": "Bìm bịp",
     "ten_khoa_hoc": "Clinacanthus nutanus",
     "nhom_tac_dung": "Chữa đau nhức - Phục hồi vận động",
@@ -4671,8 +4672,7 @@
     "cong_nang": "Giải độc thanh nhiệt",
     "chu_tri": "Giải độc thanh nhiệt",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_276_ca_gai_leo",
