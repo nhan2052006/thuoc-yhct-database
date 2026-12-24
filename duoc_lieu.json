@@ -4541,6 +4541,7 @@
   {
     "id": "dl_268_rau_ma",
     "stt": 268,
+    "image": "images/dl_268_rau_ma_1798078303167.webp",
     "ten_vi_thuoc": "Rau má",
     "ten_khoa_hoc": "Cantella asiatica",
     "nhom_tac_dung": "Lợi tiểu",
@@ -4552,8 +4553,7 @@
     "cong_nang": "Thanh nhiệt, tiêu viêm, lợi tiểu",
     "chu_tri": "Thanh nhiệt, tiêu viêm, lợi tiểu",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_269_xo_muop",
