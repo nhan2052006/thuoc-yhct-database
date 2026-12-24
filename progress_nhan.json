@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:26:26.836Z",
+  "updatedAt": "2026-12-24T02:26:33.038Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -2450,6 +2450,18 @@
         "quy_kinh",
         "bo_phan_dung",
         "cong_nang"
+      ],
+      "total": 1,
+      "passed": 1,
+      "wrongIds": []
+    },
+    {
+      "id": "sess_1798079193038",
+      "finishedAt": "2026-12-24T02:26:33.038Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "bo_phan_dung"
       ],
       "total": 1,
       "passed": 1,
