@@ -4575,6 +4575,7 @@
   {
     "id": "dl_270_actiso",
     "stt": 270,
+    "image": "images/dl_270_actiso_1798078327989.webp",
     "ten_vi_thuoc": "Actiso",
     "ten_khoa_hoc": "Cynara scolymus",
     "nhom_tac_dung": "Nhuận gan mật và Tẩy xổ",
@@ -4586,8 +4587,7 @@
     "cong_nang": "Lợi mật, lợi tiểu, chỉ thống",
     "chu_tri": "Lợi mật, lợi tiểu, chỉ thống",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_271_dai",
