@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:40:54.788Z",
+  "updatedAt": "2026-12-24T08:01:31.270Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -2584,6 +2584,21 @@
         "dl_281_dinh_lang",
         "dl_244_la_he",
         "dl_277_day_dau_xuong"
+      ]
+    },
+    {
+      "id": "sess_1798099291269",
+      "finishedAt": "2026-12-24T08:01:31.269Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "phan_nhom_nho",
+        "bo_phan_dung"
+      ],
+      "total": 3,
+      "passed": 2,
+      "wrongIds": [
+        "dl_275_bim_bip"
       ]
     }
   ]
