@@ -4745,6 +4745,7 @@
   {
     "id": "dl_280_mo_long",
     "stt": 280,
+    "image": "images/dl_280_mo_long_1798078635767.webp",
     "ten_vi_thuoc": "Mơ lông",
     "ten_khoa_hoc": "Paederia foetida",
     "nhom_tac_dung": "Chữa tả lỵ",
@@ -4756,8 +4757,7 @@
     "cong_nang": "Kiện Tỳ, hoá thấp thanh nhiệt, sát trùng, tiêu viêm, hoá đàm, khu phong",
     "chu_tri": "Kiện Tỳ, hoá thấp thanh nhiệt, sát trùng, tiêu viêm, hoá đàm, khu phong",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_281_dinh_lang",
