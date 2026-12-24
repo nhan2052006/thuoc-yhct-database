@@ -4371,6 +4371,7 @@
   {
     "id": "dl_258_tam_sen",
     "stt": 258,
+    "image": "images/dl_258_tam_sen_1798078211805.webp",
     "ten_vi_thuoc": "Tâm sen",
     "ten_khoa_hoc": "Embryo Nelumbinis",
     "nhom_tac_dung": "Chữa mất ngủ",
@@ -4382,8 +4383,7 @@
     "cong_nang": "Thanh Tâm, an thần trừ phiền",
     "chu_tri": "Thanh Tâm, an thần trừ phiền",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_259_dau_sang",
