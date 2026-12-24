@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:22:28.905Z",
+  "updatedAt": "2026-12-24T02:22:32.445Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -865,7 +865,8 @@
     "dl_230_don_mat_troi",
     "dl_231_la_sen",
     "dl_232_la_tre",
-    "dl_233_luc"
+    "dl_233_luc",
+    "dl_234_ngu_trao"
   ],
   "history": [
     {
