@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:01:31.270Z",
+  "updatedAt": "2026-12-24T08:15:35.636Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -950,38 +950,7 @@
       "weak": false
     }
   },
-  "selectedIds": [
-    "dl_228_buoi",
-    "dl_230_don_mat_troi",
-    "dl_231_la_sen",
-    "dl_232_la_tre",
-    "dl_233_luc",
-    "dl_234_ngu_trao",
-    "dl_237_co_man_trau",
-    "dl_238_coi_xay",
-    "dl_240_bo_ket",
-    "dl_244_la_he",
-    "dl_245_chanh",
-    "dl_246_la_hung_cay",
-    "dl_247_ma_de",
-    "dl_252_thuoc_doi",
-    "dl_258_tam_sen",
-    "dl_260_sa",
-    "dl_268_rau_ma",
-    "dl_270_actiso",
-    "dl_271_dai",
-    "dl_272_nhau",
-    "dl_273_cu_nau",
-    "dl_274_ba_benh",
-    "dl_275_bim_bip",
-    "dl_276_ca_gai_leo",
-    "dl_277_day_dau_xuong",
-    "dl_278_gac",
-    "dl_279_trau_co",
-    "dl_280_mo_long",
-    "dl_282_oi",
-    "dl_281_dinh_lang"
-  ],
+  "selectedIds": [],
   "history": [
     {
       "id": "sess_1797010961789",
