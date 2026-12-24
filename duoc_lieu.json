@@ -3912,6 +3912,7 @@
   {
     "id": "dl_231_la_sen",
     "stt": 231,
+    "image": "images/dl_231_la_sen_1798077824221.webp",
     "ten_vi_thuoc": "Lá sen",
     "ten_khoa_hoc": "Nelumbo nucifera",
     "nhom_tac_dung": "Chữa cảm sốt",
@@ -3923,8 +3924,7 @@
     "cong_nang": "Thanh thử, lợi thấp, lương huyết, chỉ huyết",
     "chu_tri": "Thanh thử, lợi thấp, lương huyết, chỉ huyết",
     "ten_khac": "Liên diệp, Hà diệp",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_232_la_tre",
