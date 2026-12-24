@@ -3861,6 +3861,7 @@
   {
     "id": "dl_228_buoi",
     "stt": 228,
+    "image": "images/dl_228_buoi_1798077755831.webp",
     "ten_vi_thuoc": "Bưởi",
     "ten_khoa_hoc": "Citrus grandis/maxima/decuma",
     "nhom_tac_dung": "Chữa cảm sốt",
@@ -3868,12 +3869,11 @@
     "tu_khi": "Ôn (ấm)",
     "ngu_vi": "Cay (Tân), Đắng (Khổ)",
     "quy_kinh": "Phế, Tỳ, Vị",
-    "bo_phan_dung": "Hoa, Lá, Vỏ quả",
+    "bo_phan_dung": "Hoa, Lá, Vỏ quả, Dịch quả",
     "cong_nang": "Trừ hàn, tán khí, thông kinh lạc",
     "chu_tri": "• Lá Bưởi: Trừ hàn, tán khí, thông kinh lạc, giải cảm, trừ đờm, tiêu thực, hoạt huyết, tiêu sưng\n• Vỏ quả: trừ phong, hóa đờm, tiêu báng (lách to), tiêu phù thũng, hòa huyết, giảm đau",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_229_diep_ca",
