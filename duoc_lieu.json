@@ -4269,6 +4269,7 @@
   {
     "id": "dl_252_thuoc_doi",
     "stt": 252,
+    "image": "images/dl_252_thuoc_doi_1798078186649.webp",
     "ten_vi_thuoc": "Thuốc dòi",
     "ten_khoa_hoc": "Pouzolzia zeylanica",
     "nhom_tac_dung": "Trị ho hen suyễn",
@@ -4280,8 +4281,7 @@
     "cong_nang": "Tiêu đờm, chỉ khái, tiêu viêm",
     "chu_tri": "Tiêu đờm, chỉ khái, tiêu viêm",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_253_binh_voi",
