@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T02:39:38.548Z",
+  "updatedAt": "2026-12-24T02:40:06.860Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -794,10 +794,10 @@
       "weak": true
     },
     "dl_234_ngu_trao": {
-      "attempts": 4,
-      "correct": 1,
-      "lastScore": 0.78,
-      "weak": true
+      "attempts": 5,
+      "correct": 2,
+      "lastScore": 1,
+      "weak": false
     },
     "dl_232_la_tre": {
       "attempts": 4,
@@ -2556,6 +2556,35 @@
       "total": 1,
       "passed": 1,
       "wrongIds": []
+    },
+    {
+      "id": "sess_1798079979497",
+      "finishedAt": "2026-12-24T02:39:39.497Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "phan_nhom_nho",
+        "bo_phan_dung"
+      ],
+      "total": 30,
+      "passed": 15,
+      "wrongIds": [
+        "dl_234_ngu_trao",
+        "dl_275_bim_bip",
+        "dl_233_luc",
+        "dl_238_coi_xay",
+        "dl_276_ca_gai_leo",
+        "dl_245_chanh",
+        "dl_268_rau_ma",
+        "dl_270_actiso",
+        "dl_240_bo_ket",
+        "dl_260_sa",
+        "dl_272_nhau",
+        "dl_237_co_man_trau",
+        "dl_281_dinh_lang",
+        "dl_244_la_he",
+        "dl_277_day_dau_xuong"
+      ]
     }
   ]
 }
