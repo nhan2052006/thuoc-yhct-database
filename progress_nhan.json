@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T15:11:49.019Z",
+  "updatedAt": "2026-12-24T15:13:09.518Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -878,9 +878,9 @@
       "weak": false
     },
     "dl_276_ca_gai_leo": {
-      "attempts": 1,
+      "attempts": 2,
       "correct": 0,
-      "lastScore": 0.67,
+      "lastScore": 0.57,
       "weak": true
     },
     "dl_268_rau_ma": {
