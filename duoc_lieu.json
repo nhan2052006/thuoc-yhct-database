@@ -3946,6 +3946,7 @@
   {
     "id": "dl_233_luc",
     "stt": 233,
+    "image": "images/dl_233_luc_1798077880651.webp",
     "ten_vi_thuoc": "Lức",
     "ten_khoa_hoc": "Pluchea pteropoda",
     "nhom_tac_dung": "Chữa cảm sốt",
@@ -3957,8 +3958,7 @@
     "cong_nang": "Phát tán phong nhiệt, giúp tiêu hóa, trấn thống",
     "chu_tri": "Phát tán phong nhiệt, giúp tiêu hóa, trấn thống",
     "ten_khac": "Sài hồ nam, Cúc tần",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_234_ngu_trao",
