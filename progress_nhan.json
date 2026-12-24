@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T09:46:49.084Z",
+  "updatedAt": "2026-12-24T09:47:42.840Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -134,8 +134,8 @@
       "weak": true
     },
     "dl_075_bach_tat_le": {
-      "attempts": 10,
-      "correct": 6,
+      "attempts": 11,
+      "correct": 7,
       "lastScore": 0.93,
       "weak": false
     },
