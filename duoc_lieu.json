@@ -4167,6 +4167,7 @@
   {
     "id": "dl_246_la_hung_cay",
     "stt": 246,
+    "image": "images/dl_246_la_hung_cay_1798078125282.webp",
     "ten_vi_thuoc": "Lá húng cây",
     "ten_khoa_hoc": "Ocinum americanum",
     "nhom_tac_dung": "Trị ho hen suyễn",
@@ -4178,8 +4179,7 @@
     "cong_nang": "Thanh nhiệt giải độc, chỉ khái",
     "chu_tri": "Thanh nhiệt giải độc, chỉ khái",
     "ten_khac": "",
-    "ten_han_pinyin": "",
-    "image": ""
+    "ten_han_pinyin": ""
   },
   {
     "id": "dl_247_ma_de",
