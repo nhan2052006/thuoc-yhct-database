@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T01:30:09.753Z",
+  "updatedAt": "2026-12-25T01:30:49.925Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -926,10 +926,10 @@
       "weak": false
     },
     "dl_274_ba_benh": {
-      "attempts": 2,
-      "correct": 1,
-      "lastScore": 0.78,
-      "weak": true
+      "attempts": 3,
+      "correct": 2,
+      "lastScore": 0.94,
+      "weak": false
     },
     "dl_281_dinh_lang": {
       "attempts": 3,
