@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T01:17:49.324Z",
+  "updatedAt": "2026-12-25T01:19:19.009Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -776,9 +776,9 @@
       "weak": false
     },
     "dl_230_don_mat_troi": {
-      "attempts": 7,
-      "correct": 6,
-      "lastScore": 1,
+      "attempts": 8,
+      "correct": 7,
+      "lastScore": 0.98,
       "weak": false
     },
     "dl_231_la_sen": {
