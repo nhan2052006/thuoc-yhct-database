@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T01:33:48.969Z",
+  "updatedAt": "2026-12-25T01:34:35.868Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -860,10 +860,10 @@
       "weak": false
     },
     "dl_275_bim_bip": {
-      "attempts": 4,
-      "correct": 0,
-      "lastScore": 0.67,
-      "weak": true
+      "attempts": 5,
+      "correct": 1,
+      "lastScore": 1,
+      "weak": false
     },
     "dl_273_cu_nau": {
       "attempts": 2,
