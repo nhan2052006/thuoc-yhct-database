@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T08:49:44.792Z",
+  "updatedAt": "2026-12-26T08:53:20.901Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -170,8 +170,8 @@
       "weak": false
     },
     "dl_024_nhuc_que": {
-      "attempts": 8,
-      "correct": 7,
+      "attempts": 9,
+      "correct": 8,
       "lastScore": 1,
       "weak": false
     },
@@ -284,9 +284,9 @@
       "weak": true
     },
     "dl_066_tang_bach_bi": {
-      "attempts": 11,
-      "correct": 6,
-      "lastScore": 0.86,
+      "attempts": 12,
+      "correct": 7,
+      "lastScore": 1,
       "weak": false
     },
     "dl_064_cat_canh": {
@@ -368,9 +368,9 @@
       "weak": false
     },
     "dl_093_huong_phu": {
-      "attempts": 10,
-      "correct": 9,
-      "lastScore": 0.95,
+      "attempts": 11,
+      "correct": 10,
+      "lastScore": 0.96,
       "weak": false
     },
     "dl_092_hau_phac": {
@@ -470,8 +470,8 @@
       "weak": false
     },
     "dl_150_ke_dau_ngua": {
-      "attempts": 11,
-      "correct": 6,
+      "attempts": 12,
+      "correct": 7,
       "lastScore": 0.96,
       "weak": false
     },
@@ -860,8 +860,8 @@
       "weak": false
     },
     "dl_275_bim_bip": {
-      "attempts": 6,
-      "correct": 2,
+      "attempts": 7,
+      "correct": 3,
       "lastScore": 1,
       "weak": false
     },
@@ -2837,7 +2837,7 @@
     {
       "id": "sess_1798273236472",
       "status": "in_progress",
-      "updatedAt": "2026-12-26T08:49:15.130Z",
+      "updatedAt": "2026-12-26T08:52:26.299Z",
       "mode": "image",
       "clueMode": "ten_vi_thuoc",
       "fields": [
@@ -2994,7 +2994,7 @@
         "dl_206_dam_duong_hoac",
         "dl_048_hoang_lien"
       ],
-      "currentIndex": 44,
+      "currentIndex": 49,
       "total": 144,
       "results": [
         {
@@ -3216,10 +3216,35 @@
           "herbId": "dl_062_bach_gioi_tu",
           "passed": true,
           "overallScore": 1
+        },
+        {
+          "herbId": "dl_117_khuong_hoang",
+          "passed": true,
+          "overallScore": 0.9
+        },
+        {
+          "herbId": "dl_093_huong_phu",
+          "passed": true,
+          "overallScore": 0.96
+        },
+        {
+          "herbId": "dl_066_tang_bach_bi",
+          "passed": true,
+          "overallScore": 1
+        },
+        {
+          "herbId": "dl_150_ke_dau_ngua",
+          "passed": true,
+          "overallScore": 0.96
+        },
+        {
+          "herbId": "dl_275_bim_bip",
+          "passed": true,
+          "overallScore": 1
         }
       ],
-      "score": 38,
-      "passed": 38
+      "score": 43,
+      "passed": 43
     }
   ]
 }
