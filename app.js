@@ -43,6 +43,7 @@ const state = {
   },
   session: {
     active: false,
+    id: null,
     mode: "theory",
     clueField: "ten_vi_thuoc",
     selectedAttrs: [],
@@ -244,9 +245,13 @@ async function syncHerbsToGitHub(commitMsg = "Cập nhật dữ liệu dược l
   }
 }
 
-async function syncProgressToGitHub() {
+function saveProgressLocal() {
   state.progress.updatedAt = new Date().toISOString();
   localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(state.progress));
+}
+
+async function syncProgressToGitHub() {
+  saveProgressLocal();
   if (!hasGitHubConfig()) return;
 
   setSyncStatus("syncing", "Đang lưu tiến độ...");
@@ -782,11 +787,12 @@ function toggleHerbSelection(herbId, checked) {
 function renderHistoryTab() {
   document.getElementById("hist-user-label").textContent = state.config.userId || "nhan";
   const history = state.progress.history || [];
+  const completedHistory = history.filter((s) => s.status !== "in_progress");
   const statsEntries = Object.entries(state.progress.stats || {});
 
-  const totalSessions = history.length;
-  const totalQuestions = history.reduce((sum, s) => sum + (s.total || 0), 0);
-  const totalPassed = history.reduce((sum, s) => sum + (s.passed || 0), 0);
+  const totalSessions = completedHistory.length;
+  const totalQuestions = completedHistory.reduce((sum, s) => sum + (s.total || 0), 0);
+  const totalPassed = completedHistory.reduce((sum, s) => sum + (s.passed || 0), 0);
   const avgRate = totalQuestions > 0 ? Math.round((totalPassed / totalQuestions) * 100) : 0;
 
   document.getElementById("hist-overview-grid").innerHTML = `
@@ -824,13 +830,63 @@ function renderHistoryTab() {
     return;
   }
 
-  [...history].reverse().forEach((item) => {
-    const pct = item.total > 0 ? Math.round((item.passed / item.total) * 100) : 0;
-    const pillClass = pct >= 80 ? "good" : pct >= 50 ? "partial" : "bad";
+  const inProgressItems = history
+    .filter((item) => item.status === "in_progress")
+    .sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+  const finishedItems = history.filter((item) => item.status !== "in_progress").reverse();
+
+  [...inProgressItems, ...finishedItems].forEach((item) => {
     const modeLabel = item.mode === "image" ? "🖼️ Thực hành ảnh" : "📝 Lý thuyết";
-    const attrLabels = (item.attributes || [])
+    const fieldKeys = item.status === "in_progress" ? (item.fields || []) : (item.attributes || []);
+    const attrLabels = fieldKeys
       .map((k) => ATTRIBUTES.find((a) => a.key === k)?.label || k)
       .join(", ");
+
+    if (item.status === "in_progress") {
+      const total = item.total || (item.queueIds || []).length || 0;
+      const doneCount = (item.results || []).length;
+      const currentNum = total > 0 ? Math.min((item.currentIndex || 0) + 1, total) : 0;
+      const scoreVal = item.score ?? item.passed ?? 0;
+
+      const card = document.createElement("div");
+      card.className = "history-card";
+      card.innerHTML = `
+        <div style="flex: 1; min-width: 240px;">
+          <div>
+            <strong>${modeLabel}</strong> &bull;
+            <span>Đang tạm dừng ở câu <strong>${currentNum}/${total}</strong></span>
+            <span class="score-pill partial" style="margin-left: 8px; padding: 2px 9px; font-size: 0.8rem;">Đang học (${scoreVal}/${doneCount})</span>
+          </div>
+          <div class="history-meta">🕒 ${formatDateTime(item.updatedAt)} &bull; Đặc tính: ${attrLabels || "—"}</div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary btn-sm btn-resume-hist">▶️ Học tiếp</button>
+          <button type="button" class="btn btn-danger btn-sm btn-delete-hist">🗑️ Xóa</button>
+        </div>
+      `;
+
+      const resumeBtn = card.querySelector(".btn-resume-hist");
+      if (resumeBtn) {
+        resumeBtn.addEventListener("click", () => resumeSession(item.id));
+      }
+
+      const deleteBtn = card.querySelector(".btn-delete-hist");
+      if (deleteBtn) {
+        deleteBtn.addEventListener("click", () => {
+          state.progress.history = (state.progress.history || []).filter((h) => h.id !== item.id);
+          saveProgressLocal();
+          if (typeof syncProgressToGitHub === "function") syncProgressToGitHub();
+          renderHistoryTab();
+          showToast("Đã xóa phiên đang tạm dừng.", "info");
+        });
+      }
+
+      listEl.appendChild(card);
+      return;
+    }
+
+    const pct = item.total > 0 ? Math.round((item.passed / item.total) * 100) : 0;
+    const pillClass = pct >= 80 ? "good" : pct >= 50 ? "partial" : "bad";
 
     const wrongNames = (item.wrongIds || [])
       .map((id) => state.herbs.find((h) => h.id === id)?.ten_vi_thuoc)
@@ -936,6 +992,7 @@ function startSession(customQueue = null) {
 
   state.session = {
     active: true,
+    id: `sess_${Date.now()}`,
     mode,
     clueField,
     selectedAttrs,
@@ -1074,28 +1131,148 @@ async function handleAnswerSubmit(e) {
   panel.classList.remove("hidden");
 }
 
+function saveInProgressSession(silent = false) {
+  const sess = state.session;
+  if (!sess || !sess.active || !Array.isArray(sess.queue) || sess.queue.length === 0) return;
+  if (sess.currentIndex >= sess.queue.length) return;
+
+  if (!sess.id) sess.id = `sess_${Date.now()}`;
+  if (!Array.isArray(state.progress.history)) state.progress.history = [];
+
+  const compactResults = (sess.results || []).map((r) => ({
+    herbId: r.herb?.id || r.herbId || "",
+    passed: Boolean(r.passed),
+    overallScore: Number(r.evaluation?.overallScore ?? r.overallScore ?? 0)
+  }));
+  const passedCount = compactResults.filter((r) => r.passed).length;
+
+  const snapshot = {
+    id: sess.id,
+    status: "in_progress",
+    updatedAt: new Date().toISOString(),
+    mode: sess.mode,
+    clueMode: sess.clueField,
+    fields: [...(sess.selectedAttrs || [])],
+    queueIds: sess.queue.map((h) => h.id),
+    currentIndex: sess.currentIndex,
+    total: sess.queue.length,
+    results: compactResults,
+    score: passedCount,
+    passed: passedCount
+  };
+
+  const existingIdx = state.progress.history.findIndex((item) => item.id === sess.id);
+  if (existingIdx !== -1) {
+    state.progress.history[existingIdx] = snapshot;
+  } else {
+    state.progress.history.push(snapshot);
+  }
+
+  if (state.progress.history.length > 100) {
+    state.progress.history = state.progress.history.slice(-100);
+  }
+
+  saveProgressLocal();
+  if (typeof syncProgressToGitHub === "function") {
+    syncProgressToGitHub();
+  }
+  if (!silent) {
+    showToast("Đã lưu tiến trình phiên hiện tại!", "success");
+  }
+}
+
+function resumeSession(sessionId) {
+  const saved = (state.progress.history || []).find((item) => item.id === sessionId);
+  if (!saved) {
+    showToast("Không tìm thấy phiên học đã lưu.", "error");
+    return;
+  }
+
+  const queue = (saved.queueIds || [])
+    .map((id) => state.herbs.find((h) => h.id === id))
+    .filter(Boolean);
+
+  if (queue.length === 0) {
+    showToast("Không khôi phục được danh sách vị thuốc cho phiên này.", "error");
+    return;
+  }
+
+  const mode = saved.mode || "theory";
+  const clueField = saved.clueMode || saved.clueField || "ten_vi_thuoc";
+  const fields = Array.isArray(saved.fields) && saved.fields.length > 0
+    ? [...saved.fields]
+    : getSelectedAttributes();
+
+  const modeRadio = document.querySelector(`input[name="study-mode"][value="${mode}"]`);
+  if (modeRadio) modeRadio.checked = true;
+
+  const clueSelect = document.getElementById("prompt-clue");
+  if (clueSelect && clueField) clueSelect.value = clueField;
+
+  document.querySelectorAll("#attr-checkboxes input").forEach((cb) => {
+    cb.checked = fields.includes(cb.value);
+    cb.closest(".attr-chip").classList.toggle("selected", cb.checked);
+  });
+
+  const safeIndex = Math.max(0, Math.min(Number(saved.currentIndex) || 0, queue.length - 1));
+  const restoredResults = (saved.results || []).map((r) => ({
+    herb: r.herb || state.herbs.find((h) => h.id === r.herbId) || null,
+    herbId: r.herbId || r.herb?.id || "",
+    passed: Boolean(r.passed),
+    evaluation: r.evaluation || { overallScore: Number(r.overallScore ?? 0) }
+  }));
+
+  state.session = {
+    active: true,
+    id: saved.id,
+    mode,
+    clueField,
+    selectedAttrs: fields,
+    queue,
+    currentIndex: safeIndex,
+    results: restoredResults,
+    startedAt: saved.startedAt || saved.updatedAt || new Date().toISOString()
+  };
+
+  switchTab("study");
+  document.getElementById("study-setup").classList.add("hidden");
+  document.getElementById("study-summary").classList.add("hidden");
+  document.getElementById("study-arena").classList.remove("hidden");
+  renderCurrentQuestion();
+}
+
 function nextQuestion() {
   state.session.currentIndex++;
   if (state.session.currentIndex >= state.session.queue.length) {
     finishSession();
   } else {
+    saveInProgressSession(true);
     renderCurrentQuestion();
   }
 }
 
 function finishSession() {
+  const finishedSessionId = state.session.id;
+  state.session.active = false;
+
   document.getElementById("study-arena").classList.add("hidden");
   document.getElementById("study-summary").classList.remove("hidden");
 
   const results = state.session.results;
   const total = results.length;
   const passed = results.filter((r) => r.passed).length;
-  const wrongHerbs = results.filter((r) => !r.passed).map((r) => r.herb);
+  const wrongHerbs = results
+    .filter((r) => !r.passed)
+    .map((r) => r.herb || state.herbs.find((h) => h.id === r.herbId))
+    .filter(Boolean);
 
   if (total > 0) {
     if (!Array.isArray(state.progress.history)) state.progress.history = [];
+    if (finishedSessionId) {
+      state.progress.history = state.progress.history.filter((item) => item.id !== finishedSessionId);
+    }
     state.progress.history.push({
-      id: `sess_${Date.now()}`,
+      id: finishedSessionId || `sess_${Date.now()}`,
       finishedAt: new Date().toISOString(),
       mode: state.session.mode,
       attributes: [...state.session.selectedAttrs],
@@ -1439,6 +1616,15 @@ function bindEvents() {
     document.getElementById("quiz-form").dispatchEvent(new Event("submit"));
   });
   document.getElementById("btn-next-question").addEventListener("click", nextQuestion);
+  document.getElementById("btn-pause-save-session").addEventListener("click", () => {
+    saveInProgressSession(false);
+    state.session.active = false;
+    document.getElementById("study-arena").classList.add("hidden");
+    document.getElementById("study-summary").classList.add("hidden");
+    document.getElementById("study-setup").classList.remove("hidden");
+    switchTab("history");
+    renderHistoryTab();
+  });
   document.getElementById("btn-exit-session").addEventListener("click", () => {
     if (state.session.results.length > 0) {
       finishSession();
