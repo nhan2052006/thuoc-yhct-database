@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T11:38:02.992Z",
+  "updatedAt": "2026-12-26T11:39:28.027Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -458,9 +458,9 @@
       "weak": false
     },
     "dl_163_thuong_truat": {
-      "attempts": 6,
-      "correct": 6,
-      "lastScore": 0.91,
+      "attempts": 7,
+      "correct": 7,
+      "lastScore": 0.9,
       "weak": false
     },
     "dl_158_tang_ky_sinh": {
