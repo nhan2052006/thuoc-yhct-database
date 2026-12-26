@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:27:04.355Z",
+  "updatedAt": "2026-12-26T12:27:07.413Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -2872,11 +2872,9 @@
     },
     {
       "id": "sess_1798286617182",
-      "status": "in_progress",
-      "updatedAt": "2026-12-26T12:26:22.085Z",
+      "finishedAt": "2026-12-26T12:27:07.413Z",
       "mode": "image",
-      "clueMode": "ten_vi_thuoc",
-      "fields": [
+      "attributes": [
         "ten_vi_thuoc",
         "tu_khi",
         "ngu_vi",
@@ -2884,123 +2882,14 @@
         "bo_phan_dung",
         "cong_nang"
       ],
-      "queueIds": [
-        "dl_108_hong_hoa",
-        "dl_161_uy_linh_tien",
-        "dl_216_duong_quy",
-        "dl_082_thao_quyet_minh",
-        "dl_128_trac_ba_diep",
-        "dl_105_dan_sam",
-        "dl_004_kinh_gioi",
-        "dl_279_trau_co",
-        "dl_274_ba_benh",
-        "dl_273_cu_nau",
-        "dl_225_thien_hoa_phan",
-        "dl_221_bach_hop",
-        "dl_040_tho_phuc_linh",
-        "dl_110_huyet_giac",
-        "dl_246_la_hung_cay",
-        "dl_151_khuong_hoat",
-        "dl_244_la_he",
-        "dl_050_nhan_tran",
-        "dl_211_pha_co_chi"
-      ],
-      "currentIndex": 18,
       "total": 19,
-      "results": [
-        {
-          "herbId": "dl_108_hong_hoa",
-          "passed": true,
-          "overallScore": 0.9
-        },
-        {
-          "herbId": "dl_161_uy_linh_tien",
-          "passed": true,
-          "overallScore": 0.92
-        },
-        {
-          "herbId": "dl_216_duong_quy",
-          "passed": true,
-          "overallScore": 0.94
-        },
-        {
-          "herbId": "dl_082_thao_quyet_minh",
-          "passed": true,
-          "overallScore": 1
-        },
-        {
-          "herbId": "dl_128_trac_ba_diep",
-          "passed": false,
-          "overallScore": 0.69
-        },
-        {
-          "herbId": "dl_105_dan_sam",
-          "passed": true,
-          "overallScore": 0.86
-        },
-        {
-          "herbId": "dl_004_kinh_gioi",
-          "passed": true,
-          "overallScore": 0.93
-        },
-        {
-          "herbId": "dl_279_trau_co",
-          "passed": false,
-          "overallScore": 0.72
-        },
-        {
-          "herbId": "dl_274_ba_benh",
-          "passed": true,
-          "overallScore": 0.94
-        },
-        {
-          "herbId": "dl_273_cu_nau",
-          "passed": true,
-          "overallScore": 0.81
-        },
-        {
-          "herbId": "dl_225_thien_hoa_phan",
-          "passed": false,
-          "overallScore": 0.67
-        },
-        {
-          "herbId": "dl_221_bach_hop",
-          "passed": true,
-          "overallScore": 0.83
-        },
-        {
-          "herbId": "dl_040_tho_phuc_linh",
-          "passed": true,
-          "overallScore": 1
-        },
-        {
-          "herbId": "dl_110_huyet_giac",
-          "passed": true,
-          "overallScore": 0.83
-        },
-        {
-          "herbId": "dl_246_la_hung_cay",
-          "passed": true,
-          "overallScore": 0.98
-        },
-        {
-          "herbId": "dl_151_khuong_hoat",
-          "passed": true,
-          "overallScore": 0.89
-        },
-        {
-          "herbId": "dl_244_la_he",
-          "passed": true,
-          "overallScore": 1
-        },
-        {
-          "herbId": "dl_050_nhan_tran",
-          "passed": true,
-          "overallScore": 1
-        }
-      ],
-      "score": 15,
-      "passed": 15
+      "passed": 15,
+      "wrongIds": [
+        "dl_128_trac_ba_diep",
+        "dl_279_trau_co",
+        "dl_225_thien_hoa_phan",
+        "dl_211_pha_co_chi"
+      ]
     }
   ]
 }
