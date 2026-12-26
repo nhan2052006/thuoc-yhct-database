@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:04:16.151Z",
+  "updatedAt": "2026-12-26T12:04:25.458Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -2869,6 +2869,53 @@
         "dl_050_nhan_tran",
         "dl_211_pha_co_chi"
       ]
+    },
+    {
+      "id": "sess_1798286617182",
+      "status": "in_progress",
+      "updatedAt": "2026-12-26T12:04:25.456Z",
+      "mode": "image",
+      "clueMode": "ten_vi_thuoc",
+      "fields": [
+        "ten_vi_thuoc",
+        "tu_khi",
+        "ngu_vi",
+        "quy_kinh",
+        "bo_phan_dung",
+        "cong_nang"
+      ],
+      "queueIds": [
+        "dl_108_hong_hoa",
+        "dl_161_uy_linh_tien",
+        "dl_216_duong_quy",
+        "dl_082_thao_quyet_minh",
+        "dl_128_trac_ba_diep",
+        "dl_105_dan_sam",
+        "dl_004_kinh_gioi",
+        "dl_279_trau_co",
+        "dl_274_ba_benh",
+        "dl_273_cu_nau",
+        "dl_225_thien_hoa_phan",
+        "dl_221_bach_hop",
+        "dl_040_tho_phuc_linh",
+        "dl_110_huyet_giac",
+        "dl_246_la_hung_cay",
+        "dl_151_khuong_hoat",
+        "dl_244_la_he",
+        "dl_050_nhan_tran",
+        "dl_211_pha_co_chi"
+      ],
+      "currentIndex": 1,
+      "total": 19,
+      "results": [
+        {
+          "herbId": "dl_108_hong_hoa",
+          "passed": true,
+          "overallScore": 0.9
+        }
+      ],
+      "score": 1,
+      "passed": 1
     }
   ]
 }
