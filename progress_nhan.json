@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T08:38:20.370Z",
+  "updatedAt": "2026-12-26T08:39:54.514Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -56,10 +56,10 @@
       "weak": true
     },
     "dl_018_nguu_bang_tu": {
-      "attempts": 12,
-      "correct": 7,
-      "lastScore": 0.75,
-      "weak": true
+      "attempts": 13,
+      "correct": 8,
+      "lastScore": 0.92,
+      "weak": false
     },
     "dl_012_bac_ha_nam": {
       "attempts": 1,
@@ -884,8 +884,8 @@
       "weak": false
     },
     "dl_268_rau_ma": {
-      "attempts": 5,
-      "correct": 3,
+      "attempts": 6,
+      "correct": 4,
       "lastScore": 0.89,
       "weak": false
     },
@@ -2837,7 +2837,7 @@
     {
       "id": "sess_1798273236472",
       "status": "in_progress",
-      "updatedAt": "2026-12-26T08:38:20.370Z",
+      "updatedAt": "2026-12-26T08:39:24.556Z",
       "mode": "image",
       "clueMode": "ten_vi_thuoc",
       "fields": [
@@ -2994,7 +2994,7 @@
         "dl_206_dam_duong_hoac",
         "dl_048_hoang_lien"
       ],
-      "currentIndex": 26,
+      "currentIndex": 27,
       "total": 144,
       "results": [
         {
@@ -3126,10 +3126,15 @@
           "herbId": "dl_027_dai_hoi",
           "passed": true,
           "overallScore": 0.9
+        },
+        {
+          "herbId": "dl_018_nguu_bang_tu",
+          "passed": true,
+          "overallScore": 0.92
         }
       ],
-      "score": 22,
-      "passed": 22
+      "score": 23,
+      "passed": 23
     }
   ]
 }
