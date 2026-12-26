@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T12:31:55.572Z",
+  "updatedAt": "2026-12-26T12:32:00.116Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -2893,11 +2893,9 @@
     },
     {
       "id": "sess_1798288029364",
-      "status": "in_progress",
-      "updatedAt": "2026-12-26T12:31:06.105Z",
+      "finishedAt": "2026-12-26T12:32:00.116Z",
       "mode": "image",
-      "clueMode": "ten_vi_thuoc",
-      "fields": [
+      "attributes": [
         "ten_vi_thuoc",
         "tu_khi",
         "ngu_vi",
@@ -2905,33 +2903,11 @@
         "bo_phan_dung",
         "cong_nang"
       ],
-      "queueIds": [
-        "dl_128_trac_ba_diep",
-        "dl_279_trau_co",
-        "dl_225_thien_hoa_phan",
-        "dl_211_pha_co_chi"
-      ],
-      "currentIndex": 3,
       "total": 4,
-      "results": [
-        {
-          "herbId": "dl_128_trac_ba_diep",
-          "passed": false,
-          "overallScore": 0.69
-        },
-        {
-          "herbId": "dl_279_trau_co",
-          "passed": true,
-          "overallScore": 1
-        },
-        {
-          "herbId": "dl_225_thien_hoa_phan",
-          "passed": true,
-          "overallScore": 1
-        }
-      ],
-      "score": 2,
-      "passed": 2
+      "passed": 3,
+      "wrongIds": [
+        "dl_128_trac_ba_diep"
+      ]
     }
   ]
 }
