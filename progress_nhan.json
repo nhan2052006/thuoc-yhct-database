@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T15:25:00.830Z",
+  "updatedAt": "2026-12-27T15:25:41.630Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -368,10 +368,10 @@
       "weak": false
     },
     "dl_093_huong_phu": {
-      "attempts": 13,
-      "correct": 10,
-      "lastScore": 0.6,
-      "weak": true
+      "attempts": 14,
+      "correct": 11,
+      "lastScore": 0.85,
+      "weak": false
     },
     "dl_092_hau_phac": {
       "attempts": 13,
@@ -2907,11 +2907,9 @@
     },
     {
       "id": "sess_1798384549327",
-      "status": "in_progress",
-      "updatedAt": "2026-12-27T15:24:25.261Z",
+      "finishedAt": "2026-12-27T15:25:01.481Z",
       "mode": "image",
-      "clueMode": "ten_vi_thuoc",
-      "fields": [
+      "attributes": [
         "ten_vi_thuoc",
         "tu_khi",
         "ngu_vi",
@@ -2919,75 +2917,12 @@
         "bo_phan_dung",
         "cong_nang"
       ],
-      "queueIds": [
-        "dl_193_xa_sang_tu",
-        "dl_032_tieu_hoi",
-        "dl_093_huong_phu",
-        "dl_153_ma_tien",
-        "dl_037_kim_ngan_hoa",
-        "dl_120_to_moc",
-        "dl_274_ba_benh",
-        "dl_277_day_dau_xuong",
-        "dl_096_o_duoc",
-        "dl_188_bach_dong_nu",
-        "dl_215_bach_thuoc"
-      ],
-      "currentIndex": 10,
       "total": 11,
-      "results": [
-        {
-          "herbId": "dl_193_xa_sang_tu",
-          "passed": true,
-          "overallScore": 1
-        },
-        {
-          "herbId": "dl_032_tieu_hoi",
-          "passed": true,
-          "overallScore": 1
-        },
-        {
-          "herbId": "dl_093_huong_phu",
-          "passed": false,
-          "overallScore": 0.6
-        },
-        {
-          "herbId": "dl_153_ma_tien",
-          "passed": true,
-          "overallScore": 0.93
-        },
-        {
-          "herbId": "dl_037_kim_ngan_hoa",
-          "passed": true,
-          "overallScore": 0.89
-        },
-        {
-          "herbId": "dl_120_to_moc",
-          "passed": true,
-          "overallScore": 0.88
-        },
-        {
-          "herbId": "dl_274_ba_benh",
-          "passed": true,
-          "overallScore": 0.94
-        },
-        {
-          "herbId": "dl_277_day_dau_xuong",
-          "passed": true,
-          "overallScore": 0.98
-        },
-        {
-          "herbId": "dl_096_o_duoc",
-          "passed": false,
-          "overallScore": 0.54
-        },
-        {
-          "herbId": "dl_188_bach_dong_nu",
-          "passed": true,
-          "overallScore": 0.83
-        }
-      ],
-      "score": 8,
-      "passed": 8
+      "passed": 9,
+      "wrongIds": [
+        "dl_093_huong_phu",
+        "dl_096_o_duoc"
+      ]
     }
   ]
 }
