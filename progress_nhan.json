@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T15:10:51.399Z",
+  "updatedAt": "2026-12-27T15:11:36.543Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -254,8 +254,8 @@
       "weak": false
     },
     "dl_051_bach_mao_can": {
-      "attempts": 9,
-      "correct": 6,
+      "attempts": 10,
+      "correct": 7,
       "lastScore": 0.89,
       "weak": false
     },
