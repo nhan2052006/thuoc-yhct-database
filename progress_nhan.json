@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T15:25:41.630Z",
+  "updatedAt": "2026-12-27T15:26:31.145Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -356,10 +356,10 @@
       "weak": false
     },
     "dl_096_o_duoc": {
-      "attempts": 16,
-      "correct": 5,
-      "lastScore": 0.54,
-      "weak": true
+      "attempts": 17,
+      "correct": 6,
+      "lastScore": 0.92,
+      "weak": false
     },
     "dl_101_chi_xac": {
       "attempts": 15,
@@ -983,24 +983,6 @@
     "dl_281_dinh_lang"
   ],
   "history": [
-    {
-      "id": "sess_1797051418365",
-      "finishedAt": "2026-12-12T04:56:58.365Z",
-      "mode": "theory",
-      "attributes": [
-        "ten_vi_thuoc",
-        "ten_khoa_hoc",
-        "tu_khi",
-        "ngu_vi",
-        "quy_kinh"
-      ],
-      "total": 2,
-      "passed": 0,
-      "wrongIds": [
-        "dl_075_bach_tat_le",
-        "dl_074_bach_cuong_tam"
-      ]
-    },
     {
       "id": "sess_1797051504375",
       "finishedAt": "2026-12-12T04:58:24.375Z",
@@ -2923,6 +2905,36 @@
         "dl_093_huong_phu",
         "dl_096_o_duoc"
       ]
+    },
+    {
+      "id": "sess_1798385104224",
+      "status": "in_progress",
+      "updatedAt": "2026-12-27T15:25:42.333Z",
+      "mode": "image",
+      "clueMode": "ten_vi_thuoc",
+      "fields": [
+        "ten_vi_thuoc",
+        "tu_khi",
+        "ngu_vi",
+        "quy_kinh",
+        "bo_phan_dung",
+        "cong_nang"
+      ],
+      "queueIds": [
+        "dl_093_huong_phu",
+        "dl_096_o_duoc"
+      ],
+      "currentIndex": 1,
+      "total": 2,
+      "results": [
+        {
+          "herbId": "dl_093_huong_phu",
+          "passed": true,
+          "overallScore": 0.85
+        }
+      ],
+      "score": 1,
+      "passed": 1
     }
   ]
 }
