@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T16:29:14.086Z",
+  "updatedAt": "2026-12-28T16:48:26.277Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -983,18 +983,6 @@
     "dl_281_dinh_lang"
   ],
   "history": [
-    {
-      "id": "sess_1797228905636",
-      "finishedAt": "2026-12-14T06:15:05.636Z",
-      "mode": "image",
-      "attributes": [
-        "ten_vi_thuoc",
-        "bo_phan_dung"
-      ],
-      "total": 1,
-      "passed": 1,
-      "wrongIds": []
-    },
     {
       "id": "sess_1797236004526",
       "finishedAt": "2026-12-14T08:13:24.527Z",
@@ -4173,6 +4161,551 @@
         "bạch giới tử"
       ],
       "finishedAt": "2026-12-28T16:29:14.085Z"
+    },
+    {
+      "id": "sess_1798476506276",
+      "type": "group_list",
+      "mode": "list",
+      "groupValues": [
+        "Bình Can tức phong",
+        "Bổ âm",
+        "Bổ dương",
+        "Bổ dưỡng (Thuốc 2)",
+        "Bổ huyết",
+        "Bổ khí",
+        "Cầm máu - chữa đau bụng kinh",
+        "Chữa các vết thương nhiễm trùng",
+        "Chữa cảm sốt",
+        "Chữa đau nhức - Phục hồi vận động",
+        "Chữa mất ngủ",
+        "Chữa tả lỵ",
+        "Chữa tích trệ",
+        "Chữa viêm loét dạ dày - tá tràng",
+        "Cố biểu liễm hãn",
+        "Cố tinh sáp niệu",
+        "Dùng ngoài",
+        "Dưỡng Tâm an thần",
+        "Giáng khí",
+        "Hàn hạ",
+        "Hành khí giải uất",
+        "Hóa thấp hòa Vị",
+        "Hoạt huyết",
+        "Hồi dương cứu nghịch",
+        "Khử ứ chỉ huyết",
+        "Lợi thủy",
+        "Lợi tiểu",
+        "Lương huyết chỉ huyết",
+        "Nhuận gan mật",
+        "Ôn hoá hàn đờm",
+        "Ôn lý trừ hàn",
+        "Ôn Phế chỉ khái",
+        "Phá huyết",
+        "Tăng huyết áp",
+        "Tân lương giải biểu",
+        "Tân ôn giải biểu",
+        "Thanh hoá nhiệt đờm",
+        "Thanh nhiệt giải độc",
+        "Thanh nhiệt giáng hoả",
+        "Thanh nhiệt lương huyết",
+        "Thanh nhiệt táo thấp",
+        "Thanh Phế chỉ khái",
+        "Tiêu độc",
+        "Trị ho hen suyễn",
+        "Trừ phong thắng thấp"
+      ],
+      "filterImage": true,
+      "passed": 139,
+      "total": 144,
+      "groupResults": [
+        {
+          "groupValue": "Bình Can tức phong",
+          "filterImage": true,
+          "passed": 3,
+          "total": 3,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Bổ âm",
+          "filterImage": true,
+          "passed": 4,
+          "total": 4,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Bổ dương",
+          "filterImage": true,
+          "passed": 9,
+          "total": 9,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Bổ dưỡng (Thuốc 2)",
+          "filterImage": true,
+          "passed": 1,
+          "total": 1,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Bổ huyết",
+          "filterImage": true,
+          "passed": 3,
+          "total": 3,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Bổ khí",
+          "filterImage": true,
+          "passed": 4,
+          "total": 4,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Cầm máu - chữa đau bụng kinh",
+          "filterImage": true,
+          "passed": 1,
+          "total": 1,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Chữa các vết thương nhiễm trùng",
+          "filterImage": true,
+          "passed": 1,
+          "total": 1,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Chữa cảm sốt",
+          "filterImage": true,
+          "passed": 6,
+          "total": 6,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Chữa đau nhức - Phục hồi vận động",
+          "filterImage": true,
+          "passed": 6,
+          "total": 6,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Chữa mất ngủ",
+          "filterImage": true,
+          "passed": 1,
+          "total": 1,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Chữa tả lỵ",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Chữa tích trệ",
+          "filterImage": true,
+          "passed": 1,
+          "total": 1,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Chữa viêm loét dạ dày - tá tràng",
+          "filterImage": true,
+          "passed": 0,
+          "total": 0,
+          "pct": 0,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Cố biểu liễm hãn",
+          "filterImage": true,
+          "passed": 1,
+          "total": 1,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Cố tinh sáp niệu",
+          "filterImage": true,
+          "passed": 1,
+          "total": 2,
+          "pct": 50,
+          "missingIds": [
+            "dl_178_son_thu"
+          ],
+          "missingNames": [
+            "Sơn thù"
+          ],
+          "extraInputs": [
+            "quả giả"
+          ]
+        },
+        {
+          "groupValue": "Dùng ngoài",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Dưỡng Tâm an thần",
+          "filterImage": true,
+          "passed": 3,
+          "total": 3,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Giáng khí",
+          "filterImage": true,
+          "passed": 3,
+          "total": 3,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Hàn hạ",
+          "filterImage": true,
+          "passed": 1,
+          "total": 1,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Hành khí giải uất",
+          "filterImage": true,
+          "passed": 3,
+          "total": 3,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Hóa thấp hòa Vị",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Hoạt huyết",
+          "filterImage": true,
+          "passed": 6,
+          "total": 6,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Hồi dương cứu nghịch",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Khử ứ chỉ huyết",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Lợi thủy",
+          "filterImage": true,
+          "passed": 8,
+          "total": 9,
+          "pct": 89,
+          "missingIds": [
+            "dl_138_ty_giai"
+          ],
+          "missingNames": [
+            "Tỳ giải"
+          ],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Lợi tiểu",
+          "filterImage": true,
+          "passed": 1,
+          "total": 1,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Lương huyết chỉ huyết",
+          "filterImage": true,
+          "passed": 1,
+          "total": 2,
+          "pct": 50,
+          "missingIds": [
+            "dl_126_hoa_hoe"
+          ],
+          "missingNames": [
+            "Hoa hòe"
+          ],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Nhuận gan mật",
+          "filterImage": true,
+          "passed": 1,
+          "total": 1,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Ôn hoá hàn đờm",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Ôn lý trừ hàn",
+          "filterImage": true,
+          "passed": 5,
+          "total": 5,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Ôn Phế chỉ khái",
+          "filterImage": true,
+          "passed": 0,
+          "total": 0,
+          "pct": 0,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Phá huyết",
+          "filterImage": true,
+          "passed": 3,
+          "total": 3,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Tăng huyết áp",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Tân lương giải biểu",
+          "filterImage": true,
+          "passed": 5,
+          "total": 7,
+          "pct": 71,
+          "missingIds": [
+            "dl_013_cat_can",
+            "dl_021_tang_diep"
+          ],
+          "missingNames": [
+            "Cát căn",
+            "Tang diệp"
+          ],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Tân ôn giải biểu",
+          "filterImage": true,
+          "passed": 7,
+          "total": 7,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Thanh hoá nhiệt đờm",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Thanh nhiệt giải độc",
+          "filterImage": true,
+          "passed": 4,
+          "total": 4,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Thanh nhiệt giáng hoả",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Thanh nhiệt lương huyết",
+          "filterImage": true,
+          "passed": 3,
+          "total": 3,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Thanh nhiệt táo thấp",
+          "filterImage": true,
+          "passed": 4,
+          "total": 4,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Thanh Phế chỉ khái",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Tiêu độc",
+          "filterImage": true,
+          "passed": 2,
+          "total": 2,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Trị ho hen suyễn",
+          "filterImage": true,
+          "passed": 5,
+          "total": 5,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        },
+        {
+          "groupValue": "Trừ phong thắng thấp",
+          "filterImage": true,
+          "passed": 12,
+          "total": 12,
+          "pct": 100,
+          "missingIds": [],
+          "missingNames": [],
+          "extraInputs": []
+        }
+      ],
+      "missingIds": [
+        "dl_178_son_thu",
+        "dl_138_ty_giai",
+        "dl_126_hoa_hoe",
+        "dl_013_cat_can",
+        "dl_021_tang_diep"
+      ],
+      "missingNames": [
+        "Sơn thù",
+        "Tỳ giải",
+        "Hoa hòe",
+        "Cát căn",
+        "Tang diệp"
+      ],
+      "extraInputs": [
+        "quả giả"
+      ],
+      "finishedAt": "2026-12-28T16:48:26.276Z"
     }
   ]
 }
