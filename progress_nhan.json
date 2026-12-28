@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T12:10:54.803Z",
+  "updatedAt": "2026-12-28T12:11:48.894Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -92,8 +92,8 @@
       "weak": false
     },
     "dl_016_dam_truc_diep": {
-      "attempts": 13,
-      "correct": 9,
+      "attempts": 14,
+      "correct": 10,
       "lastScore": 0.9,
       "weak": false
     },
