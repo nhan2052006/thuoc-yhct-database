@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:26:38.203Z",
+  "updatedAt": "2026-12-28T15:26:43.338Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -983,22 +983,6 @@
     "dl_281_dinh_lang"
   ],
   "history": [
-    {
-      "id": "sess_1797217217299",
-      "finishedAt": "2026-12-14T03:00:17.299Z",
-      "mode": "image",
-      "attributes": [
-        "ten_vi_thuoc",
-        "bo_phan_dung"
-      ],
-      "total": 7,
-      "passed": 4,
-      "wrongIds": [
-        "dl_011_tia_to",
-        "dl_005_ma_hoang",
-        "dl_002_bach_chi"
-      ]
-    },
     {
       "id": "sess_1797217954065",
       "finishedAt": "2026-12-14T03:12:34.065Z",
@@ -2930,6 +2914,22 @@
       "wrongIds": [
         "dl_274_ba_benh"
       ]
+    },
+    {
+      "id": "sess_1798471572853",
+      "finishedAt": "2026-12-28T15:26:43.338Z",
+      "mode": "image",
+      "attributes": [
+        "ten_vi_thuoc",
+        "tu_khi",
+        "ngu_vi",
+        "quy_kinh",
+        "bo_phan_dung",
+        "cong_nang"
+      ],
+      "total": 1,
+      "passed": 1,
+      "wrongIds": []
     }
   ]
 }
