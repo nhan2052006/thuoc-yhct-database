@@ -52,6 +52,13 @@ const state = {
     results: [],
     startedAt: null
   },
+  groupList: {
+    mode: "list",
+    groupBy: "nhom_tac_dung",
+    scope: "all",
+    groupValue: "",
+    records: []
+  },
   pendingImageBlob: null,
   pendingImageExt: "webp",
   imageMarkedForRemoval: false,
@@ -585,6 +592,7 @@ function populateGroupSelects() {
   });
 
   populateSubgroupSelect();
+  populateGroupListSelect();
   document.getElementById("badge-count").textContent = state.herbs.length;
   updateSelectedBadges();
 }
@@ -655,6 +663,7 @@ function switchTab(tabName) {
   document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
   if (tabName === "database") renderDatabaseTable();
   if (tabName === "select") renderSelectionTable();
+  if (tabName === "group-list") populateGroupListSelect();
   if (tabName === "history") renderHistoryTab();
 }
 
@@ -781,6 +790,283 @@ function toggleHerbSelection(herbId, checked) {
   else set.delete(herbId);
   state.progress.selectedIds = [...set];
   scheduleSelectionSync();
+}
+
+/* -------------------- TAB: LIỆT KÊ THUỐC THEO NHÓM / THỰC HÀNH ẢNH -------------------- */
+function stripParensVariants(raw) {
+  if (!raw) return [];
+  const text = String(raw).trim();
+  if (!text) return [];
+  const variants = [text];
+  const withoutParens = text.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+  if (withoutParens) variants.push(withoutParens);
+  const innerMatches = text.matchAll(/\(([^)]*)\)/g);
+  for (const m of innerMatches) {
+    const inner = (m[1] || "").trim();
+    if (inner) variants.push(inner);
+  }
+  return [...new Set(variants)];
+}
+
+function normalizeHerbName(text) {
+  if (!text) return "";
+  return String(text)
+    .replace(/Đ/g, "D")
+    .replace(/đ/g, "d")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function splitGroupListTokens(raw) {
+  if (!raw) return [];
+  return String(raw)
+    .split(/[,;/\n]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+function getAcceptedHerbVariants(herb) {
+  const rawSources = [herb.ten_vi_thuoc || ""];
+  if (herb.ten_khac) {
+    splitGroupListTokens(herb.ten_khac).forEach((alias) => rawSources.push(alias));
+  }
+  const normSet = new Set();
+  for (const src of rawSources) {
+    for (const v of stripParensVariants(src)) {
+      const nv = normalizeHerbName(v);
+      if (nv) normSet.add(nv);
+    }
+  }
+  return normSet;
+}
+
+function getGroupListBuckets(groupBy, scope) {
+  const filtered = scope === "has_image"
+    ? state.herbs.filter((h) => Boolean((h.image || "").trim()))
+    : state.herbs;
+
+  // Giữ nguyên từng bản ghi theo id, tuyệt đối không khử trùng theo tên
+  const map = new Map();
+  filtered.forEach((h) => {
+    const key = String(h[groupBy] || "").trim();
+    if (!key) return;
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(h);
+  });
+
+  return map;
+}
+
+function populateGroupListSelect() {
+  const groupByEl = document.getElementById("gl-group-by");
+  const scopeEl = document.getElementById("gl-scope");
+  const selEl = document.getElementById("gl-group-value");
+  if (!groupByEl || !scopeEl || !selEl) return;
+
+  const groupBy = groupByEl.value || "nhom_tac_dung";
+  const scope = scopeEl.value || "all";
+  const buckets = getGroupListBuckets(groupBy, scope);
+  const prevVal = selEl.value;
+
+  const keys = [...buckets.keys()].sort((a, b) => a.localeCompare(b, "vi"));
+  selEl.innerHTML = `<option value="__RANDOM__">🎲 Ngẫu nhiên (Random) — ${keys.length} nhóm</option>`;
+  keys.forEach((k) => {
+    const count = buckets.get(k).length;
+    selEl.insertAdjacentHTML("beforeend", `<option value="${k.replace(/"/g, "&quot;")}">${k} (${count} vị)</option>`);
+  });
+
+  if (prevVal === "__RANDOM__" || keys.includes(prevVal)) {
+    selEl.value = prevVal;
+  }
+}
+
+function startGroupListSession(forceRandom = false) {
+  const modeRadio = document.querySelector('input[name="gl-mode"]:checked');
+  const mode = modeRadio ? modeRadio.value : "list";
+  const groupBy = document.getElementById("gl-group-by").value || "nhom_tac_dung";
+  const scope = document.getElementById("gl-scope").value || "all";
+  const selectedVal = document.getElementById("gl-group-value").value || "__RANDOM__";
+
+  const buckets = getGroupListBuckets(groupBy, scope);
+  const keys = [...buckets.keys()];
+
+  if (keys.length === 0) {
+    showToast("Không có nhóm thuốc nào phù hợp với phạm vi đã chọn.", "error");
+    return;
+  }
+
+  let targetKey = selectedVal;
+  if (forceRandom || targetKey === "__RANDOM__" || !buckets.has(targetKey)) {
+    const candidates = forceRandom && keys.length > 1
+      ? keys.filter((k) => k !== state.groupList.groupValue)
+      : keys;
+    targetKey = candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  // Giữ nguyên toàn bộ bản ghi (không khử trùng), kể cả nhóm nhỏ 1-2 vị
+  const records = [...(buckets.get(targetKey) || [])];
+
+  state.groupList = {
+    mode,
+    groupBy,
+    scope,
+    groupValue: targetKey,
+    records
+  };
+
+  renderGroupListArena();
+}
+
+function renderGroupListArena() {
+  const { mode, groupBy, scope, groupValue, records } = state.groupList;
+  document.getElementById("gl-setup").classList.add("hidden");
+  document.getElementById("gl-arena").classList.remove("hidden");
+
+  const typeLabel = groupBy === "phan_nhom_nho" ? "Phân nhóm nhỏ" : "Nhóm tác dụng";
+  const scopeLabel = scope === "has_image" ? "Chỉ thuốc đã có ảnh" : "Tất cả thuốc";
+  document.getElementById("gl-target-type").textContent = `${typeLabel} • ${scopeLabel}`;
+  document.getElementById("gl-target-title").textContent = groupValue;
+  document.getElementById("gl-target-count").textContent = `${records.length} lượt thuốc`;
+
+  const nameCounts = new Map();
+  records.forEach((h) => {
+    const nk = normalizeHerbName(h.ten_vi_thuoc);
+    nameCounts.set(nk, (nameCounts.get(nk) || 0) + 1);
+  });
+  const dupCount = [...nameCounts.values()].filter((c) => c > 1).length;
+  const dupNote = document.getElementById("gl-dup-note");
+  if (dupCount > 0) {
+    dupNote.textContent = `Có ${dupCount} tên xuất hiện nhiều lần — gõ đủ số lượt`;
+    dupNote.classList.remove("hidden");
+  } else {
+    dupNote.classList.add("hidden");
+  }
+
+  const imgGrid = document.getElementById("gl-image-grid");
+  imgGrid.innerHTML = "";
+  if (mode === "image") {
+    const imgRecords = records.filter((h) => Boolean((h.image || "").trim()));
+    if (imgRecords.length > 0) {
+      imgGrid.classList.remove("hidden");
+      imgRecords.forEach((h, idx) => {
+        const card = document.createElement("div");
+        card.className = "gl-image-card";
+        card.innerHTML = `
+          <img src="${resolveImageUrl(h.image)}" alt="Dược liệu #${idx + 1}" loading="lazy" />
+          <span class="gl-image-index">#${idx + 1}</span>
+        `;
+        imgGrid.appendChild(card);
+      });
+    } else {
+      imgGrid.classList.add("hidden");
+    }
+  } else {
+    imgGrid.classList.add("hidden");
+  }
+
+  document.getElementById("gl-answer-input").value = "";
+  document.getElementById("gl-result").classList.add("hidden");
+  document.getElementById("gl-result").innerHTML = "";
+}
+
+function gradeGroupListAnswer(records, rawInput) {
+  const userTokens = splitGroupListTokens(rawInput);
+  const acceptedPerRecord = records.map((h) => getAcceptedHerbVariants(h));
+  const usedIndices = new Set();
+
+  const correct = [];
+  const wrongOrExtra = [];
+
+  for (const token of userTokens) {
+    const tokenNorms = stripParensVariants(token)
+      .map((v) => normalizeHerbName(v))
+      .filter(Boolean);
+
+    let matchedIdx = -1;
+    for (let i = 0; i < records.length; i++) {
+      if (usedIndices.has(i)) continue;
+      const accepted = acceptedPerRecord[i];
+      if (tokenNorms.some((tn) => accepted.has(tn))) {
+        matchedIdx = i;
+        break;
+      }
+    }
+
+    if (matchedIdx !== -1) {
+      usedIndices.add(matchedIdx);
+      correct.push({ record: records[matchedIdx], userInput: token });
+    } else {
+      wrongOrExtra.push(token);
+    }
+  }
+
+  const missing = [];
+  for (let i = 0; i < records.length; i++) {
+    if (!usedIndices.has(i)) {
+      missing.push(records[i]);
+    }
+  }
+
+  const total = records.length;
+  const pct = total > 0 ? Math.round((correct.length / total) * 100) : 0;
+  return { correct, wrongOrExtra, missing, total, pct };
+}
+
+function renderGroupListResult(res) {
+  const panel = document.getElementById("gl-result");
+  const pillClass = res.pct >= 80 ? "good" : res.pct >= 40 ? "partial" : "bad";
+
+  const correctHtml = res.correct.length > 0
+    ? res.correct
+        .map(({ record, userInput }) => {
+          const sameNorm = normalizeHerbName(userInput) === normalizeHerbName(record.ten_vi_thuoc);
+          const extra = sameNorm ? "" : ` <span class="muted">(bạn gõ: ${userInput})</span>`;
+          return `<li>• <strong>${record.ten_vi_thuoc}</strong>${extra}</li>`;
+        })
+        .join("")
+    : `<li class="muted">Chưa có vị nào đúng.</li>`;
+
+  const wrongHtml = res.wrongOrExtra.length > 0
+    ? res.wrongOrExtra.map((t) => `<li>• ${t}</li>`).join("")
+    : `<li class="muted">Không có.</li>`;
+
+  const missingHtml = res.missing.length > 0
+    ? res.missing
+        .map((r) => {
+          const aliasNote = r.ten_khac ? ` <span class="muted">(${r.ten_khac})</span>` : "";
+          return `<li>• <strong>${r.ten_vi_thuoc}</strong>${aliasNote}</li>`;
+        })
+        .join("")
+    : `<li class="muted">Không thiếu vị nào!</li>`;
+
+  panel.innerHTML = `
+    <div class="grading-header">
+      <div>
+        <strong>Kết quả liệt kê: ${state.groupList.groupValue}</strong>
+        <div class="muted" style="font-size:0.82rem;">Khớp ${res.correct.length} / ${res.total} lượt thuốc trong nhóm</div>
+      </div>
+      <span class="score-pill ${pillClass}">${res.pct}%</span>
+    </div>
+    <div class="gl-result-grid">
+      <div class="gl-result-col good">
+        <h4>✅ Đã nhớ đúng (${res.correct.length})</h4>
+        <ul class="gl-result-list">${correctHtml}</ul>
+      </div>
+      <div class="gl-result-col warn">
+        <h4>⚠️ Gõ nhầm hoặc ngoài nhóm (${res.wrongOrExtra.length})</h4>
+        <ul class="gl-result-list">${wrongHtml}</ul>
+      </div>
+      <div class="gl-result-col missing">
+        <h4>❌ Còn thiếu (${res.missing.length})</h4>
+        <ul class="gl-result-list">${missingHtml}</ul>
+      </div>
+    </div>
+  `;
+  panel.classList.remove("hidden");
 }
 
 /* -------------------- TAB: LỊCH SỬ LÀM BÀI -------------------- */
@@ -1707,6 +1993,26 @@ function bindEvents() {
     startSession(pickedHerbs);
   });
 
+  // Group list & image practice tab controls
+  document.getElementById("gl-group-by").addEventListener("change", populateGroupListSelect);
+  document.getElementById("gl-scope").addEventListener("change", populateGroupListSelect);
+  document.getElementById("btn-gl-start").addEventListener("click", () => startGroupListSession(false));
+  document.getElementById("btn-gl-random-next").addEventListener("click", () => startGroupListSession(true));
+  document.getElementById("btn-gl-back-setup").addEventListener("click", () => {
+    document.getElementById("gl-arena").classList.add("hidden");
+    document.getElementById("gl-setup").classList.remove("hidden");
+  });
+  document.getElementById("gl-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const raw = document.getElementById("gl-answer-input").value;
+    const res = gradeGroupListAnswer(state.groupList.records || [], raw);
+    renderGroupListResult(res);
+  });
+  document.getElementById("btn-gl-reveal").addEventListener("click", () => {
+    const res = gradeGroupListAnswer(state.groupList.records || [], document.getElementById("gl-answer-input").value);
+    renderGroupListResult(res);
+  });
+
   // History tab controls
   document.getElementById("btn-sync-history-now").addEventListener("click", async () => {
     await pullAllFromGitHub(true);
@@ -1832,6 +2138,7 @@ function bindEvents() {
 
   await pullAllFromGitHub(false);
   populateGroupSelects();
+  populateGroupListSelect();
   updateStatsUI();
   renderDatabaseTable();
   renderSelectionTable();
