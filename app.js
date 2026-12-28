@@ -57,6 +57,9 @@ const state = {
     filterImage: false,
     groupValue: "",
     selectedGroups: [],
+    groupQueue: [],
+    groupIndex: 0,
+    groupResults: [],
     records: [],
     lastResult: null,
     finished: false
@@ -1014,14 +1017,19 @@ function startGroupListSession(forceRandom = false, customGroups = null) {
     state.groupList.selectedGroups = [];
   }
 
-  // Hợp toàn bộ bản ghi trong các phân nhóm (không khử trùng), không chặn nhóm nhỏ
-  const records = getGroupListTargetRecords(activeGroups, filterImage);
+  // Khởi tạo hàng đợi kiểm tra từng phân nhóm nhỏ một (giữ nguyên mọi bản ghi, không khử trùng)
+  const groupQueue = [...activeGroups];
+  const currentGroup = groupQueue[0];
+  const records = getGroupListTargetRecords(currentGroup, filterImage);
 
   state.groupList = {
     mode,
     filterImage,
-    groupValue: activeGroups.join(", "),
-    selectedGroups: activeGroups.length > 1 || (Array.isArray(customGroups) && customGroups.length > 0) ? activeGroups : [],
+    groupValue: currentGroup,
+    selectedGroups: groupQueue.length > 1 || (Array.isArray(customGroups) && customGroups.length > 0) ? [...groupQueue] : [],
+    groupQueue,
+    groupIndex: 0,
+    groupResults: [],
     records,
     lastResult: null,
     finished: false
@@ -1031,6 +1039,40 @@ function startGroupListSession(forceRandom = false, customGroups = null) {
   renderGroupListArena(true);
 }
 
+function recordCurrentGroupResult(res) {
+  if (!res) return;
+  const idx = state.groupList.groupIndex || 0;
+  const groupName = (state.groupList.groupQueue || [])[idx] || state.groupList.groupValue;
+  state.groupList.groupResults[idx] = {
+    groupValue: groupName,
+    filterImage: Boolean(state.groupList.filterImage),
+    passed: res.correct.length,
+    total: res.total,
+    pct: res.pct,
+    missingIds: res.missing.map((r) => r.id),
+    missingNames: res.missing.map((r) => r.ten_vi_thuoc),
+    extraInputs: [...res.wrongOrExtra]
+  };
+}
+
+function nextGroupInQueue() {
+  if (state.groupList.lastResult) {
+    recordCurrentGroupResult(state.groupList.lastResult);
+  }
+  const queue = state.groupList.groupQueue || [];
+  if (state.groupList.groupIndex + 1 < queue.length) {
+    state.groupList.groupIndex += 1;
+    const nextGroup = queue[state.groupList.groupIndex];
+    state.groupList.groupValue = nextGroup;
+    state.groupList.records = getGroupListTargetRecords(nextGroup, state.groupList.filterImage);
+    state.groupList.lastResult = null;
+    state.groupList.finished = false;
+    renderGroupListArena(true);
+  } else {
+    finishGroupListSession();
+  }
+}
+
 function renderGroupListArena(resetInput = false) {
   const { mode, filterImage, groupValue, records, finished } = state.groupList;
   document.getElementById("gl-setup").classList.add("hidden");
@@ -1038,10 +1080,15 @@ function renderGroupListArena(resetInput = false) {
 
   syncGroupListFilterCheckboxes(filterImage);
 
-  const groupCount = (state.groupList.selectedGroups || []).length;
-  const groupTypeLabel = groupCount > 1 ? `${groupCount} phân nhóm nhỏ` : "Phân nhóm nhỏ";
+  const totalGroups = Math.max(1, (state.groupList.groupQueue || []).length);
+  const currentNum = Math.min((state.groupList.groupIndex || 0) + 1, totalGroups);
+  const progressEl = document.getElementById("gl-queue-progress");
+  if (progressEl) {
+    progressEl.textContent = `Nhóm ${currentNum} / ${totalGroups}`;
+  }
+
   const scopeLabel = filterImage ? "Đang bật Lọc ảnh (chỉ bản ghi có ảnh)" : "Tất cả bản ghi trong phân nhóm";
-  document.getElementById("gl-target-type").textContent = `${groupTypeLabel} • ${scopeLabel}`;
+  document.getElementById("gl-target-type").textContent = `Phân nhóm nhỏ • ${scopeLabel}`;
   document.getElementById("gl-target-title").textContent = groupValue;
   document.getElementById("gl-target-count").textContent = `${records.length} vị thuốc`;
 
@@ -1207,11 +1254,21 @@ function gradeGroupListAnswer(records, rawInput) {
 }
 
 function finishGroupListSession() {
-  const res = state.groupList.lastResult;
-  if (!res || state.groupList.finished) return;
+  if (state.groupList.finished) return;
+  if (state.groupList.lastResult) {
+    recordCurrentGroupResult(state.groupList.lastResult);
+  }
 
-  const activeGroups = (state.groupList.selectedGroups || []).length > 0
-    ? [...state.groupList.selectedGroups]
+  const savedGroupResults = (state.groupList.groupResults || []).filter(Boolean);
+  if (savedGroupResults.length === 0) return;
+
+  const totalPassed = savedGroupResults.reduce((sum, g) => sum + (g.passed || 0), 0);
+  const totalCount = savedGroupResults.reduce((sum, g) => sum + (g.total || 0), 0);
+  const allMissingIds = savedGroupResults.flatMap((g) => g.missingIds || []);
+  const allMissingNames = savedGroupResults.flatMap((g) => g.missingNames || []);
+  const allExtraInputs = savedGroupResults.flatMap((g) => g.extraInputs || []);
+  const activeGroups = (state.groupList.groupQueue || []).length > 0
+    ? [...state.groupList.groupQueue]
     : state.groupList.groupValue
     ? [state.groupList.groupValue]
     : [];
@@ -1223,11 +1280,12 @@ function finishGroupListSession() {
     mode: state.groupList.mode,
     groupValues: activeGroups,
     filterImage: Boolean(state.groupList.filterImage),
-    passed: res.correct.length,
-    total: res.total,
-    missingIds: res.missing.map((r) => r.id),
-    missingNames: res.missing.map((r) => r.ten_vi_thuoc),
-    extraInputs: [...res.wrongOrExtra],
+    passed: totalPassed,
+    total: totalCount,
+    groupResults: savedGroupResults,
+    missingIds: allMissingIds,
+    missingNames: allMissingNames,
+    extraInputs: allExtraInputs,
     finishedAt: new Date().toISOString()
   });
 
@@ -1249,14 +1307,21 @@ function finishGroupListSession() {
   }
   if (submitBtn) submitBtn.disabled = true;
 
-  renderGroupListResult(res);
-  showToast("Đã lưu kết quả liệt kê nhóm vào Lịch sử làm bài!", "success");
+  if (state.groupList.lastResult) {
+    renderGroupListResult(state.groupList.lastResult);
+  }
+  showToast(`Đã lưu kết quả ${savedGroupResults.length} phân nhóm vào Lịch sử làm bài!`, "success");
 }
 
 function renderGroupListResult(res) {
   state.groupList.lastResult = res;
+  recordCurrentGroupResult(res);
+
   const panel = document.getElementById("gl-result");
   const pillClass = res.pct >= 80 ? "good" : res.pct >= 40 ? "partial" : "bad";
+  const totalGroups = Math.max(1, (state.groupList.groupQueue || []).length);
+  const currentIdx = state.groupList.groupIndex || 0;
+  const isLastGroup = currentIdx >= totalGroups - 1;
 
   const correctHtml = res.correct.length > 0
     ? res.correct
@@ -1285,10 +1350,14 @@ function renderGroupListResult(res) {
     ? `<span class="tag ok" style="margin-left:8px;">Đã lưu vào lịch sử</span>`
     : "";
 
+  const primaryActionBtn = isLastGroup
+    ? `<button type="button" id="btn-gl-finish" class="btn btn-primary btn-sm" ${state.groupList.finished ? "disabled" : ""}>🏁 Kết thúc &amp; Lưu lịch sử</button>`
+    : `<button type="button" id="btn-gl-next-group" class="btn btn-primary btn-sm">Nhóm tiếp theo &rarr;</button>`;
+
   panel.innerHTML = `
     <div class="grading-header">
       <div>
-        <strong>Kết quả liệt kê: ${state.groupList.groupValue}</strong>${finishedBanner}
+        <strong>Kết quả liệt kê (${currentIdx + 1}/${totalGroups}): ${state.groupList.groupValue}</strong>${finishedBanner}
         <div class="muted" style="font-size:0.82rem;">Khớp ${res.correct.length} / ${res.total} vị trong tập mục tiêu${state.groupList.filterImage ? " (đang bật Lọc ảnh)" : ""}</div>
       </div>
       <span class="score-pill ${pillClass}">${res.pct}%</span>
@@ -1308,12 +1377,15 @@ function renderGroupListResult(res) {
       </div>
     </div>
     <div class="btn-row mt-16" style="flex-wrap:wrap; gap:8px;">
-      <button type="button" id="btn-gl-finish" class="btn btn-primary btn-sm" ${state.groupList.finished ? "disabled" : ""}>🏁 Kết thúc phiên</button>
-      <button type="button" id="btn-gl-retry" class="btn btn-secondary btn-sm">🔁 Làm lại</button>
+      ${primaryActionBtn}
+      <button type="button" id="btn-gl-retry" class="btn btn-secondary btn-sm" ${state.groupList.finished ? "disabled" : ""}>🔁 Chấm lại nhóm này</button>
       <button type="button" id="btn-gl-change-group" class="btn btn-secondary btn-sm">🎲 Đổi nhóm</button>
       ${state.groupList.finished ? `<button type="button" id="btn-gl-go-history" class="btn btn-ghost btn-sm">📈 Xem Lịch sử làm bài</button>` : ""}
     </div>
   `;
+
+  const nextBtn = panel.querySelector("#btn-gl-next-group");
+  if (nextBtn) nextBtn.addEventListener("click", nextGroupInQueue);
 
   const finishBtn = panel.querySelector("#btn-gl-finish");
   if (finishBtn) finishBtn.addEventListener("click", finishGroupListSession);
@@ -1323,7 +1395,12 @@ function renderGroupListResult(res) {
     retryBtn.addEventListener("click", () => {
       state.groupList.finished = false;
       state.groupList.lastResult = null;
-      renderGroupListArena(true);
+      const inputEl = document.getElementById("gl-answer-input");
+      const submitBtn = document.getElementById("btn-gl-submit");
+      if (inputEl) inputEl.disabled = false;
+      if (submitBtn) submitBtn.disabled = false;
+      panel.classList.add("hidden");
+      panel.innerHTML = "";
     });
   }
 
@@ -2308,10 +2385,7 @@ function bindEvents() {
     syncGroupListFilterCheckboxes(e.target.checked);
     populateGroupListSelect();
     if (state.groupList.groupValue) {
-      const activeGroups = (state.groupList.selectedGroups || []).length > 0
-        ? state.groupList.selectedGroups
-        : [state.groupList.groupValue];
-      state.groupList.records = getGroupListTargetRecords(activeGroups, state.groupList.filterImage);
+      state.groupList.records = getGroupListTargetRecords(state.groupList.groupValue, state.groupList.filterImage);
       renderGroupListArena(false);
       const resPanel = document.getElementById("gl-result");
       if (!resPanel.classList.contains("hidden") && !state.groupList.finished) {
