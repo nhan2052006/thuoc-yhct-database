@@ -54,8 +54,7 @@ const state = {
   },
   groupList: {
     mode: "list",
-    groupBy: "nhom_tac_dung",
-    scope: "all",
+    filterImage: false,
     groupValue: "",
     records: []
   },
@@ -844,36 +843,53 @@ function getAcceptedHerbVariants(herb) {
   return normSet;
 }
 
-function getGroupListBuckets(groupBy, scope) {
-  const filtered = scope === "has_image"
-    ? state.herbs.filter((h) => Boolean((h.image || "").trim()))
-    : state.herbs;
-
-  // Giữ nguyên từng bản ghi theo id, tuyệt đối không khử trùng theo tên
+function getGroupListBuckets(filterImage = false) {
+  // Gom theo từng phan_nhom_nho, giữ nguyên mọi bản ghi (không khử trùng theo ten_vi_thuoc hay id)
   const map = new Map();
-  filtered.forEach((h) => {
-    const key = String(h[groupBy] || "").trim();
+  state.herbs.forEach((h) => {
+    const key = String(h.phan_nhom_nho || "").trim();
     if (!key) return;
     if (!map.has(key)) map.set(key, []);
-    map.get(key).push(h);
+    if (!filterImage || Boolean((h.image || "").trim())) {
+      map.get(key).push(h);
+    }
   });
 
   return map;
 }
 
-function populateGroupListSelect() {
-  const groupByEl = document.getElementById("gl-group-by");
-  const scopeEl = document.getElementById("gl-scope");
-  const selEl = document.getElementById("gl-group-value");
-  if (!groupByEl || !scopeEl || !selEl) return;
+function getGroupListTargetRecords(groupValue, filterImage) {
+  const buckets = getGroupListBuckets(filterImage);
+  return [...(buckets.get(groupValue) || [])];
+}
 
-  const groupBy = groupByEl.value || "nhom_tac_dung";
-  const scope = scopeEl.value || "all";
-  const buckets = getGroupListBuckets(groupBy, scope);
+function syncGroupListFilterCheckboxes(checked) {
+  state.groupList.filterImage = Boolean(checked);
+  const setupCb = document.getElementById("gl-filter-image");
+  const arenaCb = document.getElementById("gl-arena-filter-image");
+  if (setupCb) {
+    setupCb.checked = state.groupList.filterImage;
+    setupCb.closest(".attr-chip")?.classList.toggle("selected", state.groupList.filterImage);
+  }
+  if (arenaCb) {
+    arenaCb.checked = state.groupList.filterImage;
+    arenaCb.closest(".attr-chip")?.classList.toggle("selected", state.groupList.filterImage);
+  }
+}
+
+function populateGroupListSelect() {
+  const filterCb = document.getElementById("gl-filter-image");
+  const selEl = document.getElementById("gl-group-value");
+  if (!selEl) return;
+
+  const filterImage = filterCb ? filterCb.checked : Boolean(state.groupList.filterImage);
+  syncGroupListFilterCheckboxes(filterImage);
+
+  const buckets = getGroupListBuckets(filterImage);
   const prevVal = selEl.value;
 
   const keys = [...buckets.keys()].sort((a, b) => a.localeCompare(b, "vi"));
-  selEl.innerHTML = `<option value="__RANDOM__">🎲 Ngẫu nhiên (Random) — ${keys.length} nhóm</option>`;
+  selEl.innerHTML = `<option value="__RANDOM__">🎲 Ngẫu nhiên (Random) — ${keys.length} phân nhóm</option>`;
   keys.forEach((k) => {
     const count = buckets.get(k).length;
     selEl.insertAdjacentHTML("beforeend", `<option value="${k.replace(/"/g, "&quot;")}">${k} (${count} vị)</option>`);
@@ -887,15 +903,15 @@ function populateGroupListSelect() {
 function startGroupListSession(forceRandom = false) {
   const modeRadio = document.querySelector('input[name="gl-mode"]:checked');
   const mode = modeRadio ? modeRadio.value : "list";
-  const groupBy = document.getElementById("gl-group-by").value || "nhom_tac_dung";
-  const scope = document.getElementById("gl-scope").value || "all";
+  const filterCb = document.getElementById("gl-filter-image");
+  const filterImage = filterCb ? filterCb.checked : false;
   const selectedVal = document.getElementById("gl-group-value").value || "__RANDOM__";
 
-  const buckets = getGroupListBuckets(groupBy, scope);
+  const buckets = getGroupListBuckets(filterImage);
   const keys = [...buckets.keys()];
 
   if (keys.length === 0) {
-    showToast("Không có nhóm thuốc nào phù hợp với phạm vi đã chọn.", "error");
+    showToast("Không tìm thấy phân nhóm nhỏ nào trong dữ liệu.", "error");
     return;
   }
 
@@ -907,30 +923,30 @@ function startGroupListSession(forceRandom = false) {
     targetKey = candidates[Math.floor(Math.random() * candidates.length)];
   }
 
-  // Giữ nguyên toàn bộ bản ghi (không khử trùng), kể cả nhóm nhỏ 1-2 vị
-  const records = [...(buckets.get(targetKey) || [])];
+  // Giữ nguyên toàn bộ bản ghi trong phân nhóm (không khử trùng), không chặn nhóm nhỏ
+  const records = getGroupListTargetRecords(targetKey, filterImage);
 
   state.groupList = {
     mode,
-    groupBy,
-    scope,
+    filterImage,
     groupValue: targetKey,
     records
   };
 
-  renderGroupListArena();
+  renderGroupListArena(true);
 }
 
-function renderGroupListArena() {
-  const { mode, groupBy, scope, groupValue, records } = state.groupList;
+function renderGroupListArena(resetInput = false) {
+  const { mode, filterImage, groupValue, records } = state.groupList;
   document.getElementById("gl-setup").classList.add("hidden");
   document.getElementById("gl-arena").classList.remove("hidden");
 
-  const typeLabel = groupBy === "phan_nhom_nho" ? "Phân nhóm nhỏ" : "Nhóm tác dụng";
-  const scopeLabel = scope === "has_image" ? "Chỉ thuốc đã có ảnh" : "Tất cả thuốc";
-  document.getElementById("gl-target-type").textContent = `${typeLabel} • ${scopeLabel}`;
+  syncGroupListFilterCheckboxes(filterImage);
+
+  const scopeLabel = filterImage ? "Đang bật Lọc ảnh (chỉ bản ghi có ảnh)" : "Tất cả bản ghi trong phân nhóm";
+  document.getElementById("gl-target-type").textContent = `Phân nhóm nhỏ • ${scopeLabel}`;
   document.getElementById("gl-target-title").textContent = groupValue;
-  document.getElementById("gl-target-count").textContent = `${records.length} lượt thuốc`;
+  document.getElementById("gl-target-count").textContent = `${records.length} vị thuốc`;
 
   const nameCounts = new Map();
   records.forEach((h) => {
@@ -940,7 +956,7 @@ function renderGroupListArena() {
   const dupCount = [...nameCounts.values()].filter((c) => c > 1).length;
   const dupNote = document.getElementById("gl-dup-note");
   if (dupCount > 0) {
-    dupNote.textContent = `Có ${dupCount} tên xuất hiện nhiều lần — gõ đủ số lượt`;
+    dupNote.textContent = `Có ${dupCount} tên lặp lại trong phân nhóm`;
     dupNote.classList.remove("hidden");
   } else {
     dupNote.classList.add("hidden");
@@ -968,9 +984,11 @@ function renderGroupListArena() {
     imgGrid.classList.add("hidden");
   }
 
-  document.getElementById("gl-answer-input").value = "";
-  document.getElementById("gl-result").classList.add("hidden");
-  document.getElementById("gl-result").innerHTML = "";
+  if (resetInput) {
+    document.getElementById("gl-answer-input").value = "";
+    document.getElementById("gl-result").classList.add("hidden");
+    document.getElementById("gl-result").innerHTML = "";
+  }
 }
 
 function gradeGroupListAnswer(records, rawInput) {
@@ -1047,22 +1065,22 @@ function renderGroupListResult(res) {
     <div class="grading-header">
       <div>
         <strong>Kết quả liệt kê: ${state.groupList.groupValue}</strong>
-        <div class="muted" style="font-size:0.82rem;">Khớp ${res.correct.length} / ${res.total} lượt thuốc trong nhóm</div>
+        <div class="muted" style="font-size:0.82rem;">Khớp ${res.correct.length} / ${res.total} vị trong tập mục tiêu${state.groupList.filterImage ? " (đang bật Lọc ảnh)" : ""}</div>
       </div>
       <span class="score-pill ${pillClass}">${res.pct}%</span>
     </div>
     <div class="gl-result-grid">
       <div class="gl-result-col good">
-        <h4>✅ Đã nhớ đúng (${res.correct.length})</h4>
+        <h4>✅ Đúng (${res.correct.length})</h4>
         <ul class="gl-result-list">${correctHtml}</ul>
       </div>
-      <div class="gl-result-col warn">
-        <h4>⚠️ Gõ nhầm hoặc ngoài nhóm (${res.wrongOrExtra.length})</h4>
-        <ul class="gl-result-list">${wrongHtml}</ul>
-      </div>
       <div class="gl-result-col missing">
-        <h4>❌ Còn thiếu (${res.missing.length})</h4>
+        <h4>❌ Thiếu (${res.missing.length})</h4>
         <ul class="gl-result-list">${missingHtml}</ul>
+      </div>
+      <div class="gl-result-col warn">
+        <h4>⚠️ Dư thừa (${res.wrongOrExtra.length})</h4>
+        <ul class="gl-result-list">${wrongHtml}</ul>
       </div>
     </div>
   `;
@@ -1994,8 +2012,23 @@ function bindEvents() {
   });
 
   // Group list & image practice tab controls
-  document.getElementById("gl-group-by").addEventListener("change", populateGroupListSelect);
-  document.getElementById("gl-scope").addEventListener("change", populateGroupListSelect);
+  document.getElementById("gl-filter-image").addEventListener("change", (e) => {
+    syncGroupListFilterCheckboxes(e.target.checked);
+    populateGroupListSelect();
+  });
+  document.getElementById("gl-arena-filter-image").addEventListener("change", (e) => {
+    syncGroupListFilterCheckboxes(e.target.checked);
+    populateGroupListSelect();
+    if (state.groupList.groupValue) {
+      state.groupList.records = getGroupListTargetRecords(state.groupList.groupValue, state.groupList.filterImage);
+      renderGroupListArena(false);
+      const resPanel = document.getElementById("gl-result");
+      if (!resPanel.classList.contains("hidden")) {
+        const res = gradeGroupListAnswer(state.groupList.records, document.getElementById("gl-answer-input").value);
+        renderGroupListResult(res);
+      }
+    }
+  });
   document.getElementById("btn-gl-start").addEventListener("click", () => startGroupListSession(false));
   document.getElementById("btn-gl-random-next").addEventListener("click", () => startGroupListSession(true));
   document.getElementById("btn-gl-back-setup").addEventListener("click", () => {

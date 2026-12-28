@@ -297,8 +297,8 @@
       <div id="gl-setup" class="card setup-card">
         <div class="card-header">
           <div>
-            <h2>Liệt kê thuốc theo nhóm / Thực hành ảnh</h2>
-            <p class="muted">Gom theo nhóm tác dụng hoặc phân nhóm nhỏ, hỗ trợ lọc chỉ thuốc có ảnh, giữ nguyên số lượt nếu trùng tên và chấm điểm không giới hạn nhóm nhỏ.</p>
+            <h2>Liệt kê thuốc theo phân nhóm nhỏ</h2>
+            <p class="muted">Chọn tay hoặc random 1 <code>phan_nhom_nho</code> để liệt kê toàn bộ vị thuốc. Giữ nguyên mọi bản ghi (không khử trùng) và không chặn nhóm ít vị.</p>
           </div>
         </div>
 
@@ -310,43 +310,31 @@
                 <input type="radio" name="gl-mode" value="list" checked />
                 <div class="mode-box">
                   <strong>📝 Liệt kê tên thuốc</strong>
-                  <span>Hiện tên nhóm / phân nhóm, gõ tất cả vị thuốc thuộc nhóm đó.</span>
+                  <span>Hiện tên phân nhóm nhỏ, gõ toàn bộ vị thuốc thuộc phân nhóm đó.</span>
                 </div>
               </label>
               <label class="mode-option">
                 <input type="radio" name="gl-mode" value="image" />
                 <div class="mode-box">
                   <strong>🖼️ Thực hành ảnh theo nhóm</strong>
-                  <span>Hiện lưới ảnh (ẩn tên) của các vị trong nhóm, gõ tên từng vị và nộp bài.</span>
+                  <span>Hiện lưới ảnh (ẩn tên) của các vị có ảnh trong phân nhóm, gõ tên và nộp bài.</span>
                 </div>
               </label>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="section-label">2. Gom nhóm &amp; Phạm vi</label>
-            <div class="row-2">
-              <div>
-                <label class="field-label" for="gl-group-by">Gom theo</label>
-                <select id="gl-group-by" class="input">
-                  <option value="nhom_tac_dung">Nhóm tác dụng (nhom_tac_dung)</option>
-                  <option value="phan_nhom_nho">Phân nhóm nhỏ (phan_nhom_nho)</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label" for="gl-scope">Phạm vi thuốc</label>
-                <select id="gl-scope" class="input">
-                  <option value="all">Tất cả thuốc</option>
-                  <option value="has_image">Chỉ thuốc đã có ảnh</option>
-                </select>
-              </div>
-            </div>
-            <div class="form-group mt-12">
-              <label class="field-label" for="gl-group-value">Chọn nhóm / phân nhóm</label>
+            <label class="section-label">2. Chọn phân nhóm nhỏ &amp; Lọc ảnh</label>
+            <div class="form-group">
+              <label class="field-label" for="gl-group-value">Phân nhóm nhỏ (<code>phan_nhom_nho</code>)</label>
               <select id="gl-group-value" class="input">
                 <option value="__RANDOM__">🎲 Ngẫu nhiên (Random)</option>
               </select>
             </div>
+            <label class="attr-chip mt-12" id="gl-filter-image-wrap" style="display:inline-flex;">
+              <input type="checkbox" id="gl-filter-image" />
+              <span>🖼️ Lọc ảnh (chỉ chấm các bản ghi có ảnh)</span>
+            </label>
           </div>
         </div>
 
@@ -360,15 +348,19 @@
       <div id="gl-arena" class="card quiz-card hidden">
         <div class="quiz-top">
           <div>
-            <div class="muted" id="gl-target-type">Nhóm tác dụng</div>
+            <div class="muted" id="gl-target-type">Phân nhóm nhỏ</div>
             <h2 id="gl-target-title">—</h2>
             <div class="gl-meta-row mt-8">
               <span class="tag" id="gl-target-count">0 vị</span>
               <span class="tag neutral hidden" id="gl-dup-note"></span>
+              <label class="attr-chip" id="gl-arena-filter-image-wrap" style="padding: 4px 10px; font-size: 0.82rem;">
+                <input type="checkbox" id="gl-arena-filter-image" />
+                <span>Lọc ảnh</span>
+              </label>
             </div>
           </div>
           <div class="quiz-actions-top">
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-gl-random-next">🎲 Random nhóm khác</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-gl-random-next">🎲 Random phân nhóm khác</button>
             <button type="button" class="btn btn-ghost btn-sm" id="btn-gl-back-setup">← Thiết lập</button>
           </div>
         </div>
@@ -377,9 +369,9 @@
 
         <form id="gl-form" class="mt-16">
           <div class="form-group">
-            <label class="field-label" for="gl-answer-input">Nhập tên các vị thuốc trong nhóm (phân tách bằng <code>,</code>, <code>;</code>, <code>/</code> hoặc xuống dòng)</label>
+            <label class="field-label" for="gl-answer-input">Nhập tên các vị thuốc trong phân nhóm (phân tách bằng <code>,</code>, <code>;</code>, <code>/</code> hoặc xuống dòng)</label>
             <textarea id="gl-answer-input" class="input textarea" rows="4" placeholder="Ví dụ: Bạch chỉ, Kinh giới; Quế chi&#10;Ma hoàng / Tía tô"></textarea>
-            <small class="hint">Chấp nhận đảo thứ tự, tên gốc, bản bỏ ngoặc, nội dung trong ngoặc và tên khác. Nếu cùng tên xuất hiện nhiều lần, hãy gõ đủ số lượt.</small>
+            <small class="hint">Chấp nhận đảo thứ tự, tên gốc, dạng bỏ ngoặc, nội dung trong ngoặc và tên khác. Khi bật Lọc ảnh, tập đáp án mục tiêu chỉ gồm các vị có ảnh.</small>
           </div>
           <div class="quiz-footer">
             <button type="submit" id="btn-gl-submit" class="btn btn-primary">✅ Chấm điểm</button>
