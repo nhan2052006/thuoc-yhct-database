@@ -56,7 +56,10 @@ const state = {
     mode: "list",
     filterImage: false,
     groupValue: "",
-    records: []
+    selectedGroups: [],
+    records: [],
+    lastResult: null,
+    finished: false
   },
   pendingImageBlob: null,
   pendingImageExt: "webp",
@@ -858,9 +861,87 @@ function getGroupListBuckets(filterImage = false) {
   return map;
 }
 
-function getGroupListTargetRecords(groupValue, filterImage) {
+function getGroupListTargetRecords(groupValues, filterImage) {
   const buckets = getGroupListBuckets(filterImage);
-  return [...(buckets.get(groupValue) || [])];
+  const groups = Array.isArray(groupValues)
+    ? groupValues
+    : groupValues
+    ? [groupValues]
+    : [];
+  // Hợp toàn bộ bản ghi thuộc các phân nhóm đã chọn, giữ nguyên theo id (không khử trùng)
+  const combined = [];
+  groups.forEach((g) => {
+    const list = buckets.get(g) || [];
+    list.forEach((rec) => combined.push(rec));
+  });
+  return combined;
+}
+
+function updateGroupListMultiSummary() {
+  const el = document.getElementById("gl-multi-summary");
+  if (!el) return;
+  const count = (state.groupList.selectedGroups || []).length;
+  if (count > 0) {
+    el.textContent = `Đang chọn ${count} phân nhóm nhỏ`;
+    el.classList.remove("hidden");
+  } else {
+    el.textContent = "";
+    el.classList.add("hidden");
+  }
+}
+
+function openGroupListMultiModal() {
+  const modal = document.getElementById("gl-multi-modal");
+  if (!modal) return;
+  document.getElementById("gl-multi-search").value = "";
+  renderGroupListMultiList();
+  modal.classList.remove("hidden");
+}
+
+function renderGroupListMultiList(tempSelectedSet = null) {
+  const listEl = document.getElementById("gl-multi-list");
+  if (!listEl) return;
+  const query = (document.getElementById("gl-multi-search")?.value || "").trim().toLowerCase();
+  const filterImage = Boolean(state.groupList.filterImage);
+  const buckets = getGroupListBuckets(filterImage);
+  const keys = [...buckets.keys()].sort((a, b) => a.localeCompare(b, "vi"));
+
+  let selectedSet = tempSelectedSet;
+  if (!selectedSet) {
+    selectedSet = new Set(
+      listEl.dataset.initialized === "1"
+        ? [...listEl.querySelectorAll('input[type="checkbox"]:checked')].map((cb) => cb.value)
+        : state.groupList.selectedGroups || []
+    );
+  }
+
+  const updateCount = () => {
+    const countEl = document.getElementById("gl-multi-count");
+    if (countEl) countEl.textContent = `Đã chọn ${selectedSet.size} phân nhóm nhỏ`;
+  };
+
+  listEl.innerHTML = "";
+  listEl.dataset.initialized = "1";
+  listEl._selectedSet = selectedSet;
+
+  keys.forEach((k) => {
+    if (query && !k.toLowerCase().includes(query)) return;
+    const count = (buckets.get(k) || []).length;
+    const isChecked = selectedSet.has(k);
+    const label = document.createElement("label");
+    label.className = `attr-chip ${isChecked ? "selected" : ""}`;
+    label.innerHTML = `<input type="checkbox" value="${k.replace(/"/g, "&quot;")}" ${isChecked ? "checked" : ""} /> <span>${k} (${count})</span>`;
+    const cb = label.querySelector("input");
+    cb.addEventListener("change", () => {
+      if (cb.checked) selectedSet.add(k);
+      else selectedSet.delete(k);
+      label.classList.toggle("selected", cb.checked);
+      updateCount();
+    });
+    listEl.appendChild(label);
+  });
+
+  updateCount();
 }
 
 function syncGroupListFilterCheckboxes(checked) {
@@ -898,9 +979,10 @@ function populateGroupListSelect() {
   if (prevVal === "__RANDOM__" || keys.includes(prevVal)) {
     selEl.value = prevVal;
   }
+  updateGroupListMultiSummary();
 }
 
-function startGroupListSession(forceRandom = false) {
+function startGroupListSession(forceRandom = false, customGroups = null) {
   const modeRadio = document.querySelector('input[name="gl-mode"]:checked');
   const mode = modeRadio ? modeRadio.value : "list";
   const filterCb = document.getElementById("gl-filter-image");
@@ -915,36 +997,51 @@ function startGroupListSession(forceRandom = false) {
     return;
   }
 
-  let targetKey = selectedVal;
-  if (forceRandom || targetKey === "__RANDOM__" || !buckets.has(targetKey)) {
-    const candidates = forceRandom && keys.length > 1
-      ? keys.filter((k) => k !== state.groupList.groupValue)
-      : keys;
-    targetKey = candidates[Math.floor(Math.random() * candidates.length)];
+  let activeGroups = [];
+  if (Array.isArray(customGroups) && customGroups.length > 0) {
+    activeGroups = [...customGroups];
+  } else if (!forceRandom && Array.isArray(state.groupList.selectedGroups) && state.groupList.selectedGroups.length > 0) {
+    activeGroups = [...state.groupList.selectedGroups];
+  } else {
+    let targetKey = selectedVal;
+    if (forceRandom || targetKey === "__RANDOM__" || !buckets.has(targetKey)) {
+      const candidates = forceRandom && keys.length > 1
+        ? keys.filter((k) => k !== state.groupList.groupValue)
+        : keys;
+      targetKey = candidates[Math.floor(Math.random() * candidates.length)];
+    }
+    activeGroups = [targetKey];
+    state.groupList.selectedGroups = [];
   }
 
-  // Giữ nguyên toàn bộ bản ghi trong phân nhóm (không khử trùng), không chặn nhóm nhỏ
-  const records = getGroupListTargetRecords(targetKey, filterImage);
+  // Hợp toàn bộ bản ghi trong các phân nhóm (không khử trùng), không chặn nhóm nhỏ
+  const records = getGroupListTargetRecords(activeGroups, filterImage);
 
   state.groupList = {
     mode,
     filterImage,
-    groupValue: targetKey,
-    records
+    groupValue: activeGroups.join(", "),
+    selectedGroups: activeGroups.length > 1 || (Array.isArray(customGroups) && customGroups.length > 0) ? activeGroups : [],
+    records,
+    lastResult: null,
+    finished: false
   };
 
+  updateGroupListMultiSummary();
   renderGroupListArena(true);
 }
 
 function renderGroupListArena(resetInput = false) {
-  const { mode, filterImage, groupValue, records } = state.groupList;
+  const { mode, filterImage, groupValue, records, finished } = state.groupList;
   document.getElementById("gl-setup").classList.add("hidden");
   document.getElementById("gl-arena").classList.remove("hidden");
 
   syncGroupListFilterCheckboxes(filterImage);
 
+  const groupCount = (state.groupList.selectedGroups || []).length;
+  const groupTypeLabel = groupCount > 1 ? `${groupCount} phân nhóm nhỏ` : "Phân nhóm nhỏ";
   const scopeLabel = filterImage ? "Đang bật Lọc ảnh (chỉ bản ghi có ảnh)" : "Tất cả bản ghi trong phân nhóm";
-  document.getElementById("gl-target-type").textContent = `Phân nhóm nhỏ • ${scopeLabel}`;
+  document.getElementById("gl-target-type").textContent = `${groupTypeLabel} • ${scopeLabel}`;
   document.getElementById("gl-target-title").textContent = groupValue;
   document.getElementById("gl-target-count").textContent = `${records.length} vị thuốc`;
 
@@ -956,7 +1053,7 @@ function renderGroupListArena(resetInput = false) {
   const dupCount = [...nameCounts.values()].filter((c) => c > 1).length;
   const dupNote = document.getElementById("gl-dup-note");
   if (dupCount > 0) {
-    dupNote.textContent = `Có ${dupCount} tên lặp lại trong phân nhóm`;
+    dupNote.textContent = `Có ${dupCount} tên lặp lại trong phạm vi`;
     dupNote.classList.remove("hidden");
   } else {
     dupNote.classList.add("hidden");
@@ -984,15 +1081,90 @@ function renderGroupListArena(resetInput = false) {
     imgGrid.classList.add("hidden");
   }
 
+  const inputEl = document.getElementById("gl-answer-input");
+  const submitBtn = document.getElementById("btn-gl-submit");
   if (resetInput) {
-    document.getElementById("gl-answer-input").value = "";
+    inputEl.value = "";
+    inputEl.disabled = false;
+    submitBtn.disabled = false;
     document.getElementById("gl-result").classList.add("hidden");
     document.getElementById("gl-result").innerHTML = "";
+  } else {
+    inputEl.disabled = Boolean(finished);
+    submitBtn.disabled = Boolean(finished);
   }
 }
 
+function splitWithoutSeparatorsLongestMatch(raw, targetRecords) {
+  const words = normalizeHerbName(raw).split(" ").filter(Boolean);
+  if (words.length <= 1) return [raw.trim()].filter(Boolean);
+
+  // Tập biến thể ưu tiên từ tập mục tiêu, sau đó toàn bộ kho thuốc
+  const variantSet = new Set();
+  const collectFrom = (list) => {
+    (list || []).forEach((h) => {
+      getAcceptedHerbVariants(h).forEach((v) => {
+        if (v) variantSet.add(v);
+      });
+    });
+  };
+  collectFrom(targetRecords);
+  collectFrom(state.herbs);
+
+  const variantTuples = [...variantSet]
+    .map((v) => v.split(" ").filter(Boolean))
+    .filter((arr) => arr.length >= 1)
+    .sort((a, b) => b.length - a.length);
+
+  const tokens = [];
+  let unknownBuf = [];
+  let matchedAny = false;
+  let pos = 0;
+
+  while (pos < words.length) {
+    let foundLen = 0;
+    for (let k = 0; k < variantTuples.length; k++) {
+      const vt = variantTuples[k];
+      if (pos + vt.length > words.length) continue;
+      let ok = true;
+      for (let j = 0; j < vt.length; j++) {
+        if (words[pos + j] !== vt[j]) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok) {
+        foundLen = vt.length;
+        break;
+      }
+    }
+
+    if (foundLen > 0) {
+      if (unknownBuf.length > 0) {
+        tokens.push(unknownBuf.join(" "));
+        unknownBuf = [];
+      }
+      tokens.push(words.slice(pos, pos + foundLen).join(" "));
+      matchedAny = true;
+      pos += foundLen;
+    } else {
+      unknownBuf.push(words[pos]);
+      pos += 1;
+    }
+  }
+
+  if (unknownBuf.length > 0) {
+    tokens.push(unknownBuf.join(" "));
+  }
+
+  return matchedAny ? tokens : [raw.trim()].filter(Boolean);
+}
+
 function gradeGroupListAnswer(records, rawInput) {
-  const userTokens = splitGroupListTokens(rawInput);
+  const hasExplicitSep = /[,;/\n]/.test(String(rawInput || ""));
+  const userTokens = hasExplicitSep
+    ? splitGroupListTokens(rawInput)
+    : splitWithoutSeparatorsLongestMatch(rawInput, records);
   const acceptedPerRecord = records.map((h) => getAcceptedHerbVariants(h));
   const usedIndices = new Set();
 
@@ -1034,7 +1206,55 @@ function gradeGroupListAnswer(records, rawInput) {
   return { correct, wrongOrExtra, missing, total, pct };
 }
 
+function finishGroupListSession() {
+  const res = state.groupList.lastResult;
+  if (!res || state.groupList.finished) return;
+
+  const activeGroups = (state.groupList.selectedGroups || []).length > 0
+    ? [...state.groupList.selectedGroups]
+    : state.groupList.groupValue
+    ? [state.groupList.groupValue]
+    : [];
+
+  if (!Array.isArray(state.progress.history)) state.progress.history = [];
+  state.progress.history.push({
+    id: `sess_${Date.now()}`,
+    type: "group_list",
+    mode: state.groupList.mode,
+    groupValues: activeGroups,
+    filterImage: Boolean(state.groupList.filterImage),
+    passed: res.correct.length,
+    total: res.total,
+    missingIds: res.missing.map((r) => r.id),
+    missingNames: res.missing.map((r) => r.ten_vi_thuoc),
+    extraInputs: [...res.wrongOrExtra],
+    finishedAt: new Date().toISOString()
+  });
+
+  if (state.progress.history.length > 100) {
+    state.progress.history = state.progress.history.slice(-100);
+  }
+
+  saveProgressLocal();
+  if (typeof syncProgressToGitHub === "function") {
+    syncProgressToGitHub();
+  }
+
+  state.groupList.finished = true;
+  const inputEl = document.getElementById("gl-answer-input");
+  const submitBtn = document.getElementById("btn-gl-submit");
+  if (inputEl) {
+    inputEl.value = "";
+    inputEl.disabled = true;
+  }
+  if (submitBtn) submitBtn.disabled = true;
+
+  renderGroupListResult(res);
+  showToast("Đã lưu kết quả liệt kê nhóm vào Lịch sử làm bài!", "success");
+}
+
 function renderGroupListResult(res) {
+  state.groupList.lastResult = res;
   const panel = document.getElementById("gl-result");
   const pillClass = res.pct >= 80 ? "good" : res.pct >= 40 ? "partial" : "bad";
 
@@ -1061,10 +1281,14 @@ function renderGroupListResult(res) {
         .join("")
     : `<li class="muted">Không thiếu vị nào!</li>`;
 
+  const finishedBanner = state.groupList.finished
+    ? `<span class="tag ok" style="margin-left:8px;">Đã lưu vào lịch sử</span>`
+    : "";
+
   panel.innerHTML = `
     <div class="grading-header">
       <div>
-        <strong>Kết quả liệt kê: ${state.groupList.groupValue}</strong>
+        <strong>Kết quả liệt kê: ${state.groupList.groupValue}</strong>${finishedBanner}
         <div class="muted" style="font-size:0.82rem;">Khớp ${res.correct.length} / ${res.total} vị trong tập mục tiêu${state.groupList.filterImage ? " (đang bật Lọc ảnh)" : ""}</div>
       </div>
       <span class="score-pill ${pillClass}">${res.pct}%</span>
@@ -1083,7 +1307,41 @@ function renderGroupListResult(res) {
         <ul class="gl-result-list">${wrongHtml}</ul>
       </div>
     </div>
+    <div class="btn-row mt-16" style="flex-wrap:wrap; gap:8px;">
+      <button type="button" id="btn-gl-finish" class="btn btn-primary btn-sm" ${state.groupList.finished ? "disabled" : ""}>🏁 Kết thúc phiên</button>
+      <button type="button" id="btn-gl-retry" class="btn btn-secondary btn-sm">🔁 Làm lại</button>
+      <button type="button" id="btn-gl-change-group" class="btn btn-secondary btn-sm">🎲 Đổi nhóm</button>
+      ${state.groupList.finished ? `<button type="button" id="btn-gl-go-history" class="btn btn-ghost btn-sm">📈 Xem Lịch sử làm bài</button>` : ""}
+    </div>
   `;
+
+  const finishBtn = panel.querySelector("#btn-gl-finish");
+  if (finishBtn) finishBtn.addEventListener("click", finishGroupListSession);
+
+  const retryBtn = panel.querySelector("#btn-gl-retry");
+  if (retryBtn) {
+    retryBtn.addEventListener("click", () => {
+      state.groupList.finished = false;
+      state.groupList.lastResult = null;
+      renderGroupListArena(true);
+    });
+  }
+
+  const changeBtn = panel.querySelector("#btn-gl-change-group");
+  if (changeBtn) {
+    changeBtn.addEventListener("click", () => {
+      state.groupList.finished = false;
+      state.groupList.lastResult = null;
+      document.getElementById("gl-arena").classList.add("hidden");
+      document.getElementById("gl-setup").classList.remove("hidden");
+    });
+  }
+
+  const goHistBtn = panel.querySelector("#btn-gl-go-history");
+  if (goHistBtn) {
+    goHistBtn.addEventListener("click", () => switchTab("history"));
+  }
+
   panel.classList.remove("hidden");
 }
 
@@ -1185,6 +1443,36 @@ function renderHistoryTab() {
         });
       }
 
+      listEl.appendChild(card);
+      return;
+    }
+
+    if (item.type === "group_list") {
+      const pct = item.total > 0 ? Math.round((item.passed / item.total) * 100) : 0;
+      const pillClass = pct >= 80 ? "good" : pct >= 50 ? "partial" : "bad";
+      const groupsLabel = (item.groupValues || []).join(", ") || "—";
+      const filterLabel = item.filterImage ? " • Đã lọc ảnh" : "";
+      const missingText = (item.missingNames || []).length > 0
+        ? `<div class="history-wrong-list">Thiếu: ${item.missingNames.join(", ")}</div>`
+        : `<div class="history-meta" style="color: var(--success);">✅ Liệt kê đủ toàn bộ tập mục tiêu</div>`;
+      const extraText = (item.extraInputs || []).length > 0
+        ? `<div class="history-meta">Dư thừa: ${item.extraInputs.join(", ")}</div>`
+        : "";
+
+      const card = document.createElement("div");
+      card.className = "history-card";
+      card.innerHTML = `
+        <div style="flex: 1; min-width: 240px;">
+          <div>
+            <strong>🗂️ Liệt kê nhóm (${item.mode === "image" ? "Ảnh" : "Tên"})</strong> &bull;
+            <span>Đúng <strong>${item.passed}/${item.total}</strong> vị</span>
+            <span class="score-pill ${pillClass}" style="margin-left: 8px; padding: 2px 9px; font-size: 0.8rem;">${pct}%</span>
+          </div>
+          <div class="history-meta">🕒 ${formatDateTime(item.finishedAt)} &bull; Phân nhóm: ${groupsLabel}${filterLabel}</div>
+          ${missingText}
+          ${extraText}
+        </div>
+      `;
       listEl.appendChild(card);
       return;
     }
@@ -2020,13 +2308,64 @@ function bindEvents() {
     syncGroupListFilterCheckboxes(e.target.checked);
     populateGroupListSelect();
     if (state.groupList.groupValue) {
-      state.groupList.records = getGroupListTargetRecords(state.groupList.groupValue, state.groupList.filterImage);
+      const activeGroups = (state.groupList.selectedGroups || []).length > 0
+        ? state.groupList.selectedGroups
+        : [state.groupList.groupValue];
+      state.groupList.records = getGroupListTargetRecords(activeGroups, state.groupList.filterImage);
       renderGroupListArena(false);
       const resPanel = document.getElementById("gl-result");
-      if (!resPanel.classList.contains("hidden")) {
+      if (!resPanel.classList.contains("hidden") && !state.groupList.finished) {
         const res = gradeGroupListAnswer(state.groupList.records, document.getElementById("gl-answer-input").value);
         renderGroupListResult(res);
       }
+    }
+  });
+  document.getElementById("gl-group-value").addEventListener("change", () => {
+    state.groupList.selectedGroups = [];
+    updateGroupListMultiSummary();
+  });
+  document.getElementById("btn-gl-open-multi").addEventListener("click", () => {
+    const listEl = document.getElementById("gl-multi-list");
+    if (listEl) listEl.dataset.initialized = "0";
+    openGroupListMultiModal();
+  });
+  document.getElementById("gl-multi-search").addEventListener("input", () => {
+    const listEl = document.getElementById("gl-multi-list");
+    renderGroupListMultiList(listEl?._selectedSet || null);
+  });
+  document.getElementById("btn-gl-multi-all").addEventListener("click", () => {
+    const listEl = document.getElementById("gl-multi-list");
+    const set = listEl?._selectedSet || new Set();
+    listEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.checked = true;
+      set.add(cb.value);
+      cb.closest(".attr-chip")?.classList.add("selected");
+    });
+    const countEl = document.getElementById("gl-multi-count");
+    if (countEl) countEl.textContent = `Đã chọn ${set.size} phân nhóm nhỏ`;
+  });
+  document.getElementById("btn-gl-multi-clear").addEventListener("click", () => {
+    const listEl = document.getElementById("gl-multi-list");
+    const set = listEl?._selectedSet || new Set();
+    set.clear();
+    listEl.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+      cb.checked = false;
+      cb.closest(".attr-chip")?.classList.remove("selected");
+    });
+    const countEl = document.getElementById("gl-multi-count");
+    if (countEl) countEl.textContent = "Đã chọn 0 phân nhóm nhỏ";
+  });
+  const closeMultiModal = () => document.getElementById("gl-multi-modal").classList.add("hidden");
+  document.getElementById("btn-gl-multi-close").addEventListener("click", closeMultiModal);
+  document.getElementById("btn-gl-multi-cancel").addEventListener("click", closeMultiModal);
+  document.getElementById("btn-gl-multi-apply").addEventListener("click", () => {
+    const listEl = document.getElementById("gl-multi-list");
+    const picked = [...(listEl?._selectedSet || [])];
+    state.groupList.selectedGroups = picked;
+    updateGroupListMultiSummary();
+    closeMultiModal();
+    if (picked.length > 0) {
+      showToast(`Đã chọn ${picked.length} phân nhóm nhỏ.`, "success");
     }
   });
   document.getElementById("btn-gl-start").addEventListener("click", () => startGroupListSession(false));

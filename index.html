@@ -331,6 +331,10 @@
                 <option value="__RANDOM__">🎲 Ngẫu nhiên (Random)</option>
               </select>
             </div>
+            <div class="btn-row mt-8" style="align-items:center; flex-wrap:wrap; gap:8px;">
+              <button type="button" id="btn-gl-open-multi" class="btn btn-secondary btn-sm">☑️ Chọn nhiều phân nhóm nhỏ</button>
+              <span id="gl-multi-summary" class="tag neutral hidden"></span>
+            </div>
             <label class="attr-chip mt-12" id="gl-filter-image-wrap" style="display:inline-flex;">
               <input type="checkbox" id="gl-filter-image" />
               <span>🖼️ Lọc ảnh (chỉ chấm các bản ghi có ảnh)</span>
@@ -565,6 +569,29 @@
       </div>
     </section>
   </main>
+
+  <!-- ==================== MODAL CHỌN NHIỀU PHÂN NHÓM NHỎ ==================== -->
+  <div id="gl-multi-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="gl-multi-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="gl-multi-title">Chọn nhiều phân nhóm nhỏ</h3>
+        <button type="button" class="btn-close" id="btn-gl-multi-close" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="btn-row" style="gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="search" id="gl-multi-search" class="input" style="flex:1; min-width:200px;" placeholder="Tìm nhanh phân nhóm nhỏ..." />
+          <button type="button" id="btn-gl-multi-all" class="btn btn-secondary btn-sm">Chọn tất cả</button>
+          <button type="button" id="btn-gl-multi-clear" class="btn btn-secondary btn-sm">Bỏ chọn</button>
+        </div>
+        <div class="muted mt-8" id="gl-multi-count">Đã chọn 0 phân nhóm nhỏ</div>
+        <div id="gl-multi-list" class="chip-grid mt-12" style="max-height:320px; overflow-y:auto;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="btn-gl-multi-cancel" class="btn btn-secondary">Hủy</button>
+        <button type="button" id="btn-gl-multi-apply" class="btn btn-primary">Áp dụng</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== MODAL CHỈNH SỬA VỊ THUỐC & ẢNH ==================== -->
   <div id="edit-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
