@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T15:20:31.156Z",
+  "updatedAt": "2026-12-28T15:20:47.716Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -983,22 +983,6 @@
     "dl_281_dinh_lang"
   ],
   "history": [
-    {
-      "id": "sess_1797216302121",
-      "finishedAt": "2026-12-14T02:45:02.121Z",
-      "mode": "theory",
-      "attributes": [
-        "ten_vi_thuoc",
-        "tu_khi",
-        "ngu_vi",
-        "quy_kinh"
-      ],
-      "total": 1,
-      "passed": 0,
-      "wrongIds": [
-        "dl_009_tan_di"
-      ]
-    },
     {
       "id": "sess_1797217217299",
       "finishedAt": "2026-12-14T03:00:17.299Z",
@@ -2928,6 +2912,41 @@
         "dl_096_o_duoc",
         "dl_174_kim_anh"
       ]
+    },
+    {
+      "id": "sess_1798471186779",
+      "status": "in_progress",
+      "updatedAt": "2026-12-28T15:20:47.715Z",
+      "mode": "image",
+      "clueMode": "ten_vi_thuoc",
+      "fields": [
+        "ten_vi_thuoc",
+        "tu_khi",
+        "ngu_vi",
+        "quy_kinh",
+        "bo_phan_dung",
+        "cong_nang"
+      ],
+      "queueIds": [
+        "dl_118_nga_truat",
+        "dl_077_thien_ma",
+        "dl_005_ma_hoang",
+        "dl_274_ba_benh",
+        "dl_152_la_lot",
+        "dl_096_o_duoc",
+        "dl_174_kim_anh"
+      ],
+      "currentIndex": 1,
+      "total": 7,
+      "results": [
+        {
+          "herbId": "dl_118_nga_truat",
+          "passed": true,
+          "overallScore": 0.9
+        }
+      ],
+      "score": 1,
+      "passed": 1
     }
   ]
 }
