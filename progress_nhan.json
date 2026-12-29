@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T08:38:28.105Z",
+  "updatedAt": "2026-12-29T08:39:09.063Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -566,8 +566,8 @@
       "weak": false
     },
     "dl_121_bach_cap": {
-      "attempts": 8,
-      "correct": 8,
+      "attempts": 9,
+      "correct": 9,
       "lastScore": 0.87,
       "weak": false
     },
