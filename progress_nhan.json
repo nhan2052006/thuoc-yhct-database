@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T08:18:10.743Z",
+  "updatedAt": "2026-12-29T08:18:20.269Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -5165,7 +5165,7 @@
     {
       "id": "sess_1798519060440",
       "status": "in_progress",
-      "updatedAt": "2026-12-29T08:17:38.458Z",
+      "updatedAt": "2026-12-29T08:18:20.267Z",
       "mode": "image",
       "clueMode": "ten_vi_thuoc",
       "fields": [
@@ -5322,7 +5322,7 @@
         "dl_258_tam_sen",
         "dl_159_tan_giao"
       ],
-      "currentIndex": 19,
+      "currentIndex": 20,
       "total": 144,
       "results": [
         {
@@ -5419,10 +5419,15 @@
           "herbId": "dl_137_tru_linh",
           "passed": true,
           "overallScore": 0.98
+        },
+        {
+          "herbId": "dl_110_huyet_giac",
+          "passed": true,
+          "overallScore": 0.83
         }
       ],
-      "score": 18,
-      "passed": 18
+      "score": 19,
+      "passed": 19
     }
   ]
 }
