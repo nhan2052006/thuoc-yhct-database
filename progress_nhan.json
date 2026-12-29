@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T09:03:59.089Z",
+  "updatedAt": "2026-12-29T09:05:20.579Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -770,9 +770,9 @@
       "weak": false
     },
     "dl_228_buoi": {
-      "attempts": 13,
-      "correct": 12,
-      "lastScore": 0.98,
+      "attempts": 14,
+      "correct": 13,
+      "lastScore": 0.96,
       "weak": false
     },
     "dl_230_don_mat_troi": {
@@ -5165,7 +5165,7 @@
     {
       "id": "sess_1798519060440",
       "status": "in_progress",
-      "updatedAt": "2026-12-29T09:02:19.923Z",
+      "updatedAt": "2026-12-29T09:04:00.480Z",
       "mode": "image",
       "clueMode": "ten_vi_thuoc",
       "fields": [
@@ -5322,7 +5322,7 @@
         "dl_258_tam_sen",
         "dl_159_tan_giao"
       ],
-      "currentIndex": 44,
+      "currentIndex": 45,
       "total": 144,
       "results": [
         {
@@ -5544,10 +5544,15 @@
           "herbId": "dl_050_nhan_tran",
           "passed": true,
           "overallScore": 0.83
+        },
+        {
+          "herbId": "dl_205_cot_toai_bo",
+          "passed": true,
+          "overallScore": 1
         }
       ],
-      "score": 41,
-      "passed": 41
+      "score": 42,
+      "passed": 42
     }
   ]
 }
