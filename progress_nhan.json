@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T10:51:24.454Z",
+  "updatedAt": "2026-12-30T10:51:35.493Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -5148,7 +5148,7 @@
     {
       "id": "sess_1798591425474",
       "status": "in_progress",
-      "updatedAt": "2026-12-30T10:50:02.825Z",
+      "updatedAt": "2026-12-30T10:51:35.491Z",
       "mode": "image",
       "clueMode": "ten_vi_thuoc",
       "fields": [
@@ -5458,6 +5458,11 @@
           "herbId": "dl_246_la_hung_cay",
           "passed": true,
           "overallScore": 1
+        },
+        {
+          "herbId": "dl_233_luc",
+          "passed": false,
+          "overallScore": 0.24
         }
       ],
       "score": 29,
