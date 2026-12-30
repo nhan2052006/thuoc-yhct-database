@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T11:11:50.932Z",
+  "updatedAt": "2026-12-30T11:12:31.411Z",
   "stats": {
     "dl_006_phong_phong": {
       "attempts": 2,
@@ -530,8 +530,8 @@
       "weak": false
     },
     "dl_126_hoa_hoe": {
-      "attempts": 10,
-      "correct": 10,
+      "attempts": 11,
+      "correct": 11,
       "lastScore": 0.98,
       "weak": false
     },
